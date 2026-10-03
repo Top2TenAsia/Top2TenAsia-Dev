@@ -162,23 +162,23 @@
                 </div>
                 <!-- 10 -->
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">10. Lee DongWook</h3>
+                    <h3 style="color: #FF5733;">10. Kim Soo Hyun</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-dong-wook.webp" alt="Lee Dong Wook" /></p>
+                    <p class="image featured"><img src="article/assets/kim-soo-hyun.webp" alt="Kim Soo Hyun" /></p>
                     <p>
-                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/leedongwook_official"
-                            target="_blank">@leedongwook_official</a><br>
-                        <b>Followers:</b> 18.3 million<br>
-                        <b>Korean Name:</b> 이동욱 (Hanja: 李棟旭)<br>
-                        <b>Date of Birth:</b> November 6, 1981<br>
+                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/soohyun_k216/"
+                            target="_blank">@soohyun_k216</a><br>
+                        <b>Followers:</b> 17.8 million<br>
+                        <b>Korean:</b> 김수현 (Hanja: 金秀賢)<br>
+                        <b>Date of Birth:</b> February 16, 1988<br>
                         <b>About:</b>
-                        Lee Dong-wook, a versatile Korean drama actor, host, model, and entertainer, is celebrated for
-                        his diverse roles in television dramas. Renowned for his captivating performances, he's best
-                        known for leading roles in acclaimed series like "My Girl" (2005), "Scent of a Woman" (2011),
-                        "Guardian: The Lonely and Great God" (2016–2017), and "Tale of the Nine Tailed" (2020). Beyond
-                        acting, he's also hosted popular talk shows like "Strong Heart" (2012–2013) and                         "Wook Talk"
-                        (2019). With his charm and talent, Lee Dong-wook continues to captivate audiences across various
-                        entertainment platforms.
+                        Kim Soo-hyun, a renowned Korean drama actor, has garnered acclaim for his versatile performances
+                        and numerous accolades, including multiple Baeksang Arts Awards and Grand Bell Awards. Rising to
+                        fame through hit dramas like "Dream High" (2011) and "Moon Embracing the Sun" (2012), he
+                        solidified his status as a top Hallyu star with notable roles in "My Love from the Star"
+                        (2013–14) and "The Producers" (2015). After completing his mandatory military service, he made a
+                        successful comeback with "It's Okay to Not Be Okay" (2020) and "One Ordinary Day" (2021),
+                        further cementing his position as a leading actor in the Korean entertainment industry.
                     </p>
                 </div>
 
@@ -195,23 +195,23 @@
 
                 <!-- 9 -->
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">9. Kim Soo Hyun</h3>
+                    <h3 style="color: #FF5733;">9. Lee DongWook</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/kim-soo-hyun.webp" alt="Kim Soo Hyun" /></p>
+                    <p class="image featured"><img src="article/assets/lee-dong-wook.webp" alt="Lee Dong Wook" /></p>
                     <p>
-                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/soohyun_k216/"
-                            target="_blank">@soohyun_k216</a><br>
-                        <b>Followers:</b> 18.5 million<br>
-                        <b>Korean:</b> 김수현 (Hanja: 金秀賢)<br>
-                        <b>Date of Birth:</b> February 16, 1988<br>
+                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/leedongwook_official"
+                            target="_blank">@leedongwook_official</a><br>
+                        <b>Followers:</b> 18.4 million<br>
+                        <b>Korean Name:</b> 이동욱 (Hanja: 李棟旭)<br>
+                        <b>Date of Birth:</b> November 6, 1981<br>
                         <b>About:</b>
-                        Kim Soo-hyun, a renowned Korean drama actor, has garnered acclaim for his versatile performances
-                        and numerous accolades, including multiple Baeksang Arts Awards and Grand Bell Awards. Rising to
-                        fame through hit dramas like "Dream High" (2011) and "Moon Embracing the Sun" (2012), he
-                        solidified his status as a top Hallyu star with notable roles in "My Love from the Star"
-                        (2013–14) and "The Producers" (2015). After completing his mandatory military service, he made a
-                        successful comeback with "It's Okay to Not Be Okay" (2020) and "One Ordinary Day" (2021),
-                        further cementing his position as a leading actor in the Korean entertainment industry.
+                        Lee Dong-wook, a versatile Korean drama actor, host, model, and entertainer, is celebrated for
+                        his diverse roles in television dramas. Renowned for his captivating performances, he's best
+                        known for leading roles in acclaimed series like "My Girl" (2005), "Scent of a Woman" (2011),
+                        "Guardian: The Lonely and Great God" (2016–2017), and "Tale of the Nine Tailed" (2020). Beyond
+                        acting, he's also hosted popular talk shows like "Strong Heart" (2012–2013) and "Wook Talk"
+                        (2019). With his charm and talent, Lee Dong-wook continues to captivate audiences across various
+                        entertainment platforms.
                     </p>
                 </div>
 
@@ -222,7 +222,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/skawngur"
                             target="_blank">@skawngur</a><br>
-                        <b>Followers:</b> 19.6 million<br>
+                        <b>Followers:</b> 19.5 million<br>
                         <b>Korean:</b> 남주혁<br>
                         <b>Date of Birth:</b> February 22, 1994<br>
                         <b>About:</b>
@@ -271,7 +271,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/hi_high_hiy"
                             target="_blank">@hi_high_hiy</a><br>
-                        <b>Followers:</b> 23 million<br>
+                        <b>Followers:</b> 24.1 million<br>
                         <b>Korean Name:</b> 황인엽 (Hanja: 黃寅燁)<br>
                         <b>Date of Birth:</b> January 19, 1991<br>
                         <b>About:</b>
@@ -289,7 +289,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/bn_sj2013"
                             target="_blank">@bn_sj2013</a><br>
-                        <b>Followers:</b> 25.1 million<br>
+                        <b>Followers:</b> 24.5 million<br>
                         <b>Korean Name:</b> 박용규 (박서준)<br>
                         <b>Date of Birth:</b> December 16, 1988<br>
                         <b>About:</b>
@@ -311,7 +311,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/jongsuk0206"
                             target="_blank">@jongsuk0206</a><br>
-                        <b>Followers:</b> 25.7 million<br>
+                        <b>Followers:</b> 25.4 million<br>
                         <b>Korean Name:</b> 이종석<br>
                         <b>Date of Birth:</b> September 14, 1989<br>
                         <b>About:</b>
@@ -342,7 +342,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/jichangwook"
                             target="_blank">@jichangwook</a><br>
-                        <b>Followers:</b> 27.9 million<br>
+                        <b>Followers:</b> 27.5 million<br>
                         <b>Korean Name:</b> 지창욱<br>
                         <b>Date of Birth:</b> July 5, 1987<br>
                         <b>About:</b>
@@ -364,7 +364,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/actorleeminho"
                             target="_blank">@actorleeminho</a><br>
-                        <b>Followers:</b> 34.3 million<br>
+                        <b>Followers:</b> 33.4 million<br>
                         <b>Korean Name:</b> 이민호 (Hanja: 李敏鎬)<br>
                         <b>Date of Birth:</b> June 22, 1987<br>
                         <b>About:</b>
@@ -386,7 +386,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/eunwo.o_c"
                             target="_blank">@eunwo.o_c</a><br>
-                        <b>Followers:</b> 47.2 million<br>
+                        <b>Followers:</b> 46.3 million<br>
                         <b>Korean Name:</b> 이동민<br>
                         <b>Date of Birth:</b> March 30, 1997<br>
                         <b>About:</b>

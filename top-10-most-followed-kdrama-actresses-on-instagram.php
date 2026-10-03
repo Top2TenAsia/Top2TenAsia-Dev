@@ -165,11 +165,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/geewonii"
                                     target="_blank">@geewonii</a><br>
-                                <b>Followers:</b> 14.5 million<br>
+                                <b>Followers:</b> 14.2 million<br>
                                 <b>Korean Name:</b> 김지원<br>
                                 <b>Date of Birth:</b> October 19, 1992<br>
                                 <b>About:</b>
-                                Kim Ji Won (김지원) is one of South Korea's most sought-after K-drama actresses, known for her natural acting and elegant screen presence. She rose to fame with supporting roles in "Descendants of the Sun" (2016) and "Fight for My Way" (2017), then solidified her star status as the lead in "Arthdal Chronicles" (2019) and the record-breaking romance "Queen of Tears" (2024) alongside Kim Soo Hyun. She has won and been nominated for multiple awards, including Baeksang Arts Awards. On Instagram (@geewonii), she shares behind-the-scenes from drama sets, fashion and brand content, and candid moments that keep her 14.6 million followers engaged. Following Kim Ji Won on Instagram is a must for fans of romantic K-dramas and Korean celebrity style.
+                                Kim Ji Won (김지원) is one of South Korea's most sought-after K-drama actresses, known for her natural acting and elegant screen presence. She rose to fame with supporting roles in "Descendants of the Sun" (2016) and "Fight for My Way" (2017), then solidified her star status as the lead in "Arthdal Chronicles" (2019) and the record-breaking romance "Queen of Tears" (2024) alongside Kim Soo Hyun. She has won and been nominated for multiple awards, including Baeksang Arts Awards. On Instagram (@geewonii), she shares behind-the-scenes from drama sets, fashion and brand content, and candid moments that keep her 14.2 million followers engaged. Following Kim Ji Won on Instagram is a must for fans of romantic K-dramas and Korean celebrity style.
                             </p>
                         </div>
 
@@ -192,11 +192,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/heybiblee"
                                     target="_blank">@heybiblee</a><br>
-                                <b>Followers:</b> 14.9 million<br>
+                                <b>Followers:</b> 14.6 million<br>
                                 <b>Korean Name:</b> 이성경<br>
                                 <b>Date of Birth:</b> August 10, 1990<br>
                                 <b>About:</b>
-                                Lee Sung Kyung (이성경) is a model-turned-K-drama actress and one of the most recognizable faces in Korean entertainment. She gained a massive fanbase with "Weightlifting Fairy Kim Bok Joo" (2016–2017), "Cheese in the Trap" (2016), and the medical hit "Dr. Romantic" series (2019–2023). Her versatility spans rom-coms, melodrama, and period pieces. As a former runway and editorial model, she often shares high-fashion photoshoots, drama stills, and travel content on Instagram (@heybiblee), making her feed a go-to for K-drama and K-fashion fans alike. With over 15 million followers, she remains one of the most followed Korean actresses on Instagram.
+                                Lee Sung Kyung (이성경) is a model-turned-K-drama actress and one of the most recognizable faces in Korean entertainment. She gained a massive fanbase with "Weightlifting Fairy Kim Bok Joo" (2016–2017), "Cheese in the Trap" (2016), and the medical hit "Dr. Romantic" series (2019–2023). Her versatility spans rom-coms, melodrama, and period pieces. As a former runway and editorial model, she often shares high-fashion photoshoots, drama stills, and travel content on Instagram (@heybiblee), making her feed a go-to for K-drama and K-fashion fans alike. With over 14.6 million followers, she remains one of the most followed Korean actresses on Instagram.
                             </p>
                         </div>
 
@@ -208,11 +208,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/ssinz7"
                                     target="_blank">@ssinz7</a><br>
-                                <b>Followers:</b> 15.4 million<br>
+                                <b>Followers:</b> 14.9 million<br>
                                 <b>Korean Name:</b> 박신혜<br>
                                 <b>Date of Birth:</b> February 18, 1990<br>
                                 <b>About:</b>
-                                Park Shin Hye (박신혜) is a veteran K-drama actress and one of the most beloved stars in the Hallyu wave. She became a household name with "You're Beautiful" (2009), "The Heirs" (2013), "Pinocchio" (2014–2015), and "Doctors" (2016), and has won numerous awards including Baeksang and SBS Drama Awards. After marrying and welcoming a child, she continues to be a top influence in Korean drama and fashion. Her Instagram (@ssinz7) offers behind-the-scenes glimpses, travel diaries, and family-friendly updates that resonate with fans worldwide. With 15.5 million followers, she remains one of the most followed Korean actresses on Instagram and a staple of K-drama recommendation lists.
+                                Park Shin Hye (박신혜) is a veteran K-drama actress and one of the most beloved stars in the Hallyu wave. She became a household name with "You're Beautiful" (2009), "The Heirs" (2013), "Pinocchio" (2014–2015), and "Doctors" (2016), and has won numerous awards including Baeksang and SBS Drama Awards. After marrying and welcoming a child, she continues to be a top influence in Korean drama and fashion. Her Instagram (@ssinz7) offers behind-the-scenes glimpses, travel diaries, and family-friendly updates that resonate with fans worldwide. With 14.9 million followers, she remains one of the most followed Korean actresses on Instagram and a staple of K-drama recommendation lists.
                             </p>
                         </div>
 
@@ -224,11 +224,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/xeesoxee"
                                     target="_blank">@xeesoxee</a><br>
-                                <b>Followers:</b> 16.9 million<br>
+                                <b>Followers:</b> 16.7 million<br>
                                 <b>Korean Name:</b> 한소희<br>
                                 <b>Date of Birth:</b> November 18, 1994<br>
                                 <b>About:</b>
-                                Han So Hee (한소희) shot to international fame as the lead in the record-breaking drama "The World of the Married" (2020) and later won hearts in "Nevertheless" (2021) and the action noir "My Name" (2021). She is known for bold character choices, striking visuals, and a strong presence in both romantic and thriller K-dramas. Her Instagram (@xeesoxee) blends editorial-style photoshoots, drama promotions, and glimpses of her off-screen life, attracting over 17 million followers. She is frequently listed among the most followed K-drama actresses on Instagram and continues to be a top pick for fans of mature romance and thriller Korean dramas.
+                                Han So Hee (한소희) shot to international fame as the lead in the record-breaking drama "The World of the Married" (2020) and later won hearts in "Nevertheless" (2021) and the action noir "My Name" (2021). She is known for bold character choices, striking visuals, and a strong presence in both romantic and thriller K-dramas. Her Instagram (@xeesoxee) blends editorial-style photoshoots, drama promotions, and glimpses of her off-screen life, attracting nearly 17 million followers. She is frequently listed among the most followed K-drama actresses on Instagram and continues to be a top pick for fans of mature romance and thriller Korean dramas.
                             </p>
                         </div>
                         <div class="content-ads">
@@ -251,11 +251,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/hoooooyeony"
                                     target="_blank">@hoooooyeony</a><br>
-                                <b>Followers:</b> 17.5 million<br>
+                                <b>Followers:</b> 16.8 million<br>
                                 <b>Korean Name:</b> 정호연<br>
                                 <b>Date of Birth:</b> June 23, 1994<br>
                                 <b>About:</b>
-                                Jung Ho Yeon (정호연) became a global sensation overnight with her breakout role as Kang Sae-byeok in Netflix's "Squid Game" (2021), earning an Emmy nomination and worldwide recognition. Before acting, she was a successful international runway model. She has since appeared in "A Girl and an Astronaut" and continues to work in both fashion and film. Her Instagram (@hoooooyeony) showcases her modeling campaigns, red-carpet moments, and travel, making her one of the most followed Korean actresses on Instagram with over 19 million followers. Fans follow her for her unique style, Squid Game nostalgia, and crossover appeal between K-drama and global entertainment.
+                                Jung Ho Yeon (정호연) became a global sensation overnight with her breakout role as Kang Sae-byeok in Netflix's "Squid Game" (2021), earning an Emmy nomination and worldwide recognition. Before acting, she was a successful international runway model. She has since appeared in "A Girl and an Astronaut" and continues to work in both fashion and film. Her Instagram (@hoooooyeony) showcases her modeling campaigns, red-carpet moments, and travel, making her one of the most followed Korean actresses on Instagram with nearly 17 million followers. Fans follow her for her unique style, Squid Game nostalgia, and crossover appeal between K-drama and global entertainment.
                             </p>
                         </div>
 
@@ -268,7 +268,7 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/kyo1122"
                                     target="_blank">@kyo1122</a><br>
-                                <b>Followers:</b> 17.8 million<br>
+                                <b>Followers:</b> 17.7 million<br>
                                 <b>Korean Name:</b> 송혜교<br>
                                 <b>Date of Birth:</b> November 22, 1981<br>
                                 <b>About:</b>
@@ -284,7 +284,7 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/yoona__lim"
                                     target="_blank">@yoona__lim</a><br>
-                                <b>Followers:</b> 18.8 million<br>
+                                <b>Followers:</b> 18.5 million<br>
                                 <b>Korean Name:</b> 임윤아<br>
                                 <b>Date of Birth:</b> May 30, 1990<br>
                                 <b>About:</b>
@@ -299,11 +299,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/skuukzky"
                                     target="_blank">@skuukzky</a><br>
-                                <b>Followers:</b> 21.3 million<br>
+                                <b>Followers:</b> 20.9 million<br>
                                 <b>Korean Name:</b> 배수지<br>
                                 <b>Date of Birth:</b> October 10, 1994<br>
                                 <b>About:</b>
-                                Bae Suzy (배수지), nicknamed "The Nation’s First Love," is a former Miss A member and one of South Korea's most beloved K-drama actresses. She gained fame with "Dream High" (2011), "Gu Family Book" (2013), "While You Were Sleeping" (2017), "Vagabond" (2019), and "Start-Up" (2020), and has won multiple Baeksang and other awards. She is also a successful solo singer. On Instagram (@skuukzky), she shares drama and music promotions, fashion and brand content, and candid daily life, keeping over 21 million followers engaged. She consistently ranks among the most followed Korean actresses on Instagram and is a top choice for fans of romantic and action K-dramas.</p>
+                                Bae Suzy (배수지), nicknamed "The Nation’s First Love," is a former Miss A member and one of South Korea's most beloved K-drama actresses. She gained fame with "Dream High" (2011), "Gu Family Book" (2013), "While You Were Sleeping" (2017), "Vagabond" (2019), and "Start-Up" (2020), and has won multiple Baeksang and other awards. She is also a successful solo singer. On Instagram (@skuukzky), she shares drama and music promotions, fashion and brand content, and candid daily life, keeping nearly 21 million followers engaged. She consistently ranks among the most followed Korean actresses on Instagram and is a top choice for fans of romantic and action K-dramas.</p>
                         </div>
 
                         <div class="content-ads">
@@ -326,11 +326,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/dlwlrma"
                                     target="_blank">@dlwlrma</a><br>
-                                <b>Followers:</b> 33.2 million<br>
+                                <b>Followers:</b> 33.5 million<br>
                                 <b>Korean Name:</b> 이지은<br>
                                 <b>Date of Birth:</b> May 16, 1993<br>
                                 <b>About:</b>
-                                Lee Ji Eun (이지은), known worldwide as IU, is one of South Korea's biggest stars—a chart-topping singer-songwriter and a critically acclaimed K-drama actress. She has starred in "Dream High" (2011), "Moon Lovers: Scarlet Heart Ryeo" (2016), "My Mister" (2018), "Hotel Del Luna" (2019), and "Broker" (2022), winning multiple Baeksang and other awards. Her music and acting careers keep her in the spotlight year-round. On Instagram (@dlwlrma), she shares music releases, drama and film updates, and personal moments, making her one of the most followed Korean actresses and musicians on Instagram with over 32 million followers. Following IU is a must for K-drama and K-pop fans alike.
+                                Lee Ji Eun (이지은), known worldwide as IU, is one of South Korea's biggest stars—a chart-topping singer-songwriter and a critically acclaimed K-drama actress. She has starred in "Dream High" (2011), "Moon Lovers: Scarlet Heart Ryeo" (2016), "My Mister" (2018), "Hotel Del Luna" (2019), and "Broker" (2022), winning multiple Baeksang and other awards. Her music and acting careers keep her in the spotlight year-round. On Instagram (@dlwlrma), she shares music releases, drama and film updates, and personal moments, making her one of the most followed Korean actresses and musicians on Instagram with over 33 million followers. Following IU is a must for K-drama and K-pop fans alike.
                             </p>
                         </div>
 
@@ -342,11 +342,11 @@
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/sooyaaa__/"
                                     target="_blank">@sooyaaa</a><br>
-                                <b>Followers:</b> 80.6 million<br>
+                                <b>Followers:</b> 80 million<br>
                                 <b>Korean Name:</b> 김지수 (Kim Ji Soo)<br>
                                 <b>Date of Birth:</b> January 3, 1995<br>
                                 <b>About:</b>
-                                Kim Ji Soo, known globally as Jisoo, is the most followed K-drama actress on Instagram and a member of the record-breaking K-pop group BLACKPINK. She made her acting debut in the JTBC drama "Snowdrop" (2021–2022), which drew massive viewership and cemented her status as a leading Hallyu star. As a BLACKPINK member, she has broken countless records in music and fashion. Her Instagram (@sooyaaa) features glamorous photoshoots, BLACKPINK updates, drama and brand content, and personal snapshots, with nearly 80 million followers—making her not only the top Korean actress on Instagram but one of the most followed celebrities in the world. Following Jisoo is essential for K-drama and K-pop fans who want to keep up with Korea's biggest stars.
+                                Kim Ji Soo, known globally as Jisoo, is the most followed K-drama actress on Instagram and a member of the record-breaking K-pop group BLACKPINK. She made her acting debut in the JTBC drama "Snowdrop" (2021–2022), which drew massive viewership and cemented her status as a leading Hallyu star. As a BLACKPINK member, she has broken countless records in music and fashion. Her Instagram (@sooyaaa) features glamorous photoshoots, BLACKPINK updates, drama and brand content, and personal snapshots, with around 80 million followers—making her not only the top Korean actress on Instagram but one of the most followed celebrities in the world. Following Jisoo is essential for K-drama and K-pop fans who want to keep up with Korea's biggest stars.
                             </p>
                         </div>
 
