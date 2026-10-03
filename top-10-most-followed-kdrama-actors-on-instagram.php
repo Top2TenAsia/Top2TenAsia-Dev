@@ -100,7 +100,7 @@
                         <p>Top 10 List: “Korean Drama Actors” </p>
                     </div>
                     <div class="meta">
-                        <time class="published" datetime="2026-03-16">March 16, 2026</time>
+                        <time class="published" datetime="2026-10-03">October 3, 2026</time>
                         <a href="https://www.instagram.com/top2ten.asia" class="author"><span class="name">Top2Ten
                                 Asia</span><img src="article/images/avatar.jpg" alt="" /></a>
                     </div>
