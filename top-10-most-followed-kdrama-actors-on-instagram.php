@@ -33,7 +33,7 @@
     <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actors-on-instagram" />
     <link rel="canonical" href="/top-10-most-followed-kdrama-actors-on-instagram" />
     <meta property="og:description"
-        content="Discover the top 10 most followed K-drama actors on Instagram in 2026. From Cha Eun-woo and Lee Min-ho to Ji Chang-wook and Park Seo-joon—explore South Korea's most popular Korean drama actors, their hit K-dramas, awards, and why millions follow them on social media." />
+        content="Discover the updated top 10 most followed K-drama actors on Instagram in December 2026. From Cha Eun-woo (45.8M), Lee Min-ho (33.2M), and Lee Jong-suk (26.2M) to Ji Chang-wook and Park Seo-joon—explore their real follower counts, hit K-dramas, and Instagram handles." />
     <meta name="keywords"
         content="K-drama actors, Korean drama actors, most followed Korean actors Instagram, Lee Min-ho, Cha Eun-woo, Ji Chang-wook, Lee Jong-suk, Park Seo-joon, Song Kang, Hwang In-youp, Nam Joo-hyuk, Kim Soo-hyun, Lee Dong-wook, Korean celebrities Instagram, K-drama stars, South Korea actors, top Korean actors 2026">
     <meta name="owner" content="Harish Panwar">
@@ -100,7 +100,7 @@
                         <p>Top 10 List: “Korean Drama Actors” </p>
                     </div>
                     <div class="meta">
-                        <time class="published" datetime="2026-10-03">October 3, 2026</time>
+                        <time class="published" datetime="2026-12-16">Dec 16, 2026</time>
                         <a href="https://www.instagram.com/top2ten.asia" class="author"><span class="name">Top2Ten
                                 Asia</span><img src="article/images/avatar.jpg" alt="" /></a>
                     </div>
@@ -168,7 +168,7 @@
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/soohyun_k216/"
                             target="_blank">@soohyun_k216</a><br>
-                        <b>Followers:</b> 17.8 million<br>
+                        <b>Followers:</b> 17.6 million<br>
                         <b>Korean:</b> 김수현 (Hanja: 金秀賢)<br>
                         <b>Date of Birth:</b> February 16, 1988<br>
                         <b>About:</b>
@@ -176,9 +176,8 @@
                         and numerous accolades, including multiple Baeksang Arts Awards and Grand Bell Awards. Rising to
                         fame through hit dramas like "Dream High" (2011) and "Moon Embracing the Sun" (2012), he
                         solidified his status as a top Hallyu star with notable roles in "My Love from the Star"
-                        (2013–14) and "The Producers" (2015). After completing his mandatory military service, he made a
-                        successful comeback with "It's Okay to Not Be Okay" (2020) and "One Ordinary Day" (2021),
-                        further cementing his position as a leading actor in the Korean entertainment industry.
+                        (2013–14) and "The Producers" (2015). Following "It's Okay to Not Be Okay" (2020) and "One Ordinary Day" (2021),
+                        he starred in the global smash romance "Queen of Tears" (2024), further cementing his position as a leading actor in the Korean entertainment industry.
                     </p>
                 </div>
 
@@ -195,43 +194,43 @@
 
                 <!-- 9 -->
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">9. Lee DongWook</h3>
+                    <h3 style="color: #FF5733;">9. Lee Dong Wook</h3>
                     <br>
                     <p class="image featured"><img src="article/assets/lee-dong-wook.webp" alt="Lee Dong Wook" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/leedongwook_official"
                             target="_blank">@leedongwook_official</a><br>
-                        <b>Followers:</b> 18.4 million<br>
+                        <b>Followers:</b> 18.2 million<br>
                         <b>Korean Name:</b> 이동욱 (Hanja: 李棟旭)<br>
                         <b>Date of Birth:</b> November 6, 1981<br>
                         <b>About:</b>
                         Lee Dong-wook, a versatile Korean drama actor, host, model, and entertainer, is celebrated for
                         his diverse roles in television dramas. Renowned for his captivating performances, he's best
                         known for leading roles in acclaimed series like "My Girl" (2005), "Scent of a Woman" (2011),
-                        "Guardian: The Lonely and Great God" (2016–2017), and "Tale of the Nine Tailed" (2020). Beyond
-                        acting, he's also hosted popular talk shows like "Strong Heart" (2012–2013) and "Wook Talk"
-                        (2019). With his charm and talent, Lee Dong-wook continues to captivate audiences across various
-                        entertainment platforms.
+                        "Guardian: The Lonely and Great God" (2016–2017), "Tale of the Nine Tailed" (2020), and Disney+'s
+                        action hit "A Shop for Killers" (2024). Beyond acting, he's also hosted popular talk shows like
+                        "Strong Heart" (2012–2013) and "Wook Talk" (2019). With his charm and talent, Lee Dong-wook
+                        continues to captivate audiences across various entertainment platforms.
                     </p>
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">8. Nam JooHyuk</h3>
+                    <h3 style="color: #FF5733;">8. Nam Joo Hyuk</h3>
                     <br>
                     <p class="image featured"><img src="article/assets/nam-joo-hyuk.webp" alt="Nam Joo Hyuk" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/skawngur"
                             target="_blank">@skawngur</a><br>
-                        <b>Followers:</b> 19.5 million<br>
+                        <b>Followers:</b> 19.3 million<br>
                         <b>Korean:</b> 남주혁<br>
                         <b>Date of Birth:</b> February 22, 1994<br>
                         <b>About:</b>
                         Nam Joo-hyuk is a South Korean model turned Korean drama actor, known for his remarkable
                         performances in popular dramas like "Weightlifting Fairy Kim Bok-joo" (2016), "Start Up" (2020),
-                        and "Twenty-Five Twenty-One" (2022). Noteworthy roles in "The Light in Your Eyes" (2019) and
-                        "The School Nurse Files" (2020) have further solidified his status as one of South Korea's most
-                        promising talents. With his charm and versatility, Nam Joo-hyuk continues to captivate
-                        audiences, earning him a devoted fan base.
+                        "Twenty-Five Twenty-One" (2022), and the action-thriller "Vigilante" (2023). Noteworthy roles in
+                        "The Light in Your Eyes" (2019) and "The School Nurse Files" (2020) have further solidified his
+                        status as one of South Korea's most promising talents. With his charm and versatility, Nam
+                        Joo-hyuk continues to captivate audiences, earning him a devoted fan base.
                     </p>
                 </div>
                 <div class="content-ads">
@@ -258,38 +257,35 @@
                         <b>About:</b>
                         Song Kang is a talented Korean drama actor known for his captivating lead roles in various
                         television series. His notable works include "Love Alarm" (2019–2021), "Sweet Home" (2020–2024),
-                        "Navillera" (2021), "Nevertheless" (2021), "Forecasting Love and Weather" (2022), and "My Demon"
-                        (2023). With his widespread recognition, he's affectionately referred to as the "Son of
-                        Netflix," owing to the majority of his series being aired on the platform.
+                        "Navillera" (2021), "Nevertheless" (2021), "Forecasting Love and Weather" (2022), and <a href="/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung">"My Demon" (2023–2024)</a>. He is also set to reunite with Kim So-hyun in the upcoming 2027 webtoon drama <a href="/article/Upcoming-Webtoon-Based-K-Dramas-2027">"White Scandal"</a>. With his widespread recognition, he's affectionately referred to as the "Son of Netflix," owing to the majority of his series being aired on the platform.
                     </p>
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">6. Hwang InYoup</h3>
+                    <h3 style="color: #FF5733;">6. Hwang In Youp</h3>
                     <br>
                     <p class="image featured"><img src="article/assets/hwang-in-youp.webp" alt="Hwang In Youp" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/hi_high_hiy"
                             target="_blank">@hi_high_hiy</a><br>
-                        <b>Followers:</b> 24.1 million<br>
+                        <b>Followers:</b> 23.9 million<br>
                         <b>Korean Name:</b> 황인엽 (Hanja: 黃寅燁)<br>
                         <b>Date of Birth:</b> January 19, 1991<br>
                         <b>About:</b>
                         Hwang In-youp is a versatile Korean drama actor, model, and singer, who gained international
-                        recognition for his role in the hit drama "True Beauty" (2020–21). His captivating performance
-                        in "The Sound of Magic" (2022) and lead role in "Why Her" (2022) further showcased his talent
-                        and charisma. With his rising popularity, Hwang In-youp continues to make waves in the Korean
-                        entertainment industry, captivating audiences with his charm and versatility.
+                        recognition for his role in the hit drama "True Beauty" (2020–21). His captivating performances
+                        in "The Sound of Magic" (2022), "Why Her" (2022), and "Family by Choice" (2024) further
+                        showcased his talent and charisma—and fans can look forward to seeing him lead the upcoming 2027 webtoon adaptation <a href="/article/Upcoming-Webtoon-Based-K-Dramas-2027">"Romance 101"</a>.
                     </p>
                 </div>
                 <div class="content-section">
                     <h3 style="color: #FF5733;">5. Park Seo Joon</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/park-seo-jun.webp" alt="" /></p>
+                    <p class="image featured"><img src="article/assets/park-seo-jun.webp" alt="Park Seo Joon" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/bn_sj2013"
                             target="_blank">@bn_sj2013</a><br>
-                        <b>Followers:</b> 24.5 million<br>
+                        <b>Followers:</b> 24.3 million<br>
                         <b>Korean Name:</b> 박용규 (박서준)<br>
                         <b>Date of Birth:</b> December 16, 1988<br>
                         <b>About:</b>
@@ -305,21 +301,23 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">4. Lee JongSuk</h3>
+                    <h3 style="color: #FF5733;">4. Ji Chang Wook</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-jong-suk.webp" alt="" /></p>
+                    <p class="image featured"><img src="article/assets/ji-chang-wook.webp" alt="Ji Chang Wook" /></p>
                     <p>
-                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/jongsuk0206"
-                            target="_blank">@jongsuk0206</a><br>
-                        <b>Followers:</b> 25.4 million<br>
-                        <b>Korean Name:</b> 이종석<br>
-                        <b>Date of Birth:</b> September 14, 1989<br>
+                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/jichangwook"
+                            target="_blank">@jichangwook</a><br>
+                        <b>Followers:</b> 25.7 million<br>
+                        <b>Korean Name:</b> 지창욱<br>
+                        <b>Date of Birth:</b> July 5, 1987<br>
                         <b>About:</b>
-                        Lee Jong-suk, a prominent Korean Drama actor and model, gained widespread recognition for his
-                        breakout role in "School 2013" (2012). Celebrated for his performances in dramas like "I Can
-                        Hear Your Voice" (2013), "Doctor Stranger" (2014), "Pinocchio" (2014), "W" (2016), "While You
-                        Were Sleeping" (2017), "Romance Is a Bonus Book" (2019), and "Big Mouth" (2022), he continues to
-                        captivate audiences with his charm and talent.
+                        Ji Chang-wook, a renowned Korean Drama actor and singer, gained widespread acclaim for his
+                        portrayal of Dong-hae in the daily drama series "Smile Again" (2010–2011), marking the beginning
+                        of his successful career. With notable performances in various television series like "Warrior
+                        Baek Dong-soo" (2011), "Empress Ki" (2013–2014), "Healer" (2014–2015), "The K2" (2016),
+                        "Suspicious Partner" (2017), "Melting Me Softly" (2019), "Backstreet Rookie" (2020), "Lovestruck
+                        in the City" (2020–2021), "The Sound of Magic" (2022), "If You Wish Upon Me" (2022), "The Worst
+                        of Evil" (2023), "Welcome to Samdal-ri" (2023–2024), "Gangnam B-Side" (2024), and <a href="/october-2026-korean-drama-full-list">"Merry Berry Love" (2026)</a>, he continues to showcase his talent and captivate audiences worldwide.
                     </p>
                 </div>
 
@@ -336,35 +334,28 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">3. Ji ChangWook</h3>
+                    <h3 style="color: #FF5733;">3. Lee Jong Suk</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/ji-chang-wook.webp" alt="" /></p>
+                    <p class="image featured"><img src="article/assets/lee-jong-suk.webp" alt="Lee Jong Suk" /></p>
                     <p>
-                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/jichangwook"
-                            target="_blank">@jichangwook</a><br>
-                        <b>Followers:</b> 27.5 million<br>
-                        <b>Korean Name:</b> 지창욱<br>
-                        <b>Date of Birth:</b> July 5, 1987<br>
+                        <b>Instagram Handle:</b> <a href="https://www.instagram.com/jongsuk0206"
+                            target="_blank">@jongsuk0206</a><br>
+                        <b>Followers:</b> 26.2 million<br>
+                        <b>Korean Name:</b> 이종석<br>
+                        <b>Date of Birth:</b> September 14, 1989<br>
                         <b>About:</b>
-                        Ji Chang-wook, a renowned Korean Drama actor and singer, gained widespread acclaim for his
-                        portrayal of Dong-hae in the daily drama series "Smile Again" (2010–2011), marking the beginning
-                        of his successful career. With notable performances in various television series like "Warrior
-                        Baek Dong-soo" (2011), "Empress Ki" (2013–2014), "Healer" (2014–2015), "The K2" (2016),
-                        "Suspicious Partner" (2017), "Melting Me Softly" (2019), "Backstreet Rookie" (2020), "Lovestruck
-                        in the City" (2020–2021), "The Sound of Magic" (2022), "If You Wish Upon Me" (2022), "The Worst
-                        of Evil" (2023), and "Welcome to Samdal-ri" (2023–2024), he continues to showcase his talent and
-                        captivate audiences worldwide.
+                        Moving up to claim the #3 spot on Instagram, Lee Jong-suk is a prominent Korean Drama actor and model who gained widespread recognition for his breakout role in "School 2013" (2012). Celebrated for his performances in hit dramas like "I Can Hear Your Voice" (2013), "Doctor Stranger" (2014), "Pinocchio" (2014), "W" (2016), "While You Were Sleeping" (2017), "Romance Is a Bonus Book" (2019), and "Big Mouth" (2022), he continues to captivate global audiences with his charm and versatility.
                     </p>
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">2. Lee MinHo</h3>
+                    <h3 style="color: #FF5733;">2. Lee Min Ho</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-min-ho.webp" alt="" /></p>
+                    <p class="image featured"><img src="article/assets/lee-min-ho.webp" alt="Lee Min Ho" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/actorleeminho"
                             target="_blank">@actorleeminho</a><br>
-                        <b>Followers:</b> 33.4 million<br>
+                        <b>Followers:</b> 33.2 million<br>
                         <b>Korean Name:</b> 이민호 (Hanja: 李敏鎬)<br>
                         <b>Date of Birth:</b> June 22, 1987<br>
                         <b>About:</b>
@@ -372,31 +363,32 @@
                         portrayal of Gu Jun-pyo in "Boys Over Flowers" (2009), winning the Best New Actor – Television
                         award at the 45th Baeksang Arts Awards. With an impressive body of work including acclaimed
                         television series like "City Hunter" (2011), "The Heirs" (2013), "The Legend of the Blue Sea"
-                        (2016), and "The King: Eternal Monarch" (2020), along with films like "Gangnam Blues" (2015) and
+                        (2016), "The King: Eternal Monarch" (2020), and <a href="/article/10-reasons-why-lee-min-ho-new-drama-when-the-stars-gossip-failed">"When the Stars Gossip" (2025)</a>, along with films like "Gangnam Blues" (2015) and
                         "Bounty Hunters" (2016), he has established himself as a top Hallyu star. Additionally, he
-                        starred in the Apple TV+ period drama "Pachinko" (2022), further solidifying his international
+                        starred in the Apple TV+ period drama "Pachinko" (2022–2024), further solidifying his international
                         acclaim and immense popularity.
                     </p>
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">1. Cha EunWoo</h3>
+                    <h3 style="color: #FF5733;">1. Cha Eun Woo</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/cha-eunwoo.webp" alt="" /></p>
+                    <p class="image featured"><img src="article/assets/cha-eunwoo.webp" alt="Cha Eun Woo" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/eunwo.o_c"
                             target="_blank">@eunwo.o_c</a><br>
-                        <b>Followers:</b> 46.3 million<br>
+                        <b>Followers:</b> 45.8 million<br>
                         <b>Korean Name:</b> 이동민<br>
                         <b>Date of Birth:</b> March 30, 1997<br>
                         <b>About:</b>
-                        Hailing from South Korea, Lee Dong-min, known as Cha Eun-woo, is a singer, actor, and model,
-                        recognized for his role in the boy band Astro. With striking features, he's a popular figure in
-                        K-Pop. His leading role in "My ID is Gangnam Beauty" (2018) boosted his fame, followed by "True
-                        Beauty" (2020). He won the Rookie Award at the 2020 SBS Entertainment Awards. Eun-woo's charm
-                        also shines in variety shows like "Master in the House" (2020). He's celebrated for his elegance
-                        and versatility in the entertainment industry.
+                        Holding onto the #1 spot by a wide margin, Lee Dong-min—known worldwide as Cha Eun-woo—is a singer, actor, and model recognized as a member of ASTRO. After breaking out in "My ID is Gangnam Beauty" (2018) and "True Beauty" (2020–2021), he expanded his range with "Island" (2022–2023), "Wonderful World" (2024), and Netflix's "The Wonderfools" (2026). Check out our full feature on <a href="/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors">15 K-Pop Idols Who Became Top K-Drama Actors</a> to read more about his journey.
                     </p>
+                </div>
+
+                <div class="intro-section" style="margin-top:2em;">
+                    <h3 style="color: #3c3b3b;">Rising Star to Watch &amp; More K-Drama Rankings</h3>
+                    <p><strong>Rising Star Just Outside the Top 10:</strong> Following his breakout phenomenon in <em>Lovely Runner</em> and upcoming Netflix live-action series <a href="/article/Upcoming-Webtoon-Based-K-Dramas-2027"><em>Solo Leveling</em> (2027)</a>, <strong>Byeon Woo-seok</strong> (<a href="https://www.instagram.com/byeonwooseok" target="_blank">@byeonwooseok</a>) is rapidly closing in on the Top 10 with ~17.0 million followers.</p>
+                    <p>Also explore our <a href="/top-10-most-followed-kdrama-actresses-on-instagram">Top 10 Most Followed K-Drama Actresses on Instagram</a> and <a href="/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors">15 K-Pop Idols Who Became Top K-Drama Actors</a>.</p>
                 </div>
 
                 <div class="content-ads">
@@ -461,7 +453,7 @@
                                 class="label">Instagram</span></a></li>
                     <!-- <li><a href="#" class="icon solid fa-pinterest"><span class="label">Email</span></a></li> -->
                 </ul>
-                <p class="copyright">&copy; top2tenasia 2023.</p>
+                <p class="copyright">&copy; top2tenasia 2026.</p>
             </section>
 
         </section>
