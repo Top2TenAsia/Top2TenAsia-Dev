@@ -1,103 +1,142 @@
-<!DOCTYPE HTML>
-<html>
-	<head>
-	<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<?php
+require_once __DIR__ . '/includes/config.php';
+$bp = rtrim(base_path(), '/');
+$canonical_url = site_url('/about-us');
+?>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About Us | Top2Ten Asia — Korean Drama &amp; K-Pop News</title>
+    <meta name="description" content="Learn about Top2Ten Asia, founded in 2020 by Harish and Manish Panwar to cover Korean dramas, actor rankings, upcoming K-drama schedules, and K-pop news." />
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>" />
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:title" content="About Top2Ten Asia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="<?php echo htmlspecialchars($canonical_url); ?>" />
+    <meta property="og:image" content="<?php echo htmlspecialchars(site_url('/assets/top2ten-brand-og.jpg')); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo htmlspecialchars($bp); ?>/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-16x16.png" />
+</head>
+<body class="is-preload">
+    <div id="wrapper">
+        <?php include __DIR__ . '/article/header.php'; ?>
 
-  gtag('config', 'UA-160757768-2');
-</script>
-  <title>Top2Ten Asia [Trending News & Updates On K-Drama & K-pop News]</title>
-  <meta charset="utf-8">
- <meta name="viewport" content="width=device-width, initial-scale = 1.0, maximum-scale=1.0, user-scalable=no" />
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-  <link rel="canonical" href="/" />
-  <link rel="stylesheet" href="article/assets/css/main.css" />
-  <script src="type.js"></script>
-   <meta name="description" content="Top2Ten Asia posts Top 10 list Updates & Trending news on K-drama, J-Drama, K-pop, J-pop">
-  <meta name="keywords" content="top2ten asia,TOP2TEN ASIA,Top2Ten Asia,top2ten,K-POP BLOG,k-pop blog,k-pop,anime,anime blog,k-drama blog, Anime, K-Drama, K-Drama blog, k-drama, k-drama blog, K-Drama Blog, Korean Drama Blog, Korean Drama, chinese drama, japanese drama ">
+        <div id="main_other">
+            <section class="ed-about-banner">
+                <div class="ed-about-banner-text">
+                    <span class="ed-eyebrow">Independent K-Culture Publication</span>
+                    <h1>About Top2Ten Asia</h1>
+                    <p>Curated Korean drama rankings, 2026&ndash;2027 premiere calendars, cast profiles, and K-pop stories built for fans around the world since March 2020.</p>
+                    <div class="ed-banner-actions">
+                        <a href="<?php echo htmlspecialchars($bp . '/top-10-lists'); ?>" class="ed-btn-primary">Explore Top 10 Lists</a>
+                        <a href="<?php echo htmlspecialchars($bp . '/trending'); ?>" class="ed-btn-outline">Trending Stories</a>
+                    </div>
+                </div>
+                <div class="ed-about-banner-media">
+                    <img src="<?php echo htmlspecialchars($bp); ?>/assets/top2ten-brand-og.jpg" alt="Top2Ten Asia Brand Banner" loading="lazy" />
+                </div>
+            </section>
 
-  <meta name="Owner" content="Harish Panwar">
-	</head>
-	<body class="is-preload">
-			<div id="wrapper">
-			<?php include 'article/header.php';?>
+            <div class="ed-stats-strip">
+                <div class="ed-stat-tile">
+                    <strong>2020</strong>
+                    <span>Founded on March 21</span>
+                </div>
+                <div class="ed-stat-tile">
+                    <strong>100+</strong>
+                    <span>Curated Guides &amp; Lists</span>
+                </div>
+                <div class="ed-stat-tile">
+                    <strong>128K+</strong>
+                    <span>Instagram Community</span>
+                </div>
+                <div class="ed-stat-tile">
+                    <strong>65K+</strong>
+                    <span>Facebook Readers</span>
+                </div>
+            </div>
 
-				<!-- Menu -->
-					<section id="menu">
+            <div class="ed-two-col">
+                <article class="post ed-info-card">
+                    <span class="ed-eyebrow">Origin</span>
+                    <h2>Our Story</h2>
+                    <p>Top2Ten Asia began in early 2020 when founder <strong>Harish Panwar</strong> started sharing K-drama recommendations with friends on Instagram under <strong>@top2ten.asia</strong>. On <strong>June 16, 2020</strong>, he partnered with co-founder <strong>Manish Panwar</strong> in New Delhi, India to launch this full publication.</p>
+                    <p>Today, Top2Ten Asia connects K-drama and K-pop fans across Asia, the Americas, and Europe with clear, spoiler-conscious guides, real-time release trackers, and community trivia.</p>
 
-						<!-- Search -->
-							<section>
-								<form class="search" method="get" action="#">
-									<input type="text" name="query" placeholder="Search" />
-								</form>
-							</section>
+                    <div class="ed-founders-box">
+                        <img src="<?php echo htmlspecialchars($bp); ?>/assets/top2ten-cat-icon.png" alt="Top2Ten Asia" width="44" height="44" />
+                        <div>
+                            <strong>Harish Panwar &amp; Manish Panwar</strong>
+                            <span>Founders &amp; Editors &bull; New Delhi, India</span>
+                        </div>
+                    </div>
+                </article>
 
-						<!-- Links -->
-							<section>
-								<ul class="links">
-									<li>
-										<a href="#">
-											<h3>Lorem ipsum</h3>
-											<p>Feugiat tempus veroeros dolor</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<h3>Dolor sit amet</h3>
-											<p>Sed vitae justo condimentum</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<h3>Feugiat veroeros</h3>
-											<p>Phasellus sed ultricies mi congue</p>
-										</a>
-									</li>
-									<li>
-										<a href="#">
-											<h3>Etiam sed consequat</h3>
-											<p>Porta lectus amet ultricies</p>
-										</a>
-									</li>
-								</ul>
-							</section>
+                <article class="post ed-info-card">
+                    <span class="ed-eyebrow">Editorial Coverage</span>
+                    <h2>What We Publish</h2>
+                    <div class="ed-feature-list">
+                        <div class="ed-feature-item">
+                            <span class="ed-feature-dot">01</span>
+                            <div>
+                                <strong>Top 10 Watchlists &amp; Year-End Rankings</strong>
+                                <p>Genre guides (rom-com, thriller, revenge, sci-fi), Netflix picks, and annual best-of lists.</p>
+                            </div>
+                        </div>
+                        <div class="ed-feature-item">
+                            <span class="ed-feature-dot">02</span>
+                            <div>
+                                <strong>Upcoming K-Drama Release Trackers</strong>
+                                <p>Confirmed premiere dates, episode counts, networks, and global OTT streaming info.</p>
+                            </div>
+                        </div>
+                        <div class="ed-feature-item">
+                            <span class="ed-feature-dot">03</span>
+                            <div>
+                                <strong>Actor Filmographies &amp; Idol Spotlights</strong>
+                                <p>Deep dives into top Korean actors, OST milestones, and K-pop idols turning into lead stars.</p>
+                            </div>
+                        </div>
+                        <div class="ed-feature-item">
+                            <span class="ed-feature-dot">04</span>
+                            <div>
+                                <strong>Interactive Quizzes &amp; Personal Watchlists</strong>
+                                <p>Play K-drama trivia or bookmark rankings straight to your personal browser watchlist.</p>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
 
-						<!-- Actions -->
-							<section>
-								<ul class="actions stacked">
-									<li><a href="#" class="button large fit">Log In</a></li>
-								</ul>
-							</section>
+            <article class="post ed-connect-cta">
+                <div>
+                    <h2>Press, Corrections &amp; Collaborations</h2>
+                    <p>Want to pitch a story, share official release stills, or inquire about partnerships? Reach our editorial desk anytime at <a href="mailto:contact@top2tenasia.xyz">contact@top2tenasia.xyz</a>.</p>
+                </div>
+                <div class="ed-banner-actions">
+                    <a href="<?php echo htmlspecialchars($bp . '/contact-us'); ?>" class="ed-btn-primary">Contact Our Team</a>
+                    <a href="<?php echo htmlspecialchars($bp . '/support-us'); ?>" class="ed-btn-outline">Support Our Work</a>
+                </div>
+            </article>
 
-					</section>
+            <?php include __DIR__ . '/includes/newsletter-box.php'; ?>
+        </div>
 
-				<!-- Main -->
-					<div id="main">
-            <div class="title"><h1>About Us</h1></div>
-						<p>Top2Ten Asia is a Korean entertainment media website providing complete coverage of Korean Drama and pop culture.
-            Founded on <strong>March 21, 2020</strong>, Top2Ten Asia has become one of the famous entertainment websites for all the latest news on Korean celebrities, 
-            music, TV shows, movies, and style, bringing you exclusive content.</p><br>
+        <?php include __DIR__ . '/includes/site-footer.php'; ?>
+    </div>
 
-						<h2>OUR STORY</h2>
-						<p>Top2Ten Asia&rsquo;s journey began in 2020 when a lonely fan created a Korean drama and pop music Instagram page named &ldquo;top2ten.asia&rdquo; and, after a few months, on 16 June 2020, created the fan site top2tenasia.xyz from his home in New Delhi. As a fan of K-Drama and K-pop, <strong>Harish Panwar</strong> (Founder of Top2Ten Asia) initially started his site and Instagram page with his brother and Co-Founder, <strong>Manish Panwar</strong>, with the goal of providing a place where he and his Indian K-Drama and K-pop friends could share their love for Korean content and their counterparts. However, Top2Ten Asia quickly gained attraction in the Korean pop culture fan world and has grown into one of the most distinct media, with <strong>128K+ followers on Instagram</strong> and <strong>65K+ on Facebook</strong>, plus readers regularly visiting the website.</p>
-						<p>Facebook: <a href="https://www.facebook.com/top2ten.asia/">facebook.com/top2ten.asia</a> &nbsp;|&nbsp; Instagram: <a href="https://www.instagram.com/top2ten.asia/">@top2ten.asia</a></p>
-						<h2>CONTACT US</h2>
-						<p>Email &mdash; Press and media inquiries: <a href="mailto:top2tenasia@gmail.com">top2tenasia@gmail.com</a></p>
-					</div>
-
-			</div>
-
-		<!-- Scripts -->
-			<script src="article/assets/js/jquery.min.js"></script>
-			<script src="article/assets/js/browser.min.js"></script>
-			<script src="article/assets/js/breakpoints.min.js"></script>
-			<script src="article/assets/js/util.js"></script>
-			<script src="article/assets/js/main.js"></script>
-
-	</body>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/jquery.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/browser.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/breakpoints.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/util.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/main.js" defer></script>
+</body>
 </html>

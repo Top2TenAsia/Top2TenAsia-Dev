@@ -1,111 +1,57 @@
-﻿
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 <title>Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie</title>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
 <meta charset="UTF-8">
 <meta property="og:site_name" content="Top2Ten Asia" />
 <meta property="og:title" content="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" />
-<link rel="canonical" href="/Park-Go-Bum-Joins-Gong-Yoo-And-Bae-Suzy-For-An-Upcoming-Movie" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/Park-Go-Bum-Joins-Gong-Yoo-And-Bae-Suzy-For-An-Upcoming-Movie" />
 <meta name="description" content="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" />
 <meta name="keywords" content="Park Go Bum, Goong Yoo, Bae Suzy, Wonderland, new movie">
 <meta name="owner" content="Harish Panwar">
 
-<style>
-	.container{
-		width: 95%
-	}
-.test{
-      width:100%;
-  }
-  h1{
-         font-size:28px;
-         font-family:calibri;
-         letter-spacing:0.2ex;
-     }
-  h2 {
-    font-size:22px;
-    font-family:calibri;
-    
-   
-  }
-  h3{
-      font-size:18px;
-      font-family:calibri;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     .container{
-		width: 100%
-	}
-     h1{
-         font-size:19px;
-         font-family:times new roman;
-     }
-  h2 {
-    font-size:18px;
-     font-family:times new roman;
-   
-  }
-  h3{
-      font-size:17px;
-      font-family:times new roman;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      
-  }
- .test{
-      width:100%;
-  }
-}
-html {
-  scroll-behavior: smooth;
-}
- a:hover{
-  color: coral;
-}
-.videoWrapper {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
-}
-.videoWrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" />
+    <meta property="og:description" content="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/Park-Go-Bum-Joins-Gong-Yoo-And-Bae-Suzy-For-An-Upcoming-Movie" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/wonderland.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie",
+        "description": "Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie",
+        "image": "https://www.top2tenasia.xyz/assets/wonderland.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Park-Go-Bum-Joins-Gong-Yoo-And-Bae-Suzy-For-An-Upcoming-Movie" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 <br>
 <div class="container">
 <div class="row">
 <div class="col-md-8">
 <center style="background-color: coral;margin-top:-2.6ex;"><p id="demo" style="color: white;font-size: 25px;"></p></center>
-<center><img src="assets/wonderland.webp" class="img-thumbnail test"></center>
+<center><img src="assets/wonderland.webp" class="img-thumbnail test" alt="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" loading="lazy" decoding="async"></center>
 <center><h1>Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie</h1></center>
 <h2 style="text-align:center;color: orange">
 <span class="fa fa-star checked"></span>
@@ -125,13 +71,13 @@ html {
 <hr>
 <div class="row">
 <a href="https://www.facebook.com/Top2Ten-105271447753021/" target="blank">
-<div class="col-md-6" style="background-color: #3b5998;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
+<div class="col-md-6" style="background-color: #3b5998;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
 <center>
 Follow us on Facebook <i class="fa fa-facebook-square"></i>
 </center>
 </div> </a>
 <a href="https://www.instagram.com/top2ten.asia/" target="blank">
-<div class="col-md-6" style="background-color: #e4405f;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
+<div class="col-md-6" style="background-color: #e4405f;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
 <center>
 Follow us on Instagram <i class="fa fa-instagram"></i>
 </center>
@@ -197,7 +143,7 @@ There will be two more characters, <a href="https://en.wikipedia.org/wiki/Jung_Y
 <div class="row" style="margin-top:2.5ex;border: 1px solid #ccc;border-radius: 4px;">
 <div class="col-md-5">
 <a href="/top-10-best-korean-drama-of-the-decade">
-<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="col-md-7">
@@ -211,7 +157,7 @@ Top 10 best Korean drama of decade</h2>
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;">
 <div class="col-md-5">
 <a href="/best-korean-drama-from-each-year">
-<img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+<img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="col-md-7">
@@ -226,7 +172,7 @@ Best korean drama from each year</h2>
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;">
 <div class="col-md-5">
 <a href="/Lee-Min-Ho-Donates-350-Million-Won-to-COVID-19-funds-to-help-children">
-<img src="assets/min-ho.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+<img src="assets/min-ho.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Park Bo-Gum Joins Gong Yoo And Bae Suzy For An Upcoming Movie" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="col-md-7">

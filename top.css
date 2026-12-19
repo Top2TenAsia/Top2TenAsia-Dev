@@ -1,31 +1,27 @@
-.active{
-  		background-color: #3b5998;
-  	}
-  	body {
-    overflow-x: hidden; //horizontal
-    overflow-y: scroll; //vertical
+.active {
+  background-color: #3b5998;
+}
+body {
+  overflow-x: hidden;
+  overflow-y: scroll;
 }
 .checked {
   color: orange;
 }
-.half{
-  color:orange;
-  color-rendering: 50%;
+.half {
+  color: orange;
 }
-h2{
-  font-family: Comic Sans, Comic Sans MS, cursive;
+h2 {
+  font-family: "Raleway", Helvetica, sans-serif;
+  font-weight: 700;
 }
-a:hover{
+a:hover {
   text-decoration: none;
-  color: coral
-  }
-  h3{
-    font-size: 20px;
-  }
-  a:hover{
-      color:coral;
-  }
-
-  .navbar-nav a:hover{
-      color: blue;
-  }
+  color: coral;
+}
+h3 {
+  font-size: 20px;
+}
+.navbar-nav a:hover {
+  color: #2ebaae;
+}

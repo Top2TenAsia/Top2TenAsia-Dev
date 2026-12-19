@@ -3,8 +3,8 @@ $year = 2024;
 $title = "Top 10 Best Korean Dramas of $year";
 $slug = "best-korean-drama-$year";
 $canonical = "/top10-article/$slug";
-$description = "The best K-dramas of $year—from Queen of Tears and Doctor Slump to Marry My Husband and Lovely Runner. Our ranked list of the top 10 Korean dramas of $year.";
-$featured_img = "assets/k-drama.png";
+$description = "The best K-dramas of {$year} — from Queen of Tears and Doctor Slump to Marry My Husband and Lovely Runner. Our ranked list of the top 10 Korean dramas of $year.";
+$featured_img = "article/assets/top-10-list/kim-ji-won.webp";
 $list = [
     ['num' => 10, 'name' => 'Nothing Uncovered', 'sub' => '2024', 'img' => 'assets/signal.webp', 'text' => 'A thriller about a reporter and a detective digging into a serial murder case. Tense and twisty.'],
     ['num' => 9,  'name' => 'The Bequeathed', 'sub' => '2024', 'img' => 'assets/evil-flower.webp', 'text' => 'Netflix thriller about a woman who inherits a family cemetery. Dark family secrets and murder.'],

@@ -3,8 +3,8 @@ $year = 2021;
 $title = "Top 10 Best Korean Dramas of $year";
 $slug = "best-korean-drama-$year";
 $canonical = "/top10-article/$slug";
-$description = "The best K-dramas of $year—from Squid Game and Hometown Cha-Cha-Cha to The Red Sleeve and Vincenzo. Our ranked list of the top 10 Korean dramas to watch from $year.";
-$featured_img = "assets/k-drama.png";
+$description = "The best K-dramas of {$year} — from Squid Game and Hometown Cha-Cha-Cha to The Red Sleeve and Vincenzo. Our ranked list of the top 10 Korean dramas to watch from $year.";
+$featured_img = "assets/vincenzo.webp";
 $list = [
     ['num' => 10, 'name' => 'Happiness', 'sub' => '2021', 'img' => 'assets/human.jpg', 'text' => 'A thriller set in a quarantined apartment complex where residents turn into "mad people." Han Hyo-joo and Park Hyung-sik star in this tense, topical drama about survival and humanity.'],
     ['num' => 9,  'name' => 'One Ordinary Day', 'sub' => '2021', 'img' => 'assets/city.jpg', 'text' => 'Kim Soo-hyun leads this crime drama about a man accused of murder after one night. A gripping adaptation that keeps viewers questioning the truth.'],

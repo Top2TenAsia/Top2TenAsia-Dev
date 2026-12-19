@@ -9,22 +9,14 @@ if (session_status() === PHP_SESSION_NONE) {
 <html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>Must-Watch K-Dramas Starring Kim Yoo Jung: Top 7 Highest-Rated Series (IMDb &amp; MyDramaList)</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="Discover the 7 best and highest-rated Kim Yoo Jung K-dramas on IMDb and MyDramaList—from 100 Days of Deception (2026) and Dear X (2025) to My Demon, Love in the Moonlight, and Moon Embracing the Sun—complete with plots, ratings, and fan reviews." />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"
@@ -34,8 +26,7 @@ if (session_status() === PHP_SESSION_NONE) {
         content="https://www.top2tenasia.xyz/article/assets/articleImage/kim-yoo-jung-dramas/cover-must-watch-kim-yoo-jung-kdramas.webp" />
     <meta property="og:url"
         content="https://www.top2tenasia.xyz/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung" />
-    <link rel="canonical"
-        href="/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung" />
     <meta property="og:description"
         content="From her record-breaking 2026 spy-romance 100 Days of Deception and chilling turn in Dear X to My Demon and Love in the Moonlight, explore Kim Yoo Jung's 7 highest-rated K-dramas with IMDb &amp; MyDramaList scores and viewer reviews." />
     <meta name="keywords"
@@ -43,8 +34,8 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="owner" content="Harish Panwar">
     <style>
         .post.article-accent-sections h3 {
-            color: #FF5733;
-            font-family: "Raleway", Helvetica, sans-serif;
+            color: #e11d48;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             font-size: 1.15em;
             letter-spacing: 0.04em;
@@ -79,7 +70,7 @@ if (session_status() === PHP_SESSION_NONE) {
             padding: 1em 1.25em;
             background: #fdfaf8;
             border: 1px solid #ece6e2;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             border-radius: 0 8px 8px 0;
             font-size: 0.94em;
             line-height: 1.75;
@@ -106,7 +97,7 @@ if (session_status() === PHP_SESSION_NONE) {
         }
         .fan-buzz-box {
             background: #fff8f5;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             padding: 0.95em 1.2em;
             margin: 0.9em 0 1.4em;
             border-radius: 0 8px 8px 0;
@@ -126,7 +117,7 @@ if (session_status() === PHP_SESSION_NONE) {
             background: #fff;
         }
         .drama-schedule-table th {
-            background: #f55331;
+            background: #ff4b5c;
             color: #fff;
             padding: 0.75em 0.9em;
             text-align: left;
@@ -214,6 +205,11 @@ if (session_status() === PHP_SESSION_NONE) {
         ]
     }
     </script>
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="single is-preload">
@@ -231,7 +227,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <article class="post article-accent-sections">
                 <header>
                     <div class="title">
-                        <h2><a href="#">Must-Watch K-Dramas Starring Kim Yoo Jung: Top 7 Highest-Rated Series</a></h2>
+                        <h1>Must-Watch K-Dramas Starring Kim Yoo Jung: Top 7 Highest-Rated Series</h1>
                         <p>From her career-high 2026 thriller-romance <em>100 Days of Deception</em> and chilling turn in <em>Dear X</em> to beloved classics—ranked with IMDb &amp; MyDramaList ratings and real fan reactions</p>
                     </div>
                     <div class="meta">
@@ -250,7 +246,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Top Ad Unit -->
                 <div class="content-ads" style="margin: 1.5em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -325,7 +320,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Mid-Article In-Content Ad -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
                         data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -372,7 +366,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Lower Mid Ad Unit -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -415,7 +408,6 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
         <!-- Bottom Ad Unit -->
         <div class="content-ads">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -432,7 +424,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             class="label">Facebook</span></a></li>
                 <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span
                             class="label">Instagram</span></a></li>
-                <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span
+                <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span
                             class="label">Email</span></a></li>
             </ul>
             <p class="copyright">&copy; <a href="#">Top2Ten Asia 2026</a>.</p>

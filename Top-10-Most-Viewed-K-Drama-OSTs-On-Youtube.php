@@ -1,26 +1,17 @@
+<?php require_once __DIR__ . '/includes/config.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <title>Top 10 Most Viewed K-Drama OSTs On Youtube</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="article/assets/css/main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="article/assets/css/main.css?v=20261231" />
     <link rel="preconnect" href="https://www.youtube-nocookie.com" crossorigin />
     <link rel="preconnect" href="https://i.ytimg.com" />
-    <?php require_once __DIR__ . '/includes/config.php'; ?>
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="mainScript.js"></script>
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Top 10 Most Viewed K-Drama OSTs On Youtube" />
     <meta property="og:type" content="article" />
@@ -29,7 +20,21 @@
     <meta property="og:image" content="https://www.top2tenasia.xyz/article/assets/top-10-list/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube.webp" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.top2tenasia.xyz/article/assets/top-10-list/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube.webp" />
-    <link rel="canonical" href="/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Most Viewed K-Drama OSTs On Youtube",
+        "description": "Top 10 most viewed K-drama OSTs on YouTube with official MVs from Goblin, Descendants of the Sun, Moon Lovers, and Itaewon Class.",
+        "image": "https://www.top2tenasia.xyz/article/assets/top-10-list/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube.webp",
+        "datePublished": "2021-05-01",
+        "dateModified": "2026-03-16",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube" }
+    }
+    </script>
     <meta name="description" content="Top 10 most viewed K-drama OSTs on YouTube (ranked by views), with playable official MV embeds, views, likes, and comments.">
     <meta name="keywords" content="Top 10 Most Viewed K-Drama OSTs On Youtube, K-Drama OST, Goblin OST, Stay With Me, Descendants of the Sun OST, Moon Lovers OST, Itaewon Class OST, Sweet Night, best K-drama songs, Korean drama music">
     <meta name="owner" content="Harish Panwar">
@@ -46,16 +51,16 @@
             box-shadow: 0 4px 16px rgba(0,0,0,0.12);
         }
         .post.ost-list .content-section h3 {
-            font-family: "Raleway", Helvetica, sans-serif;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             font-size: 1.05em;
-            color: #FF5733;
+            color: #e11d48;
             letter-spacing: 0.02em;
             line-height: 1.4;
             text-transform: none;
         }
         .post.ost-list .intro-section h3 {
-            font-family: "Raleway", Helvetica, sans-serif;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             color: #3c3b3b;
         }
@@ -154,7 +159,7 @@
             <article class="post ost-list">
                 <header>
                     <div class="title">
-                        <h2><a href="#">Top 10 Most Viewed K-Drama OSTs On Youtube</a></h2>
+                        <h1>Top 10 Most Viewed K-Drama OSTs On Youtube</h1>
                         <p>Top 10 List: K-Drama OSTs by YouTube views</p>
                     </div>
                     <div class="meta">
@@ -170,14 +175,13 @@
 
                 <span class="image featured ost-hero-wrap"><img src="article/assets/top-10-list/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube.webp" alt="Top 10 Most Viewed K-Drama OSTs on YouTube — Goblin, Descendants of the Sun, Moon Lovers, Itaewon Class" loading="eager" decoding="async" /></span>
                 <div class="content-ads">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
                 <div class="intro-section">
                     <p>K-Dramas are known for amazing casting, mesmerizing stories, and stunning visuals—and they're also famous for their <strong>OSTs (music)</strong>. An OST is the soul of a drama, giving listeners a calming and refreshing experience that stays with them long after the final episode ends.</p>
                     <p>In this list, we highlight the <strong>Top 10 most viewed K-drama OSTs on YouTube</strong>, <strong>ranked by view count (highest first)</strong>, with likes and comments shown for each official MV. From legendary hits like <em>Goblin</em> and <em>Descendants of the Sun</em> to favorites like <em>Itaewon Class</em> and <em>Moon Lovers</em>, these songs defined whole eras of K-drama fandom.</p>
-                    <p><strong style="color: #FF5733;">What you'll find in this ranking:</strong></p>
+                    <p><strong style="color: #e11d48;">What you'll find in this ranking:</strong></p>
                     <ul>
                         <li>The official title of each OST and the drama it belongs to.</li>
                         <li>Quick stats: <strong>Views</strong>, <strong>Likes</strong> and <strong>Comments</strong> on YouTube.</li>
@@ -207,7 +211,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
@@ -270,7 +273,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6606716818" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
@@ -333,7 +335,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
@@ -401,70 +402,29 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-format="auto" data-ad-client="ca-pub-2272028859368526" data-ad-slot="8842870052" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
+                <?php $article_category = 'K-Drama Top 10 List'; $article_tags = ['ost', 'k-drama', 'bts', 'idol']; include __DIR__ . '/includes/read-next-box.php'; ?>
                 <footer>
-                    <ul class="stats">
-                        <li><a href="#">Support us</a></li>
-                        <li><a href="https://www.paypal.me/harishpanwar1998" class="icon solid fa-heart">PayPal</a>
-                        </li>
-                        <i class="fab fa-google-pay"></i>
-                        <li><a href="https://paytm.me/4-XO7RC" class="icon solid fa-heart">Paytm</a></li>
-                        <li><a href="#" class="icon solid fa-heart">GPay</a></li><i class="fab fa-google-pay"></i>
-                        <li><a href="#" class="icon solid fa-heart">Phone Pay</a></li>
-                    </ul>
+                    <?php
+                    $donation_location = 'top10_ost_footer';
+                    $donation_article = 'Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube';
+                    include __DIR__ . '/includes/donation-support-links.php';
+                    ?>
                 </footer>
             </article>
 
         </div>
-
-        <section id="sidebar">
-
-            <!-- Mini Posts -->
-            <section>
-                <h2>Trending<i class="fa fa-fire trendingIcon" aria-hidden="true"></i></h2>
-                <div class="mini-posts"></div>
-            </section>
-            <!-- Posts List -->
-            <section>
-                <h2>Top 10 List</h2>
-                <ul class="posts"></ul>
-            </section>
-
-            <!-- About -->
-            <section class="blurb">
-                <h2>About</h2>
-                <p>Top2Ten Asia is a Korean entertainment media website providing complete coverage of Korean Drama and
-                    pop culture. Founded on March 21, 2020.</p>
-                <ul class="actions">
-                    <li><a href="#" class="button">Learn More</a></li>
-                </ul>
-            </section>
-
-            <!-- Footer -->
-            <section id="footer">
-                <ul class="icons">
-                    <li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span
-                                class="label">Twitter</span></a></li>
-                    <li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span
-                                class="label">Facebook</span></a></li>
-                    <li><a href="https://www.instagram.com/top2ten.asia/" class="icon brands fa-instagram"><span
-                                class="label">Instagram</span></a></li>
-                </ul>
-                <p class="copyright">&copy; top2tenasia 2025.</p>
-            </section>
-
-        </section>
+        <?php include __DIR__ . '/includes/sidebar-editorial.php'; ?>
     </div>
 
     <!-- Scripts -->
-    <script src="article/assets/js/jquery.min.js"></script>
-    <script src="article/assets/js/browser.min.js"></script>
-    <script src="article/assets/js/breakpoints.min.js"></script>
-    <script src="article/assets/js/util.js"></script>
-    <script src="article/assets/js/main.js"></script>
+    <script src="article/assets/js/jquery.min.js" defer></script>
+    <script src="article/assets/js/browser.min.js" defer></script>
+    <script src="article/assets/js/breakpoints.min.js" defer></script>
+    <script src="article/assets/js/util.js" defer></script>
+    <script src="article/assets/js/main.js" defer></script>
 
 </body>
 

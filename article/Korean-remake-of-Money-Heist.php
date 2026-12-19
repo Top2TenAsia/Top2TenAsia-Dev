@@ -1,19 +1,13 @@
-
-<html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-	    <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-160757768-2');
-        </script>
-        <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+        <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
 		<title>Korean remake of “Money Heist”</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=20261231" />
 		<!-- Website Name -->
 		<meta property="og:site_name" content="Top2Ten Asia"/>
 		<!-- Post Title -->
@@ -24,7 +18,7 @@
 		<meta property="og:image" content="https://www.top2tenasia.xyz/article/assets/Money-Heist.webp" />
 		<!-- Post Url -->
 		<meta property="og:url" content="https://www.top2tenasia.xyz/article/Korean-remake-of-Money-Heist" />
-		<link rel="canonical" href="/article/Korean-remake-of-Money-Heist" />
+		<link rel="canonical" href="https://www.top2tenasia.xyz/article/Korean-remake-of-Money-Heist" />
 		<!-- Post Description -->
 		<meta property="og:description" content="Popular show “Money Heist” is now going to have Korean
 								   remake. “Money Heist” is definitely one of the most popular
@@ -35,7 +29,31 @@
 		<meta name="keywords" content="Money heist, Park Hyung shik, Jeon soo nae, Youth Climb the barrier, Han Ji Hyun, bae in hyuk,cheer up, Park shin hye, choi tae joon, Lee Dong wook, Bae suzy, the second anna, new kdrama, korean drama, new korean drama,Cha eun woo, sweet sour chicken, true beauty, Nam  Joo Hyuk, Kim tae ri, Twenty Five Twenty One, park hae jin, jn ki joo, from now show time, choi soo young, Jang geun, kako, accidental country dairy,IU, korean drama, top2ten asia, kdrama, new kdrama, Bts, lee jong gi new drama, scarlet heart reyo, TVN's new drama, Park seo joon, park boo young, Korean movie, Park Seo Joon,What’s wrong with secretary Kim">  
 		<!-- Website Owner  -->
   		<meta name="owner" content="Harish Panwar">
-	</head>
+	
+    <meta name="description" content="Popular show “Money Heist” is now going to have Korean
+								   remake. “Money Heist” is definitely one of the most popular
+								   Netflix show and now it’s going to set new records as Korean remake.
+                                   Recently Netflix shared official trailer of Korean remake of
+                                   “Money Heist” and fans are going crazily excited about it." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Korean remake of “Money Heist”",
+        "description": "Popular show “Money Heist” is now going to have Korean 								   remake. “Money Heist” is definitely one of the most popular 								   Netflix show and now it’s going to set new records as Korean remake.                                    Recently Netflix shared official trailer of Korean remake of                                    “Money Heist” and fans are going crazily excited about it.",
+        "image": "https://www.top2tenasia.xyz/article/assets/Money-Heist.webp",
+        "datePublished": "2015-11-01",
+        "dateModified": "2015-11-01",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/article/Korean-remake-of-Money-Heist" }
+    }
+    </script>
+</head>
 	<body class="single is-preload">
 
 		<!-- Wrapper -->
@@ -51,7 +69,7 @@
 							<article class="post">
 								<header>
 									<div class="title">
-										<h2><a href="#">Korean remake of “Money Heist”</a></h2>
+										<h1>Korean remake of “Money Heist”</h1>
 										<p>Are you ready for korean money heist?</p>
 									</div>
 									<div class="meta">
@@ -59,11 +77,14 @@
 										<a href="https://www.instagram.com/art_lover_2307" class="author"><span class="name">Art Lover</span><img src="images/avatar.jpg" alt="" /></a>
 									</div>
 								</header>
+<?php $article_slug = 'Korean-remake-of-Money-Heist'; include dirname(__DIR__) . '/includes/article-views.php'; include dirname(__DIR__) . '/includes/article-stats-bar.php'; ?>
+
 								
 								<span class="image featured"><img src="assets/Money-Heist.webp" alt="" /></span>
-								<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+								
                                 <!-- article -->
-                                <ins class="adsbygoogle"
+                                <div class="content-ads">
+<ins class="adsbygoogle"
                                 style="display:block"
                                 data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6650591452"
@@ -72,6 +93,7 @@
                                 <script>
                                 (adsbygoogle = window.adsbygoogle || []).push({});
                                 </script>
+</div>
 								<p>Popular show “Money Heist” is now going to have Korean
 								   remake. “Money Heist” is definitely one of the most popular
 								   Netflix show and now it’s going to set new records as Korean remake.
@@ -120,7 +142,8 @@
 							</article>
 
 					</div>
-					<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+					
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -130,6 +153,7 @@
 <script>
  (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 					<?php include __DIR__ . '/includes/single-article-layout-split.php'; ?>
 <?php include 'mini-post.php';?>
 <?php include __DIR__ . '/includes/single-article-layout-end.php'; ?>
@@ -141,7 +165,7 @@
 							<li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
 							<li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
 							<li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+							<li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 						</ul>
 						<p class="copyright">&copy;: <a href="#">Top2Ten Asia 2022</a>.</p>
 					</section>

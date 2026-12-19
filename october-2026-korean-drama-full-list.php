@@ -13,15 +13,12 @@ if (session_status() === PHP_SESSION_NONE) {
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-160757768-2');</script>
-    <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
     <title>October 2026 Korean Dramas: Full List, Release Dates, Cast & Where to Watch</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css" />
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="<?php echo base_path(); ?>/mainScript.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="14 New K-Dramas Releasing in October 2026 You Can't Miss 🔥" />
     <meta property="og:type" content="article" />
@@ -38,16 +35,16 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="owner" content="Harish Panwar">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .post.top10-list-format .content-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #FF5733; font-size: 1.15em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; margin-top: 1.8em; margin-bottom: 0.6em; }
+        .post.top10-list-format .content-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #e11d48; font-size: 1.15em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; margin-top: 1.8em; margin-bottom: 0.6em; }
         .post.top10-list-format .content-section .image.featured { text-align: center; margin: 1em auto; }
         .post.top10-list-format .content-section .image.featured img { width: 100%; max-width: 540px; height: auto; border-radius: 10px; object-fit: cover; margin: 0 auto 1em; display: block; box-shadow: 0 6px 20px rgba(0,0,0,0.12); }
-        .post.top10-list-format .intro-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #3c3b3b; font-size: 1.2em; }
-        .drama-meta { margin: 0.8em 0 1.2em; padding: 1em 1.25em; background: #fdfaf8; border-left: 4px solid #FF5733; border-radius: 0 8px 8px 0; font-size: 0.92em; line-height: 1.7; }
+        .post.top10-list-format .intro-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #3c3b3b; font-size: 1.2em; }
+        .drama-meta { margin: 0.8em 0 1.2em; padding: 1em 1.25em; background: #fdfaf8; border-left: 4px solid #e11d48; border-radius: 0 8px 8px 0; font-size: 0.92em; line-height: 1.7; }
         .drama-meta strong { color: #222; }
-        .stream-badge { display: inline-block; background: #FF5733; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.85em; margin-left: 4px; }
+        .stream-badge { display: inline-block; background: #e11d48; color: #fff; padding: 2px 8px; border-radius: 4px; font-weight: 700; font-size: 0.85em; margin-left: 4px; }
         .schedule-table-wrap { overflow-x: auto; margin: 1.5em 0; border-radius: 8px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
         .drama-schedule-table { width: 100%; border-collapse: collapse; font-size: 0.9em; background: #fff; }
-        .drama-schedule-table th { background: #f55331; color: #fff; padding: 0.75em 1em; text-align: left; font-weight: 700; }
+        .drama-schedule-table th { background: #ff4b5c; color: #fff; padding: 0.75em 1em; text-align: left; font-weight: 700; }
         .drama-schedule-table td { padding: 0.7em 1em; border-bottom: 1px solid #eee; }
         .drama-schedule-table tr:hover { background: #fff8f5; }
         .faq-box { background: #fafafa; border: 1px solid #e9e9e9; border-radius: 8px; padding: 1.2em 1.5em; margin-bottom: 1.2em; }
@@ -149,7 +146,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <!-- Ad Placement 1: Top Mid -->
             <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
@@ -162,7 +158,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 1 -->
             <div class="content-section">
                 <h3>1. Your Personal Taxi (당신의 개인 택시) — October 1</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/your-personal-taxi.jpg" alt="Your Personal Taxi Korean Drama October 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/your-personal-taxi.jpg" alt="Your Personal Taxi Korean Drama October 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 1, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 8<br>
                     <strong>Genre:</strong> Music, Slice-of-Life, Healing Drama &nbsp;|&nbsp; <strong>Network:</strong> FOD / Netflix<br>
@@ -176,7 +172,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 2 -->
             <div class="content-section">
                 <h3>2. Between Steps (로맨스 익스퍼트 / The Love Coach) — October 5</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/between-steps.jpg" alt="Between Steps Korean Drama Choo Young Woo Kim So Hyun" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/between-steps.jpg" alt="Between Steps Korean Drama Choo Young Woo Kim So Hyun" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 5, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Genre:</strong> Youth Romantic Comedy &nbsp;|&nbsp; <strong>Also Known As:</strong> The Love Coach, Romance Expert<br>
@@ -190,7 +186,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 3 -->
             <div class="content-section">
                 <h3>3. kiDnap GAME (키드냅 게임) — October 6</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/articleImage/kidnap-game.jpg" alt="kiDnap GAME Korean Drama Lee Joon Gi Sakaguchi Kentaro" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/articleImage/kidnap-game.jpg" alt="kiDnap GAME Korean Drama Lee Joon Gi Sakaguchi Kentaro" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 6, 2026 (10:00 PM KST) &nbsp;|&nbsp; <strong>Episodes:</strong> 11<br>
                     <strong>Genre:</strong> Pan-Asian Psychological Action Thriller, Survival<br>
@@ -203,7 +199,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <!-- Ad Placement 2: Mid-List -->
             <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
@@ -211,7 +206,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 4 -->
             <div class="content-section">
                 <h3>4. Merry Berry Love (메리 베리 러브) — October 7</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/merry-berry-love.jpg" alt="Merry Berry Love Ji Chang Wook Mio Imada" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/merry-berry-love.jpg" alt="Merry Berry Love Ji Chang Wook Mio Imada" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 7, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 10<br>
                     <strong>Genre:</strong> Healing Romantic Comedy &nbsp;|&nbsp; <strong>Network:</strong> Nippon TV / Disney+<br>
@@ -225,7 +220,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 5 -->
             <div class="content-section">
                 <h3>5. Doctor X: Age of the White Mafia (닥터-X: 하얀 마피아의 시대) — October 9</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/doctor-x.jpg" alt="Doctor X Age of the White Mafia Kim Ji Won" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/doctor-x.jpg" alt="Doctor X Age of the White Mafia Kim Ji Won" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 9, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Genre:</strong> Medical Noir, Legal Thriller, Mystery &nbsp;|&nbsp; <strong>Network:</strong> SBS<br>
@@ -239,7 +234,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 6 -->
             <div class="content-section">
                 <h3>6. Take Charge of My Heart (내 마음에 차지 / Charge Me) — October 9</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/take-charge-of-my-heart.jpg" alt="Take Charge of My Heart Kim Young Kwang Chae Soo Bin" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/take-charge-of-my-heart.jpg" alt="Take Charge of My Heart Kim Young Kwang Chae Soo Bin" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 9, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 10<br>
                     <strong>Genre:</strong> Fantasy Romance, Comedy &nbsp;|&nbsp; <strong>Based On:</strong> Webtoon <em>Charge Me</em> by Hae Beon<br>
@@ -253,7 +248,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 7 -->
             <div class="content-section">
                 <h3>7. 100 Days of Deception (백일의 거짓말 / 100 Days of Lies) — October 10</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/100-days-of-deception.jpg" alt="100 Days of Deception Kim You Jung Park Jin Young" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/100-days-of-deception.jpg" alt="100 Days of Deception Kim You Jung Park Jin Young" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 10, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 16<br>
                     <strong>Genre:</strong> Historical Period Spy Romance, Action &nbsp;|&nbsp; <strong>Network:</strong> tvN, TVING<br>
@@ -266,7 +261,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <!-- Ad Placement 3: Mid-List -->
             <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
@@ -274,7 +268,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 8 -->
             <div class="content-section">
                 <h3>8. Make Me Tremble (찌릿찌릿하게 / Make Me Tingle) — October 15</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/make-me-tremble.jpg" alt="Make Me Tremble Nam Ji Hyun Kim Jae Young" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/make-me-tremble.jpg" alt="Make Me Tremble Nam Ji Hyun Kim Jae Young" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 15, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 10<br>
                     <strong>Genre:</strong> Mature Romantic Comedy, Workplace &nbsp;|&nbsp; <strong>Network:</strong> TVING<br>
@@ -288,7 +282,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 9 -->
             <div class="content-section">
                 <h3>9. Love in Disguise (위장의 사랑 / My Guilty One) — October 19</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/love-in-disguise.jpg" alt="Love in Disguise Yim Si Wan Seol In Ah" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/love-in-disguise.jpg" alt="Love in Disguise Yim Si Wan Seol In Ah" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 19, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Genre:</strong> Romance Thriller, Mystery, Gender-Bender &nbsp;|&nbsp; <strong>Network:</strong> tvN<br>
@@ -302,7 +296,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 10 -->
             <div class="content-section">
                 <h3>10. Final Table (파이널 테이블: K-셰프 2026) — October 24</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/final-table.jpg" alt="Final Table Ahn Hyo Seop Hong Hwa Yeon" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/final-table.jpg" alt="Final Table Ahn Hyo Seop Hong Hwa Yeon" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 24, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Genre:</strong> Culinary Survival, Slice-of-Life, Drama &nbsp;|&nbsp; <strong>Network:</strong> JTBC<br>
@@ -316,7 +310,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 11 -->
             <div class="content-section">
                 <h3>11. Oh! My Guard (오! 마이 가드 / It’s You, Regardless) — October 24</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/oh-my-guard.jpg" alt="Oh My Guard Jung Yong Hwa Hong Seung Hee" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/oh-my-guard.jpg" alt="Oh My Guard Jung Yong Hwa Hong Seung Hee" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 24, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 16<br>
                     <strong>Genre:</strong> Romantic Comedy, Fantasy &nbsp;|&nbsp; <strong>Network:</strong> Lifetime, Viu<br>
@@ -330,7 +324,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 12 -->
             <div class="content-section">
                 <h3>12. Summer Vacation (여름방학) — October 26</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/summer-vacation.jpg" alt="Summer Vacation Cho Yi Hyun Jin Young" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/summer-vacation.jpg" alt="Summer Vacation Cho Yi Hyun Jin Young" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 26, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 8<br>
                     <strong>Genre:</strong> Youth Mystery, Melodrama, Coming-of-Age &nbsp;|&nbsp; <strong>Network:</strong> Wavve<br>
@@ -344,7 +338,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 13 -->
             <div class="content-section">
                 <h3>13. The Perfect Lie (완벽한 거짓말 / Lie) — October 30</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/the-perfect-lie.jpg" alt="The Perfect Lie Yoo Yeon Seok Seo Hyun Jin" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/the-perfect-lie.jpg" alt="The Perfect Lie Yoo Yeon Seok Seo Hyun Jin" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 30, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Genre:</strong> Psychological Melodrama Thriller, Mystery &nbsp;|&nbsp; <strong>Network:</strong> MBC<br>
@@ -358,7 +352,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <!-- Drama 14 -->
             <div class="content-section">
                 <h3>14. Dead-End Job (허니팟 프로젝트 / Honey Pot Project) — October 30</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/dead-end-job.jpg" alt="Dead-End Job Lee Jae Wook Go Min Si Kim Min Ha" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/dead-end-job.jpg" alt="Dead-End Job Lee Jae Wook Go Min Si Kim Min Ha" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Premiere Date:</strong> October 30, 2026 &nbsp;|&nbsp; <strong>Episodes:</strong> 8<br>
                     <strong>Genre:</strong> Supernatural Horror, Dark Fantasy, Mystery Thriller &nbsp;|&nbsp; <strong>Network:</strong> Netflix<br>
@@ -371,7 +365,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
             <!-- Ad Placement 4: Above FAQs -->
             <div class="content-ads" style="margin: 2.5em 0; text-align: center;">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>

@@ -1,7 +1,7 @@
 		 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="Bae-Suzy-And-Park-Bo-Gum-Will-Be-A-Couple-In-Their-New-Movie">
-    <img src="assets/wonder.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/wonder.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Bae Suzy and Park Bo Gum in Wonderland" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -19,7 +19,7 @@
 		 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="Park-Hyung-Sik-Han-Hyo-Joo-and-Jo-Woo-Jin-Confirmed-For-New-Thriller-Drama">
-    <img src="assets/happy.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/happy.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Park Hyung Sik, Han Hyo Joo and Jo Woo Jin in Happiness" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -38,7 +38,7 @@
       <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="top-10-most-followed-kdrama-actresses-on-instagram.php">
-    <img src="assets/Suzy.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/Suzy.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Most Followed K-Drama Actresses on Instagram" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -55,7 +55,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="top-10-most-followed-kdrama-actors-on-instagram">
-    <img src="assets/In-Yeop.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/In-Yeop.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Most Followed K-Drama Actors on Instagram" loading="lazy" decoding="async" >
     </a>
     </div>
   
@@ -71,7 +71,7 @@
             </a>
 		</div>
 		  <br>
-    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <div class="content-ads">
 <!-- Tiger -->
 <ins class="adsbygoogle"
      style="display:block"
@@ -82,11 +82,12 @@
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+    </div>
 <br>
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="top-10-best-korean-drama-of-2016">
-    <img src="assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama of 2016" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -103,7 +104,7 @@
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="top-10-best-historical-korean-drama-of-all-time">
-    <img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Historical Korean Drama of All Time" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -120,7 +121,7 @@
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="best-korean-drama-from-each-year">
-    <img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -139,7 +140,7 @@
 		
 		<div class="col-md-5">
         <a href="top-10-best-korean-drama-of-the-decade">
-			<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;" >
+			<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama of the Decade" loading="lazy" decoding="async" >
             </a>
             </div>
             <div class="col-md-7">
@@ -156,7 +157,7 @@
         <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="pachinko-korean-drama-king-lee-min-ho-new-drama">
-    <img src="assets/pachinko.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/pachinko.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Pachinko Lee Min Ho New Drama" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -173,7 +174,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="Is-Lee-Jong-Suk-Dating-Kwon-Nara">
-    <img src="assets/jong-nara.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/jong-nara.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Lee Jong Suk and Kwon Nara" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -190,7 +191,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="Park-Min-Young-and-Song-KANG-New-Upcoming-Office-Romance-Drama">
-    <img src="assets/office.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/office.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Park Min Young and Song Kang Office Romance Drama" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -207,7 +208,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="park-seo-joon-new-action-thriller-movie-with-park-boo-young">
-    <img src="assets/utopia.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="assets/utopia.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Park Seo Joon and Park Bo Young Action Thriller Movie" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >

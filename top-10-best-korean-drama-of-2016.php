@@ -1,86 +1,57 @@
-
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
   <title>Top 10 Best Korean Drama Of 2016 [Highly Recommended]</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  
   
    <meta property="og:site_name" content="Top2Ten"/>
    <meta property="og:title" content="Top 10 Best Korean Drama Of 2016"/>
-<link rel="canonical" href="/top-10-best-korean-drama-of-2016" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/top-10-best-korean-drama-of-2016" />
   <meta name="description" content="Top 10 Best Korean Drama Of 2016 That Every  K-Drama Fan Must Watch">
 <meta name="keywords" content="top 10 korean best korean drama of 2016,korean best korean drama of 2016,top 10 korean best korean drama of 2016, best korean best korean drama of 2016 to watch, best korean best korean drama of 2016,top korean best korean drama of 2016, best korean drama from 2010 to 2020, best korean best korean drama of 2016 from 2010 to 2020, top korean drama from 2010 to 2020, good korean drama to watch from 2010 t0 2020, best korean drama to watch from 2010 to 2020, best korean drama of all time, most popular korean drama, best korean drama of 2016, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, gtop 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean best korean drama of 2016, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun, k2, two worlds">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" />
+    <meta property="og:description" content="Top 10 Best Korean Drama Of 2016 That Every  K-Drama Fan Must Watch" />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-best-korean-drama-of-2016" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/k2.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Best Korean Drama Of 2016 [Highly Recommended]",
+        "description": "Top 10 Best Korean Drama Of 2016 That Every  K-Drama Fan Must Watch",
+        "image": "https://www.top2tenasia.xyz/assets/k2.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-best-korean-drama-of-2016" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 
 <?php include("header.php");?>
 
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Top 10 Best Korean Drama Of 2016</h1>
+<h1 style="text-align:center;">Top 10 Best Korean Drama Of 2016</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -100,24 +71,24 @@ html {
 ?>
 <br>
  
-<h3 style="font-family: Times new roman;text-align: justify;">
+<h3 style="text-align: justify;">
 2016 is for sure the best year for every Korean Drama fan. In this year we have many legendary dramas whose memories will forever remain in our hearts. This list contains the top 10 gems of 2016 that every Korean Drama fan must watch</h3><br>
-<h4 style="font-family: Times new roman;text-align: justify;">
-<span style="color: coral;font-family: Times new roman">Criteria For Judgement</span>:
+<h4 style="text-align: justify;">
+<span style="color: coral;">Criteria For Judgement</span>:
 <br><br>
 <ul>
-<li style="color:black;font-family: Times new roman;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
+<li style="color:black;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
 </ul>
 </h4><br>
 <div class="row" id="2011">       
      <h2>&nbsp; &nbsp;10. K2</h2>
 <div class="col-md-7">
-      <img src="assets/k2.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/k2.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -147,9 +118,9 @@ When Je Ha is assigned to guard Go An Na, the reclusive illegitimate daughter of
      <div class="row" id="2017">
     <h2>&nbsp; &nbsp;9. Love In Moonlight </h2>
 <div class="col-md-7">
-      <img src="assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -180,9 +151,9 @@ When Je Ha is assigned to guard Go An Na, the reclusive illegitimate daughter of
     <div class="row">
 <h2>&nbsp; &nbsp;8. Hwarang: The Poet Warrior Youth</h2>
 <div class="col-md-7">
-<img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -216,9 +187,9 @@ In order to break the power of the nobles, who are become more and more power hu
     <div class="row" id="2013">
     <h2>&nbsp; &nbsp;7. Two Worlds </h2>
 <div class="col-md-7">
-      <img src="assets/world1.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/world1.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -244,9 +215,9 @@ In order to break the power of the nobles, who are become more and more power hu
  <div class="row" id="2017">
 <h2>&nbsp; &nbsp;6. The Legend Of Blue Sea </h2>
 <div class="col-md-7">
-<img src="assets/legend.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/legend.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -273,9 +244,9 @@ MyDramaList Ratings: 8.4/10</span><br><br> </h3>
       <div class="row" id="2013">
 <h2>&nbsp; &nbsp;5. Descendants of the sun </h2>
 <div class="col-md-7">
-<img src="assets/des.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/des.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -302,9 +273,9 @@ The story revolves around Shi-Jin who is the captain of the special task forces.
       <div class="row">
 <h2>&nbsp; &nbsp;4. Weightlifting fairy Kim Bok-joo </h2>
 <div class="col-md-7">
-<img src="assets/fairy.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/fairy.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -330,9 +301,9 @@ This drama is one of the highly recommended drama from my girlfriend (now she is
 <div class="row">
 <h2>&nbsp; &nbsp;3. Goblin</h2>
 <div class="col-md-7">
-<img src="assets/goblin.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/goblin.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -358,9 +329,9 @@ The Drama which is still entiled as the one of the legendary drama that came in 
     <div class="row" id="2015">       
      <h2>&nbsp; &nbsp;2. Signal  </h2>
 <div class="col-md-7">
-      <img src="assets/signal.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/signal.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -393,9 +364,9 @@ Fifteen years later, Hae Yeong is now a police officer and criminal profiler. On
     <div class="row" id="2015">   
      <h2>&nbsp; &nbsp;1. Moon Lovers </h2>
 <div class="col-md-7">
-      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -425,7 +396,7 @@ Fifteen years later, Hae Yeong is now a police officer and criminal profiler. On
     </div>      
     <hr style="background-color:coral;">
 <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center>
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async"></a></center>
 <hr style="background-color:coral;">
     <br>
     <h3 style="colour:coral">Popular Top 10 Lists</h3>
@@ -433,7 +404,7 @@ Fifteen years later, Hae Yeong is now a police officer and criminal profiler. On
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;">
 <div class="col-md-5">
 <a href="top-10-best-historical-korean-drama-of-all-time">
-<img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;">
+<img src="assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of 2016 [Highly Recommended]" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="col-md-7">
@@ -452,12 +423,12 @@ Top 10 Best Historical Korean Drama of All Time [Top2Ten Asia]</h2>
     <hr>
 
 </div>
-</div>
-</div>
+
+
 <br>
 <br>
 <br>
-</div>
+
 <?php include("footer.php") ?>
 <script>
 function MORE(one,two){

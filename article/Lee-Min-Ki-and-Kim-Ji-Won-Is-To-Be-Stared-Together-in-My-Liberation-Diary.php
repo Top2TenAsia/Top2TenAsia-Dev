@@ -1,19 +1,13 @@
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE HTML>
-<html>
+<html lang="en">
 	<head>
-	     <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-160757768-2');
-        </script>
-        <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	     <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+        <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
 		<title>Lee Min Ki and Kim Ji Won Is To Be Stared Together in “My Liberation Diary”</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=20261231" />
 		<!-- Website Name -->
 		<meta property="og:site_name" content="Top2Ten Asia"/>
 		<!-- Post Title -->
@@ -24,7 +18,7 @@
 		<meta property="og:image" content="https://www.top2tenasia.xyz/article/assets/My-Liberation-Diary.webp" />
 		<!-- Post Url -->
 		<meta property="og:url" content="https://www.top2tenasia.xyz/Lee-Min-Ki-and-Kim-Ji-Won-Is-To-Be-Stared-Together-in-My-Liberation-Diary" />
-		<link rel="canonical" href="/Lee-Min-Ki-and-Kim-Ji-Won-Is-To-Be-Stared-Together-in-My-Liberation-Diary" />
+		<link rel="canonical" href="https://www.top2tenasia.xyz/Lee-Min-Ki-and-Kim-Ji-Won-Is-To-Be-Stared-Together-in-My-Liberation-Diary" />
 		<!-- Post Description -->
 		<meta property="og:description" content="After working in many great dramas like “fight for my
 way” ,”descendant of the sun” and “lovestruck in the city”,
@@ -34,7 +28,30 @@ upcoming drama “My Liberation Diary." />
 		<meta name="keywords" content="My Liberation Diary, Park Hyung shik, Jeon soo nae, Youth Climb the barrier, Han Ji Hyun, bae in hyuk,cheer up, Park shin hye, choi tae joon, Lee Dong wook, Bae suzy, the second anna, new kdrama, korean drama, new korean drama,Cha eun woo, sweet sour chicken, true beauty, Nam  Joo Hyuk, Kim tae ri, Twenty Five Twenty One, park hae jin, jn ki joo, from now show time, choi soo young, Jang geun, kako, accidental country dairy,IU, korean drama, top2ten asia, kdrama, new kdrama, Bts, lee jong gi new drama, scarlet heart reyo, TVN's new drama, Park seo joon, park boo young, Korean movie, Park Seo Joon,What’s wrong with secretary Kim">  
 		<!-- Website Owner  -->
   		<meta name="owner" content="Harish Panwar">
-	</head>
+	
+    <meta name="description" content="After working in many great dramas like “fight for my
+way” ,”descendant of the sun” and “lovestruck in the city”,
+kim ji won is coming together with lee min ki for Jtbc’s
+upcoming drama “My Liberation Diary." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Lee Min Ki and Kim Ji Won Is To Be Stared Together in “My Liberation Diary”",
+        "description": "After working in many great dramas like “fight for my way” ,”descendant of the sun” and “lovestruck in the city”, kim ji won is coming together with lee min ki for Jtbc’s upcoming drama “My Liberation Diary.",
+        "image": "https://www.top2tenasia.xyz/article/assets/My-Liberation-Diary.webp",
+        "datePublished": "2015-11-01",
+        "dateModified": "2015-11-01",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/article/Lee-Min-Ki-and-Kim-Ji-Won-Is-To-Be-Stared-Together-in-My-Liberation-Diary" }
+    }
+    </script>
+</head>
 	<body class="single is-preload">
 
 		<!-- Wrapper -->
@@ -51,7 +68,7 @@ upcoming drama “My Liberation Diary." />
 							<article class="post">
 								<header>
 									<div class="title">
-										<h2><a href="#">Lee Min Ki and Kim Ji Won Is To Be Stared Together in “My Liberation Diary”</a></h2>
+										<h1>Lee Min Ki and Kim Ji Won Is To Be Stared Together in “My Liberation Diary”</h1>
 										<p>New Drama: My Liberation Diary</p>
 									</div>
 									<div class="meta">
@@ -59,10 +76,13 @@ upcoming drama “My Liberation Diary." />
 										<a href="https://www.instagram.com/art_lover_2307" class="author"><span class="name">Art Lover</span><img src="images/avatar.jpg" alt="" /></a>
 									</div>
 								</header>
+<?php $article_slug = 'Lee-Min-Ki-and-Kim-Ji-Won-Is-To-Be-Stared-Together-in-My-Liberation-Diary'; include dirname(__DIR__) . '/includes/article-views.php'; include dirname(__DIR__) . '/includes/article-stats-bar.php'; ?>
+
 								<span class="image featured"><img src="assets/My-Liberation-Diary.webp" alt="" /></span>
-								 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+								 
                                 <!-- article -->
-                                <ins class="adsbygoogle"
+                                <div class="content-ads">
+<ins class="adsbygoogle"
                                 style="display:block"
                                 data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6650591452"
@@ -71,6 +91,7 @@ upcoming drama “My Liberation Diary." />
                                 <script>
                                 (adsbygoogle = window.adsbygoogle || []).push({});
                                 </script>
+</div>
 
 								<p>After working in many great dramas like “fight for my
 way” ,”descendant of the sun” and “lovestruck in the city”,
@@ -114,7 +135,8 @@ for release of the drama is not revealed yet.</p>
 							</article>
 
 					</div>
-					<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+					
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -124,6 +146,7 @@ for release of the drama is not revealed yet.</p>
 <script>
  (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 					<!-- Mini Posts -->
 							<?php include __DIR__ . '/includes/single-article-layout-split.php'; ?>
 <?php include 'mini-post.php';?>
@@ -136,7 +159,7 @@ for release of the drama is not revealed yet.</p>
 							<li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
 							<li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
 							<li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+							<li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 						</ul>
 						<p class="copyright">&copy;: <a href="http://html5up.net">Top2Ten Asia 2022</a>.</p>
 					</section>

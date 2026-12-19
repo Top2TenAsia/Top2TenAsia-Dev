@@ -6,3 +6,4 @@
 ?>
 </aside>
 </div><!-- .single-article-layout -->
+<?php include dirname(__DIR__, 2) . '/includes/reach-tracking.php'; ?>

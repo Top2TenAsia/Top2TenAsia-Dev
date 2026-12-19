@@ -1,23 +1,13 @@
-﻿
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<head><?php include __DIR__ . '/includes/analytics.php'; ?>
 
-  gtag('config', 'UA-160757768-2');
-</script>
-
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
   <title>BTS Became 3rd Most Streamed Artist On Spotify In 2021</title>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
    <meta property="og:site_name" content="Top2Ten Asia"/>
    <meta property="og:title" content="BTS Became 3rd Most Streamed Artist On Spotify In 2021"/>
@@ -29,7 +19,7 @@ year definitely is one of the best years for our boys. They are
 achieving great things day by day, finally their hard work of
 many years is paying off now" />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/bts.webp" />
-<link rel="canonical" href="/BTS-Became-3rd-Most-Streamed-Artist-On-Spotify-In-2021" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/BTS-Became-3rd-Most-Streamed-Artist-On-Spotify-In-2021" />
   <meta name="description" content="Our boys rocked again. Recently Spotify revealed that
 BTS is the 3 rd most streaming artist on Spotify in 2021. This
 year definitely is one of the best years for our boys. They are
@@ -41,90 +31,36 @@ jang geun, kako, accidental country dairy,IU, korean drama, top2ten asia, kdrama
 TVN's new drama, Park seo joon, park boo young, Korean movie, Park Seo Joon,What’s wrong with secretary Kim ">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <style>
-	.container{
-		width: 95%
-	}
-.test{
-      width:100%;
-  }
-  h1{
-         font-size:28px;
-         font-family:calibri;
-         letter-spacing:0.2ex;
-     }
-  h2 {
-    font-size:22px;
-    font-family:calibri;
-   
-    
-   
-  }
-  .col-md-8 h2{
-       color:coral;
-    text-decoration:underline;
-  }
-  h3{
-      font-size:18px;
-      font-family:calibri;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     .container{
-		width: auto;
-	}
-     h1{
-         font-size:19px;
-         font-family:times new roman;
-     }
-  h2 {
-    font-size:18px;
-     font-family:times new roman;
-   
-  }
-  h3{
-      font-size:17px;
-      font-family:times new roman;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      
-  }
- .test{
-      width:100%;
-  }
-}
-html {
-  scroll-behavior: smooth;
-}
- a:hover{
-  color: coral;
-}
-.videoWrapper {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
-}
-.videoWrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "BTS Became 3rd Most Streamed Artist On Spotify In 2021",
+        "description": "Our boys rocked again. Recently Spotify revealed that BTS is the 3 rd most streaming artist on Spotify in 2021. This year definitely is one of the best years for our boys. They are achieving great things day by day, finally their hard work of many years is paying off now",
+        "image": "https://www.top2tenasia.xyz/assets/bts.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/BTS-Became-3rd-Most-Streamed-Artist-On-Spotify-In-2021" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 <br>
 <div class="container">
 <div class="row">
 <div class="col-md-8">
-<center><img src="assets/bts.webp" class="img-thumbnail test" ></center>
+<center><img src="assets/bts.webp" class="img-thumbnail test"  alt="BTS Became 3rd Most Streamed Artist On Spotify In 2021" loading="lazy" decoding="async"></center>
   <center><h1>BTS Became 3rd Most Streamed Artist On Spotify In 2021</h1></center><br>
 
     
@@ -132,8 +68,9 @@ html {
   
 <p style="float:left"><i class="fa fa-clock-o" > </i> 5:00 PM Dec 09, 2021 IST</p>
 <p  style="float:right"> By <a href="https://www.instagram.com/art_lover_2307">art_lover_2307</a></p><br>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
 <!-- article -->
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-2272028859368526"
@@ -143,6 +80,7 @@ html {
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 
 <h3>Our boys rocked again. Recently Spotify revealed that
@@ -184,7 +122,8 @@ minute and get all the love and happiness they deserve.<br><br>
 <hr>
 <h3>
 <br>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -194,6 +133,7 @@ minute and get all the love and happiness they deserve.<br><br>
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 <br>
 <hr>
 <h3>

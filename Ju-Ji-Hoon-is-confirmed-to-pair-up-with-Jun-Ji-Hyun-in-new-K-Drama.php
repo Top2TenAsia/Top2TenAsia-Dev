@@ -1,17 +1,10 @@
-﻿
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<!-- Google Analytics & AdSense -->
+<?php include __DIR__ . '/includes/analytics.php'; ?>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
 
   <title>Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama</title>
@@ -19,81 +12,50 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   
- <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
   
    <meta charset="UTF-8">
    <meta property="og:site_name" content="Top2Ten Asia"/>
    <meta property="og:title" content="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama"/>
-<link rel="canonical" href="/Ju-Ji-Hoon-is-confirmed-to-pair-up-with-Jun-Ji-Hyun-in-new-K-Drama" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/Ju-Ji-Hoon-is-confirmed-to-pair-up-with-Jun-Ji-Hyun-in-new-K-Drama" />
   <meta name="description" content="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" />
 <meta name="keywords" content="Ju Ji Hoon, Jun ji hyun, Jirisan, New drama, jun ji hyun new drama,TVN's new drama, tvn new drama, the legend of blue sea, Kingdom">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-  body{
-      text-align:justify;
-  }
-test{
-      width:40%;
-  }
-  h1{
-         font-size:28px;
-         font-family:calibri;
-         letter-spacing:0.2ex;
-     }
-  h2 {
-    font-size:22px;
-    font-family:calibri;
-    
-   
-  }
-  h3{
-      font-size:18px;
-      font-family:calibri;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         font-size:19px;
-         font-family:times new roman;
-     }
-  h2 {
-    font-size:18px;
-     font-family:times new roman;
-   
-  }
-  h3{
-      font-size:17px;
-      font-family:times new roman;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      
-  }
- .test{
-      width:100%;
-  }
-}
-html {
-  scroll-behavior: smooth;
-}
- a:hover{
-  color: coral;
-}
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" />
+    <meta property="og:description" content="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/Ju-Ji-Hoon-is-confirmed-to-pair-up-with-Jun-Ji-Hyun-in-new-K-Drama" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/mountjiri.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama",
+        "description": "Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama",
+        "image": "https://www.top2tenasia.xyz/assets/mountjiri.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Ju-Ji-Hoon-is-confirmed-to-pair-up-with-Jun-Ji-Hyun-in-new-K-Drama" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 <br>
 <center style="background-color: coral;margin-top:-2.6ex;"><p id="demo" style="color: white;font-size: 25px;"></p></center>
-<center><img src="assets/mountjiri.webp" class="img-thumbnail test" ></center>
-  <center style="font-weight:bold;font-family:times new roman;"><h1>Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama</h1></center>
+<center><img src="assets/mountjiri.webp" class="img-thumbnail test"  alt="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" loading="lazy" decoding="async"></center>
+  <center style="font-weight:bold;"><h1>Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama</h1></center>
   
 
 <div class="container"><br>
@@ -138,7 +100,7 @@ html {
 		
 		<div class="col-md-5">
         <a href="/top-10-best-korean-drama-of-the-decade">
-			<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;" >
+			<img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;"  alt="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" loading="lazy" decoding="async">
             </a>
             </div>
             <div class="col-md-7">
@@ -153,7 +115,7 @@ html {
                                           <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;">
 <div class="col-md-5">
 <a href="/best-korean-drama-from-each-year">
-<img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+<img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Ju Ji Hoon is confirmed to pair up with Jun Ji Hyun in new K-Drama" loading="lazy" decoding="async">
 </a>
 </div>
 <div class="col-md-7">

@@ -9,22 +9,14 @@ if (session_status() === PHP_SESSION_NONE) {
 <html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>Mark Your Calendars: 9 Upcoming Webtoon-Based K-Dramas of 2027 (Cast, Release Dates &amp; Episodes)</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="Complete guide to 9 upcoming webtoon and web-novel K-dramas of 2027: Solo Leveling, Romance 101, White Scandal, I Wanna Be You, Iseop's Romance, Flowers Are Bait, A Casual Lie, My Reason to Die, and High School Queen — cast, plot, airing dates, and episode counts." />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"
@@ -34,8 +26,7 @@ if (session_status() === PHP_SESSION_NONE) {
         content="https://www.top2tenasia.xyz/article/assets/articleImage/webtoon-2027/cover-upcoming-webtoon-kdramas-2027.webp" />
     <meta property="og:url"
         content="https://www.top2tenasia.xyz/article/Upcoming-Webtoon-Based-K-Dramas-2027" />
-    <link rel="canonical"
-        href="/article/Upcoming-Webtoon-Based-K-Dramas-2027" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/article/Upcoming-Webtoon-Based-K-Dramas-2027" />
     <meta property="og:description"
         content="From Byeon Woo-seok and Han So-hee in Solo Leveling to Song Kang and Kim So-hyun reuniting in White Scandal, explore all 9 webtoon-based K-dramas arriving in 2027." />
     <meta name="keywords"
@@ -43,8 +34,8 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="owner" content="Harish Panwar">
     <style>
         .post.article-accent-sections h3 {
-            color: #FF5733;
-            font-family: "Raleway", Helvetica, sans-serif;
+            color: #e11d48;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             font-size: 1.15em;
             letter-spacing: 0.04em;
@@ -79,7 +70,7 @@ if (session_status() === PHP_SESSION_NONE) {
             padding: 1em 1.25em;
             background: #fdfaf8;
             border: 1px solid #ece6e2;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             border-radius: 0 8px 8px 0;
             font-size: 0.94em;
             line-height: 1.75;
@@ -89,7 +80,7 @@ if (session_status() === PHP_SESSION_NONE) {
         }
         .stream-badge {
             display: inline-block;
-            background: #FF5733;
+            background: #e11d48;
             color: #fff;
             padding: 1px 8px;
             border-radius: 4px;
@@ -110,7 +101,7 @@ if (session_status() === PHP_SESSION_NONE) {
             background: #fff;
         }
         .drama-schedule-table th {
-            background: #f55331;
+            background: #ff4b5c;
             color: #fff;
             padding: 0.75em 0.9em;
             text-align: left;
@@ -198,6 +189,11 @@ if (session_status() === PHP_SESSION_NONE) {
         ]
     }
     </script>
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="single is-preload">
@@ -215,7 +211,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <article class="post article-accent-sections">
                 <header>
                     <div class="title">
-                        <h2><a href="#">Mark Your Calendars: 9 Upcoming Webtoon-Based K-Dramas of 2027</a></h2>
+                        <h1>Mark Your Calendars: 9 Upcoming Webtoon-Based K-Dramas of 2027</h1>
                         <p>Can we fast-forward to 2027 already? Full cast lineups, storylines, networks, airing windows, and episode counts</p>
                     </div>
                     <div class="meta">
@@ -230,21 +226,36 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <span class="image featured"><img
                         src="assets/articleImage/webtoon-2027/cover-upcoming-webtoon-kdramas-2027.webp"
-                        alt="Upcoming K-Dramas Based On Webtoon 2027 - Byeon Woo Seok and Kim Se Jeong" /></span>
+                        alt="Upcoming K-Dramas Based On Webtoon 2027 - Byeon Woo Seok and Kim Se Jeong" fetchpriority="high" /></span>
 
-                <!-- Top Ad Unit -->
+                <p>If you love watching your favorite webtoons and web novels leap off the screen in live action, <strong>2027 is shaping up to be an unforgettable year for K-drama fans</strong>. From blockbuster fantasy-action adaptations like Netflix&apos;s <em>Solo Leveling</em> to long-awaited on-screen reunions featuring <strong>Song Kang &amp; Kim So-hyun</strong> and <strong>Lee Chae-min &amp; Roh Yoon-seo</strong>, the upcoming slate is stacked with A-list pairings.</p>
+
+                <p>Below is your complete guide to the <strong>9 upcoming webtoon- and web-novel-based K-dramas of 2027</strong> featured in our <a href="https://www.instagram.com/p/Dgr0clCn4tI/" target="_blank" rel="noopener">Top2Ten Asia Instagram spotlight</a>&mdash;complete with character breakdowns, storylines, broadcast networks, expected release windows, and total episode counts. Looking for shows to stream right now? Check out our <a href="/top-10-best-korean-dramas-on-netflix">Best Korean Dramas on Netflix</a> and <a href="/october-2026-korean-drama-full-list">October 2026 K-Drama Release Guide</a>.</p>
+
+                <nav class="toc-jump-box" aria-label="Quick jump to dramas">
+                    <strong>Quick Jump to All 9 Dramas</strong>
+                    <div class="toc-jump-links">
+                        <a href="#lineup">Schedule Table</a>
+                        <a href="#solo-leveling">1. Solo Leveling</a>
+                        <a href="#romance-101">2. Romance 101</a>
+                        <a href="#white-scandal">3. White Scandal</a>
+                        <a href="#i-wanna-be-you">4. Your Throne</a>
+                        <a href="#iseops-romance">5. Iseop&apos;s Romance</a>
+                        <a href="#flowers-are-bait">6. Flowers Are Bait</a>
+                        <a href="#a-casual-lie">7. A Casual Lie</a>
+                        <a href="#my-reason-to-die">8. My Reason to Die</a>
+                        <a href="#high-school-queen">9. High School Queen</a>
+                    </div>
+                </nav>
+
+                <!-- Top Ad Unit (after intro) -->
                 <div class="content-ads" style="margin: 1.5em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
 
-                <p>If you love watching your favorite webtoons and web novels leap off the screen in live action, <strong>2027 is shaping up to be an unforgettable year for K-drama fans</strong>. From blockbuster fantasy-action adaptations like Netflix&apos;s <em>Solo Leveling</em> to long-awaited on-screen reunions featuring <strong>Song Kang &amp; Kim So-hyun</strong> and <strong>Lee Chae-min &amp; Roh Yoon-seo</strong>, the upcoming slate is stacked with A-list pairings.</p>
-
-                <p>Below is your complete guide to the <strong>9 upcoming webtoon- and web-novel-based K-dramas of 2027</strong> featured in our <a href="https://www.instagram.com/p/Dgr0clCn4tI/" target="_blank" rel="noopener">Top2Ten Asia Instagram spotlight</a>&mdash;complete with character breakdowns, storylines, broadcast networks, expected release windows, and total episode counts.</p>
-
-                <h3>2027 Webtoon K-Drama Lineup at a Glance</h3>
+                <h3 id="lineup">2027 Webtoon K-Drama Lineup at a Glance</h3>
                 <div class="schedule-table-wrap">
                     <table class="drama-schedule-table">
                         <thead>
@@ -270,7 +281,7 @@ if (session_status() === PHP_SESSION_NONE) {
                     </table>
                 </div>
 
-                <h3>1. Solo Leveling (나 혼자만 레벨업)</h3>
+                <h3 id="solo-leveling">1. Solo Leveling (나 혼자만 레벨업)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/1-solo-leveling.webp" alt="Solo Leveling K-Drama Byeon Woo Seok and Han So Hee" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Byeon Woo-seok (Sung Jin-woo), Han So-hee (Cha Hae-in), Kang You-seok (Yoo Jin-ho), Sung Joon (Woo Jin-cheol), Rain / Jung Ji-hoon (Baek Yoon-ho), Lee Sung-min (Go Gun-hee)<br>
@@ -281,7 +292,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> In a world where mysterious portals connect Earth to monster-filled dungeons, humanity relies on superhuman &ldquo;Hunters&rdquo; to survive. <strong>Sung Jin-woo</strong> (Byeon Woo-seok) begins as the weakest E-rank Hunter of all—until a near-fatal double dungeon awakens a secret RPG-like &ldquo;System&rdquo; only he can see, granting him the ability to level up infinitely. Along his journey from underdog to Shadow Monarch, he crosses paths with fierce S-rank swordswoman <strong>Cha Hae-in</strong> (Han So-hee).</p>
                 <p><strong>Why Watch:</strong> Pairing <em>Lovely Runner</em> sensation Byeon Woo-seok with action-noir favorite Han So-hee gives one of the biggest global webtoon franchises a massive live-action cast. With veteran Lee Sung-min as Association Chairman Go Gun-hee and Rain as guild master Baek Yoon-ho, expectations for the CGI and dungeon battles are sky-high.</p>
 
-                <h3>2. Romance 101 (바른연애 길잡이)</h3>
+                <h3 id="romance-101">2. Romance 101 (바른연애 길잡이)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/2-romance-101.webp" alt="Romance 101 K-Drama Hwang In Youp and Cho Yi Hyun" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Cho Yi-hyun (Jeong Ba-reum), Hwang In-youp (Na Yu-yeon), Kim Young-hoon / THE BOYZ&apos;s Younghoon (Shin Jae-hyun)<br>
@@ -292,7 +303,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> Also known as <em>A Proper Guide to Romance</em>, this beloved campus story follows <strong>Jeong Ba-reum</strong> (Cho Yi-hyun), a hyper-organized university student whose every waking hour is scheduled down to the minute—except when it comes to dating, where she is a complete rookie. Looking to join the campus programming club after catching feelings for club leader <strong>Shin Jae-hyun</strong> (Younghoon), she keeps colliding with carefree, sharp-witted student <strong>Na Yu-yeon</strong> (Hwang In-youp), sparking a heartwarming love triangle.</p>
                 <p><strong>Why Watch:</strong> Hwang In-youp returns to iconic webtoon territory alongside <em>All of Us Are Dead</em> star Cho Yi-hyun, delivering cozy college nostalgia, relatable quarter-life awkwardness, and classic slow-burn banter.</p>
 
-                <h3>3. White Scandal (하얀 스캔들)</h3>
+                <h3 id="white-scandal">3. White Scandal (하얀 스캔들)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/3-white-scandal.webp" alt="White Scandal K-Drama Song Kang and Kim So Hyun" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Song Kang (Dan Yi-hyeok), Kim So-hyun (Ji Eun-seol)<br>
@@ -305,13 +316,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Mid-Article In-Content Ad -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
                         data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
 
-                <h3>4. I Wanna Be You / Your Throne (하루만 네가 되고 싶어)</h3>
+                <h3 id="i-wanna-be-you">4. I Wanna Be You / Your Throne (하루만 네가 되고 싶어)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/4-i-wanna-be-you.webp" alt="I Wanna Be You Your Throne K-Drama Ahn Hyo Seop and Shin Hye Sun" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast (In Talks):</strong> Shin Hye-sun (Medea Solon), Ahn Hyo-seop (Crown Prince Iaros)<br>
@@ -322,7 +332,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> Adapted from the wildly popular fantasy webtoon officially titled <em>Your Throne</em> (and widely known as <em>I Want to Be You for a Day</em> / <em>I Wanna Be You</em>), the tale follows <strong>Medea Solon</strong>, a brilliant, ruthless duke&apos;s daughter who loses her rightful crown-princess position to the seemingly gentle Psyche Callista. Following a mysterious body swap, Medea uncovers the sinister, manipulative schemes of <strong>Crown Prince Iaros</strong> and sets a cold-blooded revenge plan in motion.</p>
                 <p><strong>Why Watch:</strong> Fans have long dreamed of seeing Shin Hye-sun command a razor-sharp anti-heroine like Medea, and putting Ahn Hyo-seop in the role of the calculating, two-faced Crown Prince promises electric psychological tension.</p>
 
-                <h3>5. Iseop&apos;s Romance (이섭의 연애)</h3>
+                <h3 id="iseops-romance">5. Iseop&apos;s Romance (이섭의 연애)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/5-iseops-romance.webp" alt="Iseop's Romance K-Drama Hwang Min Hyun and Kim Hye Yoon" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Hwang Min-hyun (Tae I-seop), Kim Hye-yoon (Kang Min-gyeong)<br>
@@ -333,7 +343,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> <strong>Tae I-seop</strong> (Hwang Min-hyun) is a third-generation chaebol heir and executive director at TK Group who seems effortlessly gifted at everything—except romance. His biggest thorn? <strong>Kang Min-gyeong</strong> (Kim Hye-yoon), the hyper-capable senior manager known as TK Group&apos;s &ldquo;secret weapon,&rdquo; who entered the company alongside him, always ranked one step ahead, and suddenly gets assigned as his personal secretary.</p>
                 <p><strong>Why Watch:</strong> Fresh off <em>Lovely Runner</em> and <em>Study Group</em> buzz, Kim Hye-yoon and Hwang Min-hyun bring irresistible rivals-to-lovers office chemistry in a tight, bingeable 8-episode run—and it shares a universe with #7 on this list, <em>A Casual Lie</em>!</p>
 
-                <h3>6. Flowers Are Bait (꽃이 미끼다 / Love Bait)</h3>
+                <h3 id="flowers-are-bait">6. Flowers Are Bait (꽃이 미끼다 / Love Bait)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/6-flowers-are-bait.webp" alt="Flowers Are Bait K-Drama Woo Do Hwan and Chae Soo Bin" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Woo Do-hwan (Kwon Chae-woo), Chae Soo-bin (So Yi-yeon), Kim Ye-rim<br>
@@ -346,13 +356,12 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Lower Mid Ad Unit -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
 
-                <h3>7. A Casual Lie (태연한 거짓말)</h3>
+                <h3 id="a-casual-lie">7. A Casual Lie (태연한 거짓말)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/7-a-casual-lie.webp" alt="A Casual Lie K-Drama Lee Jun Hyuk and Gong Seung Yeon" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Lee Jun-hyuk (Tae Jun-seop), Gong Seung-yeon (Yeon Woo-kyung)<br>
@@ -363,7 +372,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> Set inside the exact same TK Group conglomerate universe as <em>Iseop&apos;s Romance</em>, <em>A Casual Lie</em> centers on <strong>Tae Jun-seop</strong> (Lee Jun-hyuk), a meticulous perfectionist managing director and grandson of the chairman, and <strong>Yeon Woo-kyung</strong> (Gong Seung-yeon), an advertising agency copywriter pulled straight into a cutthroat corporate inheritance war built on calculated deception.</p>
                 <p><strong>Why Watch:</strong> Lee Jun-hyuk and Gong Seung-yeon reunite nearly a decade after 2018&apos;s <em>Are You Human Too?</em>, and watching a connected tvN chaebol universe unfold alongside <em>Iseop&apos;s Romance</em> is a clever treat for fans of both stories.</p>
 
-                <h3>8. My Reason to Die (내가 죽기로 결심한 것은)</h3>
+                <h3 id="my-reason-to-die">8. My Reason to Die (내가 죽기로 결심한 것은)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/8-my-reason-to-die.webp" alt="My Reason To Die K-Drama Lee Chae Min and Roh Yoon Seo" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Lee Chae-min (Cha Gyeol), Roh Yoon-seo (Nam Ji-o)<br>
@@ -375,7 +384,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 <p><strong>The Story:</strong> <strong>Nam Ji-o</strong> (Roh Yoon-seo) is a dedicated high school taekwondo prospect whose athletic dreams derail after an injury. Just as she tries to rebuild her life, she crosses paths with <strong>Cha Gyeol</strong> (Lee Chae-min)—a mysterious man trapped in a deadly time loop who repeatedly faces death and rewinds time with one desperate mission: saving the woman he loves.</p>
                 <p><strong>Why Watch:</strong> Not only does this reunite <em>Crash Course in Romance</em> co-stars Lee Chae-min and Roh Yoon-seo, it is co-directed by Kim Hee-won—the powerhouse director behind <em>Queen of Tears</em> and <em>Vincenzo</em>.</p>
 
-                <h3>9. High School Queen (여고생왕후)</h3>
+                <h3 id="high-school-queen">9. High School Queen (여고생왕후)</h3>
                 <div class="drama-slide-image"><img src="assets/articleImage/webtoon-2027/9-high-school-queen.webp" alt="High School Queen K-Drama Bae Hyun Sung and Kim Se Jeong" loading="lazy" /></div>
                 <div class="drama-meta">
                     <strong>Cast:</strong> Kim Se-jeong (Kim Cheong-ha / Park Da-jin), Bae Hyun-sung (Sung Won-ju / Sung Shi-woo), Cho Han-gyeol (Lee Nyeong / Lee Do-yun), Kang Hye-won<br>
@@ -401,7 +410,7 @@ if (session_status() === PHP_SESSION_NONE) {
                 </div>
 
                 <h3>Which 2027 Adaptation Are You Most Excited For?</h3>
-                <p>Between dungeon battles in <em>Solo Leveling</em>, Song Kang and Kim So-hyun&apos;s reunion in <em>White Scandal</em>, and Kim Se-jeong wielding a sword in <em>High School Queen</em>, 2027 is already looking stacked. Which one is going straight to the top of your watchlist? Let us know on <a href="https://www.instagram.com/top2ten.asia" target="_blank" rel="noopener">@top2ten.asia</a>!</p>
+                <p>Between dungeon battles in <em>Solo Leveling</em>, Song Kang and Kim So-hyun&apos;s reunion in <em>White Scandal</em>, and Kim Se-jeong wielding a sword in <em>High School Queen</em>, 2027 is already looking stacked. Looking for more cast and idol-actor deep dives? Explore <a href="/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors">15 K-Pop Idols Who Became Top K-Drama Actors</a>, <a href="/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung">Must-Watch Kim Yoo-jung Dramas</a>, and <a href="/top-10-best-rom-com-k-dramas">Top 10 Best Rom-Com K-Dramas</a>. Let us know your top pick on <a href="https://www.instagram.com/top2ten.asia" target="_blank" rel="noopener">@top2ten.asia</a>!</p>
 
                 <footer>
                     <?php
@@ -414,7 +423,6 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
         <!-- Bottom Ad Unit -->
         <div class="content-ads">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -431,7 +439,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             class="label">Facebook</span></a></li>
                 <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span
                             class="label">Instagram</span></a></li>
-                <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span
+                <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span
                             class="label">Email</span></a></li>
             </ul>
             <p class="copyright">&copy; <a href="#">Top2Ten Asia 2026</a>.</p>

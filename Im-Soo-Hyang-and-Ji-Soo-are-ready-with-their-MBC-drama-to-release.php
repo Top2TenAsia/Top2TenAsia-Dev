@@ -1,105 +1,51 @@
-﻿<!DOCTYPE html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
     <title>Im Soo Hyang and Ji Soo are ready with their MBC drama to release</title>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" />
-    <link rel="canonical"
-        href="/Im-Soo-Hyang-and-Ji-Soo-are-ready-with-their-MBC-drama-to-release" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/Im-Soo-Hyang-and-Ji-Soo-are-ready-with-their-MBC-drama-to-release" />
     <meta name="description" content="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" />
     <meta name="keywords" content="Im Soo Hyang, Ji Soo, new drama, cha eun woo , My Id is gangnam beauty, new drama, new korean drama,My Prettiest Moments, When I was the prettiest
 ">
     <meta name="owner" content="Harish Panwar">
-    <style>
-    .container {
-        width: 95%;
-    }
-
-    .test {
-        width: 100%;
-    }
-
-    h1 {
-        font-size: 28px;
-        font-family: calibri;
-        letter-spacing: 0.2ex;
-    }
-
-    h2 {
-        font-size: 22px;
-        font-family: calibri;
-
-
-    }
-
-    h3 {
-        font-size: 20px;
-        font-family: calibri;
-        letter-spacing: 0.2ex;
-        line-height: 1.6;
-    }
-
-    @media only screen and (max-width: 600px) {
-        h1 {
-            font-size: 19px;
-            font-family: times new roman;
-        }
-
-        h2 {
-            font-size: 18px;
-            font-family: times new roman;
-
-        }
-
-        h3 {
-            font-size: 17px;
-            font-family: times new roman;
-            letter-spacing: 0.2ex;
-            line-height: 1.6;
-
-        }
-
-        .test {
-            width: 100%;
-        }
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    a:hover {
-        color: coral;
-    }
-
-    .videoWrapper {
-        position: relative;
-        padding-bottom: 56.25%;
-        /* 16:9 */
-        height: 0;
-    }
-
-    .videoWrapper iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-    </style>
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" />
+    <meta property="og:description" content="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/Im-Soo-Hyang-and-Ji-Soo-are-ready-with-their-MBC-drama-to-release" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/pretty.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Im Soo Hyang and Ji Soo are ready with their MBC drama to release",
+        "description": "Im Soo Hyang and Ji Soo are ready with their MBC drama to release",
+        "image": "https://www.top2tenasia.xyz/assets/pretty.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Im-Soo-Hyang-and-Ji-Soo-are-ready-with-their-MBC-drama-to-release" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
 
-<body>
+<body class="is-preload legacy-page">
     <?php include("header.php")?><br>
     <div class="container">
         <div class="row">
@@ -107,7 +53,7 @@
                 <center style="background-color: coral;margin-top:-2.6ex;">
                     <p id="demo" style="color: white;font-size: 25px;"></p>
                 </center>
-                <center><img src="assets/pretty.webp" class="img-thumbnail test"></center>
+                <center><img src="assets/pretty.webp" class="img-thumbnail test" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async"></center>
                 <center>
                     <h1>Im Soo Hyang and Ji Soo are ready with their MBC drama to release</h1>
                 </center>
@@ -136,7 +82,7 @@
                 <div class="row">
                     <a href="https://www.facebook.com/Top2Ten-105271447753021/" target="blank">
                         <div class="col-md-6"
-                            style="background-color: #3b5998;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
+                            style="background-color: #3b5998;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
                             <center>
                                 Follow us on Facebook <i class="fa fa-facebook-square"></i>
                             </center>
@@ -144,7 +90,7 @@
                     </a>
                     <a href="https://www.instagram.com/top2ten.asia/" target="blank">
                         <div class="col-md-6"
-                            style="background-color: #e4405f;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
+                            style="background-color: #e4405f;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
                             <center>
                                 Follow us on Instagram <i class="fa fa-instagram"></i>
                             </center>
@@ -267,7 +213,7 @@
                 <div class="row" style="margin-top:2.5ex;border: 1px solid #ccc;border-radius: 4px;">
                     <div class="col-md-5">
                         <a href="/top-10-best-korean-drama-of-the-decade">
-                            <img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -282,7 +228,7 @@
                 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;">
                     <div class="col-md-5">
                         <a href="/best-korean-drama-from-each-year">
-                            <img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -298,7 +244,7 @@
                     <div class="col-md-5">
                         <a
                             href="/Lee-Min-Ho-Donates-350-Million-Won-to-COVID-19-funds-to-help-children">
-                            <img src="assets/min-ho.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/min-ho.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -314,7 +260,7 @@
                     <div class="col-md-5">
                         <a
                             href="/Yang-Yang-and-Zheng-Shuang-are-going-to-be-together-in-their-new-drama">
-                            <img src="assets/loveo20.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/loveo20.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -330,7 +276,7 @@
                     <div class="col-md-5">
                         <a
                             href="/Lee-Joon-Gi-Is-Back-With-His-New-Upcoming-tvN-Thriller-Drama">
-                            <img src="assets/flower.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/flower.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -346,7 +292,7 @@
                     <div class="col-md-5">
                         <a
                             href="/Nam-Joo-Hyuk-and-Bae-Suzy-will-be-together-in-the-TVN's-new-upcoming-drama-Start-Up">
-                            <img src="assets/head.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;">
+                            <img src="assets/head.webp" class="img-thumbnail" style="border-radius: 1ex;margin-top:1.5ex;" alt="Im Soo Hyang and Ji Soo are ready with their MBC drama to release" loading="lazy" decoding="async">
                         </a>
                     </div>
                     <div class="col-md-7">
@@ -365,7 +311,8 @@
         <br>
         <br>
         <br>
-        <?php include("footer.php")?>
+        </div>
+<?php include("footer.php")?>
 </body>
 
 </html>

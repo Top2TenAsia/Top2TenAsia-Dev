@@ -1,24 +1,14 @@
-﻿
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
-<head><!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<head><?php include __DIR__ . '/includes/analytics.php'; ?>
 
-  gtag('config', 'UA-160757768-2');
-</script>
-
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
   <title>Choi Sooyoung And Ji Chang Wook Are In Talks To Star In New Upcoming Drama &quot;TELL ME YOUR WISH&quot;</title>
   
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
 
    <meta property="og:site_name" content="Top2Ten Asia"/>
    <meta property="og:title" content="Cha Eun Woo is in talks to be casted in new
@@ -35,7 +25,7 @@ dramas and his recent drama was &quot;Lovestruck in the city&quot;
 which was amazingly loved by the audience and they hope his
 upcoming drama is even more amazing than his previous one." />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/TELL-ME-YOUR-WISH.webp" />
-<link rel="canonical" href="/Choi-Sooyoung-And-Ji-Chang-Wook-Are-In-Talks-To-Star-In-New-Upcoming-Drama-TELL-ME-YOUR-WISH" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/Choi-Sooyoung-And-Ji-Chang-Wook-Are-In-Talks-To-Star-In-New-Upcoming-Drama-TELL-ME-YOUR-WISH" />
   <meta name="description" content="According to recent sources it was spotted that our lovely Choi
   Sooyoung and Ji Chang wook are in talks to star opposite to
   each other in the upcoming drama &quot;TELL ME YOUR WISH&quot;. Of
@@ -50,90 +40,36 @@ jang geun, kako, accidental country dairy,IU, korean drama, top2ten asia, kdrama
 TVN's new drama, Park seo joon, park boo young, Korean movie, Park Seo Joon,What’s wrong with secretary Kim ">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <style>
-	.container{
-		width: 95%
-	}
-.test{
-      width:100%;
-  }
-  h1{
-         font-size:28px;
-         font-family:calibri;
-         letter-spacing:0.2ex;
-     }
-  h2 {
-    font-size:22px;
-    font-family:calibri;
-   
-    
-   
-  }
-  .col-md-8 h2{
-       color:coral;
-    text-decoration:underline;
-  }
-  h3{
-      font-size:18px;
-      font-family:calibri;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     .container{
-		width: auto;
-	}
-     h1{
-         font-size:19px;
-         font-family:times new roman;
-     }
-  h2 {
-    font-size:18px;
-     font-family:times new roman;
-   
-  }
-  h3{
-      font-size:17px;
-      font-family:times new roman;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      
-  }
- .test{
-      width:100%;
-  }
-}
-html {
-  scroll-behavior: smooth;
-}
- a:hover{
-  color: coral;
-}
-.videoWrapper {
-  position: relative;
-  padding-bottom: 56.25%; /* 16:9 */
-  height: 0;
-}
-.videoWrapper iframe {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-}
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Choi Sooyoung And Ji Chang Wook Are In Talks To Star In New Upcoming Drama &quot;TELL ME YOUR WISH&quot;",
+        "description": "According to recent sources it was spotted that our lovely Choi   Sooyoung and Ji Chang wook are in talks to star opposite to   each other in the upcoming drama &quot;TELL ME YOUR WISH&quot;. Of   course fans are very excited after hearing it and waiting for   further updates. We already saw Ji Chang wook in many   dramas and his recent drama was &quot;Lovestruck in the city&quot;   which was amazingly loved by the audience and they hope his   upcoming drama is even more amazing than his previous one.",
+        "image": "https://www.top2tenasia.xyz/assets/TELL-ME-YOUR-WISH.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Choi-Sooyoung-And-Ji-Chang-Wook-Are-In-Talks-To-Star-In-New-Upcoming-Drama-TELL-ME-YOUR-WISH" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 <br>
 <div class="container">
 <div class="row">
 <div class="col-md-8">
-<center><img src="assets/TELL-ME-YOUR-WISH.webp" class="img-thumbnail test" ></center>
+<center><img src="assets/TELL-ME-YOUR-WISH.webp" class="img-thumbnail test"  alt="Choi Sooyoung And Ji Chang Wook Are In Talks To Star In New Upcoming Drama &quot;TELL ME YOUR WISH&quot;" loading="lazy" decoding="async"></center>
   <center><h1>Choi Sooyoung And Ji Chang Wook Are In Talks To Star In New Upcoming Drama &quot;TELL ME YOUR WISH&quot;</h1></center><br>
 
     
@@ -141,8 +77,9 @@ html {
   
 <p style="float:left"><i class="fa fa-clock-o" > </i> 6:00 PM Sep 19, 2021 IST</p>
 <p  style="float:right"> By <a href="https://www.instagram.com/art_lover_2307">art_lover_2307</a></p><br>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
 <!-- article -->
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-2272028859368526"
@@ -152,6 +89,7 @@ html {
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 
 <h3>According to recent sources it was spotted that our lovely Choi
@@ -205,7 +143,8 @@ guys until then stay tuned.
 <hr>
 <h3>
 <br>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -215,12 +154,13 @@ guys until then stay tuned.
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 <br>
 <hr>
 <h3>
 </div>
  <h3 style="color:black;font-weight:bold;text-align:center">Nongshim Ramyun Korean Style Spicy Noodle Soup Instant Noodles </h3>
-   <center><a target="_blank"  href="https://www.amazon.in/gp/product/B00E6MOGYO/ref=as_li_tl?ie=UTF8&camp=3638&creative=24630&creativeASIN=B00E6MOGYO&linkCode=as2&tag=harishpanwar-21&linkId=ade7c758c7ddf7bb8c5dc0414b004555"><img border="0" src="//ws-in.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=IN&ASIN=B00E6MOGYO&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL250_&tag=harishpanwar-21" ></a></center>
+   <center><a target="_blank"  href="https://www.amazon.in/gp/product/B00E6MOGYO/ref=as_li_tl?ie=UTF8&camp=3638&creative=24630&creativeASIN=B00E6MOGYO&linkCode=as2&tag=harishpanwar-21&linkId=ade7c758c7ddf7bb8c5dc0414b004555"><img border="0" src="//ws-in.amazon-adsystem.com/widgets/q?_encoding=UTF8&MarketPlace=IN&ASIN=B00E6MOGYO&ServiceVersion=20070822&ID=AsinImage&WS=1&Format=_SL250_&tag=harishpanwar-21"  alt="Choi Sooyoung And Ji Chang Wook Are In Talks To Star In New Upcoming Drama &quot;TELL ME YOUR WISH&quot;" loading="lazy" decoding="async"></a></center>
 <div class="col-md-4">
 <hr>
 <h2 style="color:coral;font-weight:bold;text-decoration:underline">Our Popular Posts</h2>

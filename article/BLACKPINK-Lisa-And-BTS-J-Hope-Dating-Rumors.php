@@ -1,25 +1,16 @@
-<html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>BLACKPINK&apos;s Lisa &amp; BTS&apos;s J-Hope Dating Rumors: Why Fans Are Calling It K-Pop&apos;s Biggest &quot;Plot Twist&quot;</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="BLACKPINK's Lisa and BTS's J-Hope (Hobi) have sparked viral dating speculation following Lisa's appearance at BTS's ARIRANG concert in Thailand. Here is everything behind the viral photo, fan theories, and ARMY and BLINK reactions." />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <!-- Website Name -->
     <meta property="og:site_name" content="Top2Ten Asia" />
@@ -34,8 +25,7 @@
     <!-- Post Url -->
     <meta property="og:url"
         content="https://www.top2tenasia.xyz/article/BLACKPINK-Lisa-And-BTS-J-Hope-Dating-Rumors" />
-    <link rel="canonical"
-        href="/article/BLACKPINK-Lisa-And-BTS-J-Hope-Dating-Rumors" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/article/BLACKPINK-Lisa-And-BTS-J-Hope-Dating-Rumors" />
     <!-- Post Description -->
     <meta property="og:description"
         content="A viral backstage photo from BTS's Bangkok concert has ARMYs and BLINKs dissecting clips, Louis Vuitton appearances, and Instagram posts linking BLACKPINK's Lisa and BTS's J-Hope." />
@@ -47,8 +37,8 @@
     <style>
         /* Section headings — match Top2Ten accent */
         .post.article-accent-sections h3 {
-            color: #FF5733;
-            font-family: "Raleway", Helvetica, sans-serif;
+            color: #e11d48;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             font-size: 1.15em;
             letter-spacing: 0.04em;
@@ -91,7 +81,7 @@
         .rumor-quick-facts {
             background: #fbfbfb;
             border: 1px solid #e5e5e5;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             border-radius: 6px;
             padding: 1.2em 1.5em;
             margin: 1.5em 0;
@@ -106,7 +96,7 @@
         }
         .quote-callout {
             background: #fff8f5;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             padding: 1em 1.2em;
             font-style: italic;
             margin: 1.5em 0;
@@ -143,6 +133,11 @@
         }
     }
     </script>
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="single is-preload">
@@ -160,7 +155,7 @@
             <article class="post article-accent-sections">
                 <header>
                     <div class="title">
-                        <h2><a href="#">BLACKPINK&apos;s Lisa &amp; BTS&apos;s J-Hope Dating Rumors: Why Fans Are Calling It K-Pop&apos;s Biggest &quot;Plot Twist&quot;</a></h2>
+                        <h1>BLACKPINK&apos;s Lisa &amp; BTS&apos;s J-Hope Dating Rumors: Why Fans Are Calling It K-Pop&apos;s Biggest &quot;Plot Twist&quot;</h1>
                         <p>A viral backstage snapshot from BTS&apos;s Bangkok concert has ARMYs and BLINKs dissecting every clue&mdash;even without any official confirmation</p>
                     </div>
                     <div class="meta">
@@ -169,6 +164,8 @@
                                 class="name">Top2Ten Asia</span><img src="images/avatar.jpg" alt="" /></a>
                     </div>
                 </header>
+<?php $article_slug = 'BLACKPINK-Lisa-And-BTS-J-Hope-Dating-Rumors'; include dirname(__DIR__) . '/includes/article-views.php'; include dirname(__DIR__) . '/includes/article-stats-bar.php'; ?>
+
 
                 <span class="image featured"><img
                         src="assets/articleImage/lisa-jhope-dating-rumors.jpg"
@@ -176,7 +173,6 @@
 
                 <!-- Top Ad Unit -->
                 <div class="content-ads" style="margin: 1.5em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -217,7 +213,6 @@
 
                 <!-- Mid-Article In-Content Ad -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
                         data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -239,7 +234,6 @@
 
                 <!-- Lower Mid Ad Unit -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -261,7 +255,6 @@
         </div>
         <!-- Bottom Ad Unit -->
         <div class="content-ads">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -278,7 +271,7 @@
                             class="label">Facebook</span></a></li>
                 <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span
                             class="label">Instagram</span></a></li>
-                <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span
+                <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span
                             class="label">Email</span></a></li>
             </ul>
             <p class="copyright">&copy; <a href="#">Top2Ten Asia 2026</a>.</p>

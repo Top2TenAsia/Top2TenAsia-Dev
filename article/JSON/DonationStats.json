@@ -52,40 +52,43 @@
             }
         },
         "donation-click": {
-            "count": 6,
+            "count": 10,
             "by_source": {
-                "localhost": 6
+                "localhost": 10
             },
             "by_browser": {
-                "desktop-browser": 6
+                "desktop-browser": 10
             },
             "by_method": {
-                "paytm": 4,
-                "paypal": 1,
-                "buymeacoffee": 1
+                "paytm": 6,
+                "paypal": 2,
+                "buymeacoffee": 2
             },
             "by_location": {
                 "popup-method": 4,
-                "support-page": 2
+                "support-page": 4,
+                "article-footer-links": 2
             },
             "by_article": {
                 "article-bts-smashes-first-week-sales-record-with-arirang-comeback": 4,
-                "support-us": 2
+                "support-us": 4,
+                "article-best-korean-dramas-of-2026": 2
             },
             "by_variant": {
                 "a": 5,
-                "control": 1
+                "control": 5
             },
             "by_amount": {
                 "99": 5,
-                "499": 1
+                "499": 3,
+                "unknown": 2
             }
         }
     },
     "totals": {
         "inline-view": 5,
         "donation-click-client": 4,
-        "donation-click": 6
+        "donation-click": 10
     },
     "last_event": {
         "event": "donation-click",
@@ -94,12 +97,12 @@
             "browser": "desktop_browser",
             "article": "support-us",
             "location": "support-page",
-            "method": "paytm",
+            "method": "buymeacoffee",
             "variant": "control",
-            "amount": "99",
+            "amount": "499",
             "device": "desktop_browser",
-            "page": "/support-us.php",
-            "timestamp": "2026-03-21T11:47:01+00:00"
+            "page": "/support-us",
+            "timestamp": "2026-12-19T12:44:38+00:00"
         }
     }
 }

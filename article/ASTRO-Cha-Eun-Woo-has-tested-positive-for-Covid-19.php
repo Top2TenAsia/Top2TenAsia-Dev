@@ -1,19 +1,13 @@
-
-<html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
+<html lang="en">
 	<head>
-	    <!-- Global site tag (gtag.js) - Google Analytics -->
-        <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-        <script>
-        window.dataLayer = window.dataLayer || [];
-        function gtag(){dataLayer.push(arguments);}
-        gtag('js', new Date());
-        gtag('config', 'UA-160757768-2');
-        </script>
-        <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+	    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+        <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
 		<title>ASTRO’s Cha Eun Woo has tested positive for Covid-19</title>
 		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<link rel="stylesheet" href="assets/css/main.css?v=20261231" />
 		<!-- Website Name -->
 		<meta property="og:site_name" content="Top2Ten Asia"/>
 		<!-- Post Title -->
@@ -24,7 +18,7 @@
 		<meta property="og:image" content="https://www.top2tenasia.xyz/article/assets/ASTRO-Cha-Eun-Woo-has-tested-positive.webp" />
 		<!-- Post Url -->
 		<meta property="og:url" content="https://www.top2tenasia.xyz/article/ASTRO-Cha-Eun-Woo-has-tested-positive-for-Covid-19" />
-		<link rel="canonical" href="/article/ASTRO-Cha-Eun-Woo-has-tested-positive-for-Covid-19" />
+		<link rel="canonical" href="https://www.top2tenasia.xyz/article/ASTRO-Cha-Eun-Woo-has-tested-positive-for-Covid-19" />
 		<!-- Post Description -->
 		<meta property="og:description" content="It is very heart-breaking that many of our loving actors are
 getting diagnosed with covid-19 recently. After members
@@ -35,7 +29,31 @@ list. Recently it is revealed that our loving Cha Eun Woo also tested positive f
 		<meta name="keywords" content="astro, kpop,park seo joon, covid 19, Money heist, Park Hyung shik, Jeon soo nae, Youth Climb the barrier, Han Ji Hyun, bae in hyuk,cheer up, Park shin hye, choi tae joon, Lee Dong wook, Bae suzy, the second anna, new kdrama, korean drama, new korean drama,Cha eun woo, sweet sour chicken, true beauty, Nam  Joo Hyuk, Kim tae ri, Twenty Five Twenty One, park hae jin, jn ki joo, from now show time, choi soo young, Jang geun, kako, accidental country dairy,IU, korean drama, top2ten asia, kdrama, new kdrama, Bts, lee jong gi new drama, scarlet heart reyo, TVN's new drama, Park seo joon, park boo young, Korean movie, Park Seo Joon,What’s wrong with secretary Kim">  
 		<!-- Website Owner  -->
   		<meta name="owner" content="Harish Panwar">
-	</head>
+	
+    <meta name="description" content="It is very heart-breaking that many of our loving actors are
+getting diagnosed with covid-19 recently. After members
+of South Korean boy-band group and many other drama
+actors found covid-19 positive another name added in the
+list. Recently it is revealed that our loving Cha Eun Woo also tested positive for covid-19." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "ASTRO’s Cha Eun Woo has tested positive for Covid-19",
+        "description": "It is very heart-breaking that many of our loving actors are getting diagnosed with covid-19 recently. After members of South Korean boy-band group and many other drama actors found covid-19 positive another name added in the list. Recently it is revealed that our loving Cha Eun Woo also tested positive for covid-19.",
+        "image": "https://www.top2tenasia.xyz/article/assets/ASTRO-Cha-Eun-Woo-has-tested-positive.webp",
+        "datePublished": "2015-11-01",
+        "dateModified": "2015-11-01",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/article/ASTRO-Cha-Eun-Woo-has-tested-positive-for-Covid-19" }
+    }
+    </script>
+</head>
 	<body class="single is-preload">
 
 		<!-- Wrapper -->
@@ -51,7 +69,7 @@ list. Recently it is revealed that our loving Cha Eun Woo also tested positive f
 							<article class="post">
 								<header>
 									<div class="title">
-										<h2><a href="#">ASTRO’s Cha Eun Woo has tested positive for COVID-19.</a></h2>
+										<h1>ASTRO’s Cha Eun Woo has tested positive for COVID-19.</h1>
 										<p>Get well soon Cha Eun Woo</p>
 									</div>
 									<div class="meta">
@@ -59,11 +77,14 @@ list. Recently it is revealed that our loving Cha Eun Woo also tested positive f
 										<a href="https://www.instagram.com/city_hunter1998" class="author"><span class="name">Harish Panwar</span><img src="images/avatar.jpg" alt="" /></a>
 									</div>
 								</header>
+<?php $article_slug = 'ASTRO-Cha-Eun-Woo-has-tested-positive-for-Covid-19'; include dirname(__DIR__) . '/includes/article-views.php'; include dirname(__DIR__) . '/includes/article-stats-bar.php'; ?>
+
 								
 								<span class="image featured"><img src="assets/ASTRO-Cha-Eun-Woo-has-tested-positive.webp" alt="" /></span>
-								<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+								
                                 <!-- article -->
-                                <ins class="adsbygoogle"
+                                <div class="content-ads">
+<ins class="adsbygoogle"
                                 style="display:block"
                                 data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6650591452"
@@ -72,6 +93,7 @@ list. Recently it is revealed that our loving Cha Eun Woo also tested positive f
                                 <script>
                                 (adsbygoogle = window.adsbygoogle || []).push({});
                                 </script>
+</div>
 								<p>It is very heart-breaking that many of our loving actors are
                                     getting diagnosed with covid-19 recently. After members
                                     of South Korean boy-band group and many other k-drama
@@ -105,7 +127,8 @@ Thank you.</p>
 							</article>
 
 					</div>
-					<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+					
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -115,6 +138,7 @@ Thank you.</p>
 <script>
  (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 					<?php include __DIR__ . '/includes/single-article-layout-split.php'; ?>
 <?php include 'mini-post.php';?>
 <?php include __DIR__ . '/includes/single-article-layout-end.php'; ?>
@@ -126,7 +150,7 @@ Thank you.</p>
 							<li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
 							<li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
 							<li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-							<li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+							<li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
 						</ul>
 						<p class="copyright">&copy;: <a href="#">Top2Ten Asia 2022</a>.</p>
 					</section>

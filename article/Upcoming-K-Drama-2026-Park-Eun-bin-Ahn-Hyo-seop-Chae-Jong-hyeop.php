@@ -5,14 +5,13 @@ require_once __DIR__ . '/../includes/config.php';
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-160757768-2');</script>
-    <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Park Eun-bin in sageuk Dog Flowers in the Palace, Ahn Hyo-seop in JTBC Final Table cooking drama, Chae Jong-hyeop in KBS2 Unnamed Lamp. Cast, plot, release dates & more for 2026 K-dramas." />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop" />
     <meta property="og:type" content="article" />
@@ -23,7 +22,7 @@ require_once __DIR__ . '/../includes/config.php';
     <meta name="keywords" content="Park Eun-bin 2026 drama, Ahn Hyo-seop Final Table, Chae Jong-hyeop Unnamed Lamp, Dog Flowers in the Palace, upcoming K-drama 2026, Korean drama 2026, sageuk 2026, JTBC drama 2026, KBS2 drama 2026">
     <meta name="owner" content="Harish Panwar">
     <style>
-        .post.article-accent-sections h3 { color: #FF5733; font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; font-size: 1em; letter-spacing: 0.06em; margin: 2em 0 0.85em 0; padding-bottom: 0.4em; border-bottom: 1px solid rgba(255, 87, 51, 0.28); }
+        .post.article-accent-sections h3 { color: #e11d48; font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; font-size: 1em; letter-spacing: 0.06em; margin: 2em 0 0.85em 0; padding-bottom: 0.4em; border-bottom: 1px solid rgba(255, 87, 51, 0.28); }
         .post.article-accent-sections h3:first-of-type { margin-top: 1.25em; }
         .post.article-accent-sections .image.featured { display: block; text-align: center; margin: 0 auto 1.25em; }
         .post.article-accent-sections .image.featured img { width: 100%; max-width: 520px; height: auto; margin: 0 auto; display: block; border-radius: 8px; box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1); }
@@ -33,6 +32,11 @@ require_once __DIR__ . '/../includes/config.php';
     <script type="application/ld+json">
     {"@context":"https://schema.org","@type":"NewsArticle","headline":"Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop","description":"Park Eun-bin in sageuk Dog Flowers in the Palace, Ahn Hyo-seop in JTBC Final Table, Chae Jong-hyeop in KBS2 Unnamed Lamp. Cast, plot, and release updates.","image":"https://www.top2tenasia.xyz/article/assets/top-10-list/bloodhounds-2.webp","datePublished":"2026-03-22","dateModified":"2026-03-22","author":{"@type":"Organization","name":"Top2Ten Asia"},"publisher":{"@type":"Organization","name":"Top2Ten Asia"}}
     </script>
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 <body class="single is-preload">
 <div id="wrapper">
@@ -42,7 +46,7 @@ require_once __DIR__ . '/../includes/config.php';
     <article class="post article-accent-sections">
         <header>
             <div class="title">
-                <h2><a href="#">Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop</a></h2>
+                <h1>Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop</h1>
                 <p>Cast, plot, episodes & premiere dates for three major 2026 K-drama projects</p>
             </div>
             <div class="meta">
@@ -55,9 +59,11 @@ require_once __DIR__ . '/../includes/config.php';
         <?php include __DIR__ . '/../includes/article-stats-bar.php'; ?>
 
         <span class="image featured"><img src="assets/top-10-list/bloodhounds-2.webp" alt="Upcoming K-drama projects 2026 Park Eun-bin Ahn Hyo-seop Chae Jong-hyeop" /></span>
-        <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
-        <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6650591452" data-ad-format="auto" data-full-width-responsive="true"></ins>
+        
+        <div class="content-ads">
+<ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6650591452" data-ad-format="auto" data-full-width-responsive="true"></ins>
         <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 
         <p>Three of Korea's most sought-after stars — <strong>Park Eun-bin</strong>, <strong>Ahn Hyo-seop</strong>, and <strong>Chae Jong-hyeop</strong> — are lining up major projects for 2026. From a villainous sageuk role to a cooking competition drama and a tragic historical romance, here's everything we know about their upcoming K-drama projects.</p>
 
@@ -73,7 +79,7 @@ require_once __DIR__ . '/../includes/config.php';
         <p><strong>Park Eun-bin's 2026 schedule:</strong> She will co-star with Cha Eun-woo in the upcoming Netflix series <em>The WONDERfools</em> (premiering Q2 2026 — April–June) and is currently filming the tvN drama <em>Ossakkan Yeonae</em> ("Spooky Romance") for later in 2026.</p>
 
         <div class="content-ads" style="margin:2em 0;">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+            
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -126,9 +132,11 @@ require_once __DIR__ . '/../includes/config.php';
         </footer>
     </article>
 </div>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<div class="content-ads">
 <ins class="adsbygoogle" style="display:block;text-align:center;" data-ad-layout="in-article" data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 <?php include __DIR__ . '/includes/single-article-layout-split.php'; ?>
 <?php include 'mini-post.php'; ?>
 <?php include __DIR__ . '/includes/single-article-layout-end.php'; ?>
@@ -137,7 +145,7 @@ require_once __DIR__ . '/../includes/config.php';
         <li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span class="label">Twitter</span></a></li>
         <li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span class="label">Facebook</span></a></li>
         <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span class="label">Instagram</span></a></li>
-        <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
+        <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
     </ul>
     <p class="copyright">&copy; <a href="#">Top2Ten Asia 2026</a>.</p>
 </section>

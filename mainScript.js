@@ -1,15 +1,16 @@
 var IndexPageNo = 1;
 var jsonData;
 var BASE_PATH = (typeof window.BASE_PATH !== 'undefined' && window.BASE_PATH) ? window.BASE_PATH : '';
+
 function applyBasePath(url) {
-  if (!BASE_PATH) return url;
-  if (url.indexOf('/') === 0) return BASE_PATH + url;
+  if (!url) return BASE_PATH || '/';
   if (url.indexOf('https://www.top2tenasia.xyz') === 0) return BASE_PATH + url.replace('https://www.top2tenasia.xyz', '');
   if (url.indexOf('http://www.top2tenasia.xyz') === 0) return BASE_PATH + url.replace('http://www.top2tenasia.xyz', '');
-  return url;
+  if (url.indexOf('http') === 0) return url;
+  if (!BASE_PATH) return url.indexOf('/') === 0 ? url : '/' + url.replace(/^\.\//, '');
+  return BASE_PATH + (url.indexOf('/') === 0 ? url : '/' + url.replace(/^\.\//, ''));
 }
 
-/** Strip base path, trailing slash, .php — for comparing current page to article links */
 function normalizePathKey(path) {
   if (!path) return '/';
   var p = path;
@@ -21,205 +22,141 @@ function normalizePathKey(path) {
   return p;
 }
 
-/** True if this article link is the page the user is currently viewing */
 function isSamePageAsCurrent(articleLink) {
   var cur = normalizePathKey(window.location.pathname);
   var raw = articleLink || '';
   if (raw.indexOf('http') === 0) {
-    try {
-      raw = new URL(raw).pathname;
-    } catch (e) {
-      return false;
-    }
+    try { raw = new URL(raw).pathname; } catch (e) { return false; }
   }
-  var key = normalizePathKey(raw);
-  return cur === key;
+  return cur === normalizePathKey(raw);
 }
 
-//Fetch Main article code
-fetch_articles();
+function toIsoDate(raw) {
+  if (!raw) return '';
+  var s = String(raw).trim();
+  if (/^\d{4}$/.test(s)) return s + '-12-31';
+  var d = new Date(s);
+  if (isNaN(d.getTime())) return '';
+  return d.toISOString().slice(0, 10);
+}
+
+function escapeHtml(str) {
+  return String(str || '').replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+
 fetch_trending_articles();
 fetch_topten_articles();
-function fetch_articles() {
-  var page;
-  page = IndexPageNo;
+if (document.getElementById('main') && document.getElementById('main').children.length === 0) {
+  fetch_articles();
+}
 
-  fetch("./article/JSON/Article.json")
-    .then((response) => response.json())
-    .then((json) => {
+function fetch_articles() {
+  var page = IndexPageNo;
+  var element = document.getElementById("main");
+  if (!element) return;
+
+  fetch(applyBasePath("/article/JSON/Article.json"))
+    .then(function (response) { return response.json(); })
+    .then(function (json) {
       if (!jsonData) jsonData = json;
       if (json[page] && json[page].articles && json[page].articles.length > 0) {
-        let element = document.getElementById("main");
-        if (!element) return;
-        element.innerHTML = "";
-        for (
-          let noOfArticles = 0;
-          noOfArticles < json[page].articles.length;
-          noOfArticles++
-        ) {
-          if (isSamePageAsCurrent(json[page].articles[noOfArticles].link)) {
-            continue;
-          }
-          var link = applyBasePath(json[page].articles[noOfArticles].link);
-          var postImg = applyBasePath(json[page].articles[noOfArticles].postImage);
-          element.innerHTML +=
+        var html = "";
+        var avatarImg = applyBasePath("/article/images/avatar.jpg");
+        for (var i = 0; i < json[page].articles.length; i++) {
+          var item = json[page].articles[i];
+          if (isSamePageAsCurrent(item.link)) continue;
+          var link = applyBasePath(item.link);
+          var postImg = applyBasePath(item.postImage);
+          var iso = toIsoDate(item.date);
+          html +=
             '<article class="post">' +
-            "<header>" +
-            '<div class="title">' +
-            '<h2><a href="' +
-            link +
-            '">' +
-            json[page].articles[noOfArticles].title +
-            "</a></h2>" +
-            "</div>" +
-            '<div class="meta">' +
-            '<time class="published" datetime="2015-11-01">' +
-            json[page].articles[noOfArticles].date +
-            "</time>" +
-            '<a href="#" class="author"><span class="name">' +
-            json[page].articles[noOfArticles].author +
-            '</span><img src="article/images/avatar.jpg" alt="" /></a>' +
-            "</div>" +
-            "</header>" +
-            '<a href="' +
-            link +
-            '" class="image featured"><img src="' +
-            postImg +
-            '" alt="" /></a>' +
-            "<footer>" +
-            '<ul class="actions">' +
-            '<li><a href="' +
-            link +
-            '" class="button large">Continue Reading</a></li>' +
-            "</ul>" +
-            '<ul class="stats">' +
-            '<li><a href="#">' +
-            json[page].articles[noOfArticles].category +
-            "</a></li>" +
-            "</ul>" +
-            "</footer>" +
-            "</article>";
-          if (noOfArticles + 1 == json[page].articles.length) {
-            if (IndexPageNo == 1) {
-              element.innerHTML +=
-                '<ul class="actions pagination">' +
-                '<li><button onclick="prev_articles()" class="disabled button large previous">Previous Page</button></li>' +
-                '<li><button onclick="next_articles(),topFunction()" class="button large next"><a href="#">Next Page</a></button></li>' +
-                "</ul>";
-            } else if (Object.keys(jsonData).length > IndexPageNo) {
-              element.innerHTML +=
-                '<ul class="actions pagination">' +
-                '<li><button onclick="prev_articles(),topFunction()" class="button large previous">Previous Page</button></li>' +
-                '<li><button onclick="next_articles(),topFunction()" class="button large next"><a href="#">Next Page</a></button></li>' +
-                "</ul>";
-            } else {
-              element.innerHTML +=
-                '<ul class="actions pagination">' +
-                '<li><button onclick="prev_articles(),topFunction()" class="button large previous"><a href="#">Previous Page</a></button></li>' +
-                '<li><button onclick="next_articles()" class="disabled button large next"><a href="#">Next Page</a></button></li>' +
-                "</ul>";
-            }
-          }
+            '<header><div class="title">' +
+            '<h2><a href="' + escapeHtml(link) + '">' + escapeHtml(item.title) + '</a></h2>' +
+            '</div><div class="meta">' +
+            '<time class="published"' + (iso ? ' datetime="' + iso + '"' : '') + '>' + escapeHtml(item.date) + '</time>' +
+            '<a href="' + escapeHtml(applyBasePath('/about-us')) + '" class="author"><span class="name">' + escapeHtml(item.author) + '</span><img src="' + escapeHtml(avatarImg) + '" alt="" /></a>' +
+            '</div></header>' +
+            '<a href="' + escapeHtml(link) + '" class="image featured"><img src="' + escapeHtml(postImg) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" /></a>' +
+            '<footer><ul class="actions"><li><a href="' + escapeHtml(link) + '" class="button large">Continue Reading</a></li></ul>' +
+            '<ul class="stats"><li><a href="' + escapeHtml(applyBasePath('/top-10-lists')) + '">' + escapeHtml(item.category) + '</a></li></ul></footer>' +
+            '</article>';
         }
+        var totalPages = Object.keys(jsonData).length;
+        html += '<ul class="actions pagination">' +
+          '<li><button type="button" onclick="prev_articles(),topFunction()" class="' + (IndexPageNo <= 1 ? 'disabled ' : '') + 'button large previous"' + (IndexPageNo <= 1 ? ' disabled' : '') + '>Previous Page</button></li>' +
+          '<li><button type="button" onclick="next_articles(),topFunction()" class="' + (IndexPageNo >= totalPages ? 'disabled ' : '') + 'button large next"' + (IndexPageNo >= totalPages ? ' disabled' : '') + '>Next Page</button></li>' +
+          '</ul>';
+        element.innerHTML = html;
       }
-    });
+    })
+    .catch(function () {});
 }
+
 function prev_articles() {
-  IndexPageNo--;
-  fetch_articles();
+  if (IndexPageNo > 1) { IndexPageNo--; fetch_articles(); }
 }
 function next_articles() {
-  IndexPageNo++;
-  fetch_articles();
+  IndexPageNo++; fetch_articles();
 }
 function topFunction() {
-  document.body.scrollTop = 0; // For Safari
-  document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE and Opera
+  document.body.scrollTop = 0;
+  document.documentElement.scrollTop = 0;
 }
 
-//Trending Article code
 function fetch_trending_articles() {
-  fetch("./article/JSON/Trending.json")
-    .then((response) => response.json())
-    .then((json) => {
-      console.log(json[1].articles);
+  var trendingElement = document.querySelector("#sidebar .mini-posts");
+  if (!trendingElement || trendingElement.children.length > 0) return;
+
+  fetch(applyBasePath("/article/JSON/Trending.json"))
+    .then(function (response) { return response.json(); })
+    .then(function (json) {
       if (json[1] && json[1].articles && json[1].articles.length > 0) {
-        let trendingElement = document.querySelector(".mini-posts");
-        if (!trendingElement) return;
-        for (
-          let noOfTArticles = 0;
-          noOfTArticles < json[1].articles.length;
-          noOfTArticles++
-        ) {
-          if (isSamePageAsCurrent(json[1].articles[noOfTArticles].link)) {
-            continue;
-          }
-          var tLink = applyBasePath(json[1].articles[noOfTArticles].link);
-          var tImg = applyBasePath(json[1].articles[noOfTArticles].postImage);
-          trendingElement.innerHTML +=
-            '<article class="mini-post">' +
-            "<header>" +
-            '<h3><a href="' +
-            tLink +
-            '">' +
-            json[1].articles[noOfTArticles].title +
-            "</a></h3>" +
-            '<time class="published" datetime="2015-10-20">' +
-            json[1].articles[noOfTArticles].date +
-            "</time>" +
-            '<a href="#" class="author"><img src="article/images/avatar.jpg" alt="" /></a>' +
-            "</header>" +
-            '<a href="' +
-            tLink +
-            '" class="image"><img src="' +
-            tImg +
-            '" alt="" /></a>' +
-            "</article>";
+        var html = "";
+        var avatarImg = applyBasePath("/article/images/avatar.jpg");
+        for (var i = 0; i < json[1].articles.length; i++) {
+          var item = json[1].articles[i];
+          if (isSamePageAsCurrent(item.link)) continue;
+          var tLink = applyBasePath(item.link);
+          var tImg = applyBasePath(item.postImage);
+          var iso = toIsoDate(item.date);
+          html +=
+            '<article class="mini-post"><header>' +
+            '<h3><a href="' + escapeHtml(tLink) + '">' + escapeHtml(item.title) + '</a></h3>' +
+            '<time class="published"' + (iso ? ' datetime="' + iso + '"' : '') + '>' + escapeHtml(item.date) + '</time>' +
+            '<a href="' + escapeHtml(applyBasePath('/about-us')) + '" class="author"><img src="' + escapeHtml(avatarImg) + '" alt="" /></a>' +
+            '</header><a href="' + escapeHtml(tLink) + '" class="image"><img src="' + escapeHtml(tImg) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" /></a></article>';
         }
+        trendingElement.innerHTML = html;
       }
-    });
+    })
+    .catch(function () {});
 }
 
-//Top 10 lists
 function fetch_topten_articles() {
-  fetch("./article/JSON/Top10List.json")
-    .then((response) => response.json())
-    .then((json) => {
-      console.log(json[1].articles);
+  var topElement = document.querySelector("#sidebar .posts");
+  if (!topElement || topElement.children.length > 0) return;
+
+  fetch(applyBasePath("/article/JSON/Top10List.json"))
+    .then(function (response) { return response.json(); })
+    .then(function (json) {
       if (json[1] && json[1].articles && json[1].articles.length > 0) {
-        let topElement = document.querySelector(".posts");
-        if (!topElement) return;
-        for (
-          let noOfTArticles = 0;
-          noOfTArticles < json[1].articles.length;
-          noOfTArticles++
-        ) {
-          if (isSamePageAsCurrent(json[1].articles[noOfTArticles].link)) {
-            continue;
-          }
-          var pLink = applyBasePath(json[1].articles[noOfTArticles].link);
-          var pImg = applyBasePath(json[1].articles[noOfTArticles].postImage);
-          topElement.innerHTML +=
-            "<li>" +
-            "<article>" +
-            "<header>" +
-            '<h3><a href="' +
-            pLink +
-            '">' +
-            json[1].articles[noOfTArticles].title +
-            "</a></h3>" +
-            '<time class="published" datetime="2015-10-20">' +
-            json[1].articles[noOfTArticles].date +
-            "</time>" +
-            "</header>" +
-            '<a href="' +
-            pLink +
-            '" class="image"><img src="' +
-            pImg +
-            '" alt="" /></a>' +
-            "</article>" +
-            "</li>";
+        var html = "";
+        for (var i = 0; i < json[1].articles.length; i++) {
+          var item = json[1].articles[i];
+          if (isSamePageAsCurrent(item.link)) continue;
+          var pLink = applyBasePath(item.link);
+          var pImg = applyBasePath(item.postImage);
+          var iso = toIsoDate(item.date);
+          html +=
+            '<li><article><header>' +
+            '<h3><a href="' + escapeHtml(pLink) + '">' + escapeHtml(item.title) + '</a></h3>' +
+            '<time class="published"' + (iso ? ' datetime="' + iso + '"' : '') + '>' + escapeHtml(item.date) + '</time>' +
+            '</header><a href="' + escapeHtml(pLink) + '" class="image"><img src="' + escapeHtml(pImg) + '" alt="' + escapeHtml(item.title) + '" loading="lazy" /></a></article></li>';
         }
+        topElement.innerHTML = html;
       }
-    });
+    })
+    .catch(function () {});
 }

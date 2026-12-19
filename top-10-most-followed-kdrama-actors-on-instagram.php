@@ -1,37 +1,24 @@
+<?php require_once __DIR__ . '/includes/config.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <!-- Google Ad and Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
     <!-- Seo Content -->
     <title>Top 10 Most Followed K-Drama Actors On Instagram</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="article/assets/css/main.css" />
-    <?php require_once __DIR__ . '/includes/config.php'; ?>
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="mainScript.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="article/assets/css/main.css?v=20261231" />
     <!-- Open Graph Tags for Social Media -->
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Top 10 Most Followed K-Drama Actors On Instagram">
     <meta property="og:type" content="article" />
     <meta property="og:image"
-        content="https://www.top2tenasia.xyz/assets/top 10 most followed kdrama actors on instagram.webp" />
+        content="https://www.top2tenasia.xyz/assets/top%2010%20most%20followed%20kdrama%20actors%20on%20instagram.webp" />
     <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actors-on-instagram" />
-    <link rel="canonical" href="/top-10-most-followed-kdrama-actors-on-instagram" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actors-on-instagram" />
     <meta property="og:description"
         content="Discover the updated top 10 most followed K-drama actors on Instagram in December 2026. From Cha Eun-woo (45.8M), Lee Min-ho (33.2M), and Lee Jong-suk (26.2M) to Ji Chang-wook and Park Seo-joon—explore their real follower counts, hit K-dramas, and Instagram handles." />
     <meta name="keywords"
@@ -49,7 +36,7 @@
             object-fit: cover;
             margin: 0 auto 1.5em;
             display: block;
-            border: 4px solid #FF5733;
+            border: 4px solid #e11d48;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
@@ -61,27 +48,26 @@
             }
         }
     </style>
-    <script async src="https://fundingchoicesmessages.google.com/i/pub-2272028859368526?ers=1"
-        nonce="iRbgNe1IMKSh4e6oSsogsw"></script>
-    <script nonce="iRbgNe1IMKSh4e6oSsogsw">
-    (function() {
-        function signalGooglefcPresent() {
-            if (!window.frames['googlefcPresent']) {
-                if (document.body) {
-                    const iframe = document.createElement('iframe');
-                    iframe.style =
-                        'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;';
-                    iframe.style.display = 'none';
-                    iframe.name = 'googlefcPresent';
-                    document.body.appendChild(iframe);
-                } else {
-                    setTimeout(signalGooglefcPresent, 0);
-                }
-            }
-        }
-        signalGooglefcPresent();
-    })();
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Most Followed K-Drama Actors On Instagram",
+        "description": "Updated top 10 most followed K-drama actors on Instagram in December 2026, including Cha Eun-woo, Lee Min-ho, Lee Jong-suk, Ji Chang-wook, and Park Seo-joon.",
+        "image": "https://www.top2tenasia.xyz/assets/top%2010%20most%20followed%20kdrama%20actors%20on%20instagram.webp",
+        "datePublished": "2021-05-05",
+        "dateModified": "2026-12-16",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actors-on-instagram" }
+    }
     </script>
+
+    <meta name="description" content="Discover the updated top 10 most followed K-drama actors on Instagram in December 2026. From Cha Eun-woo (45.8M), Lee Min-ho (33.2M), and Lee Jong-suk (26.2M) to Ji Chang-wook and Park Seo-joon—explore their real follower counts, hit K-dramas, and Instagram handles." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="is-preload">
@@ -96,7 +82,7 @@
             <article class="post">
                 <header>
                     <div class="title">
-                        <h2><a href="#">Top 10 Most Followed K-Drama Actors On Instagram</a></h2>
+                        <h1>Top 10 Most Followed K-Drama Actors On Instagram</h1>
                         <p>Top 10 List: “Korean Drama Actors” </p>
                     </div>
                     <div class="meta">
@@ -114,10 +100,6 @@
                 <span class="image featured"><img src="assets/top 10 most followed kdrama actors on instagram.webp"
                         alt="Top 10 most followed K-drama actors on Instagram - Cha Eun-woo, Lee Min-ho, Ji Chang-wook and more" /></span>
                 <div class="content-ads">
-
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <!-- Shadow -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -162,9 +144,9 @@
                 </div>
                 <!-- 10 -->
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">10. Kim Soo Hyun</h3>
+                    <h3 style="color: #e11d48;">10. Kim Soo Hyun</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/kim-soo-hyun.webp" alt="Kim Soo Hyun" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/kim-soo-hyun.webp" alt="Kim Soo Hyun" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/soohyun_k216/"
                             target="_blank">@soohyun_k216</a><br>
@@ -182,9 +164,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>
@@ -194,9 +173,9 @@
 
                 <!-- 9 -->
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">9. Lee Dong Wook</h3>
+                    <h3 style="color: #e11d48;">9. Lee Dong Wook</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-dong-wook.webp" alt="Lee Dong Wook" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/lee-dong-wook.webp" alt="Lee Dong Wook" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/leedongwook_official"
                             target="_blank">@leedongwook_official</a><br>
@@ -215,9 +194,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">8. Nam Joo Hyuk</h3>
+                    <h3 style="color: #e11d48;">8. Nam Joo Hyuk</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/nam-joo-hyuk.webp" alt="Nam Joo Hyuk" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/nam-joo-hyuk.webp" alt="Nam Joo Hyuk" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/skawngur"
                             target="_blank">@skawngur</a><br>
@@ -234,9 +213,6 @@
                     </p>
                 </div>
                 <div class="content-ads">
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <!-- Alpha -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -245,9 +221,9 @@
                     </script>
                 </div>
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">7. Song Kang</h3>
+                    <h3 style="color: #e11d48;">7. Song Kang</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/song-kang.webp" alt="Song Kang" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/song-kang.webp" alt="Song Kang" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/songkang_b"
                             target="_blank">@songkang_b</a><br>
@@ -262,9 +238,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">6. Hwang In Youp</h3>
+                    <h3 style="color: #e11d48;">6. Hwang In Youp</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/hwang-in-youp.webp" alt="Hwang In Youp" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/hwang-in-youp.webp" alt="Hwang In Youp" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/hi_high_hiy"
                             target="_blank">@hi_high_hiy</a><br>
@@ -279,9 +255,9 @@
                     </p>
                 </div>
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">5. Park Seo Joon</h3>
+                    <h3 style="color: #e11d48;">5. Park Seo Joon</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/park-seo-jun.webp" alt="Park Seo Joon" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/park-seo-jun.webp" alt="Park Seo Joon" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/bn_sj2013"
                             target="_blank">@bn_sj2013</a><br>
@@ -301,9 +277,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">4. Ji Chang Wook</h3>
+                    <h3 style="color: #e11d48;">4. Ji Chang Wook</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/ji-chang-wook.webp" alt="Ji Chang Wook" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/ji-chang-wook.webp" alt="Ji Chang Wook" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/jichangwook"
                             target="_blank">@jichangwook</a><br>
@@ -322,9 +298,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <!-- Delta -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="6606716818" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -334,9 +307,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">3. Lee Jong Suk</h3>
+                    <h3 style="color: #e11d48;">3. Lee Jong Suk</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-jong-suk.webp" alt="Lee Jong Suk" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/lee-jong-suk.webp" alt="Lee Jong Suk" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/jongsuk0206"
                             target="_blank">@jongsuk0206</a><br>
@@ -349,9 +322,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">2. Lee Min Ho</h3>
+                    <h3 style="color: #e11d48;">2. Lee Min Ho</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/lee-min-ho.webp" alt="Lee Min Ho" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/lee-min-ho.webp" alt="Lee Min Ho" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/actorleeminho"
                             target="_blank">@actorleeminho</a><br>
@@ -371,9 +344,9 @@
                 </div>
 
                 <div class="content-section">
-                    <h3 style="color: #FF5733;">1. Cha Eun Woo</h3>
+                    <h3 style="color: #e11d48;">1. Cha Eun Woo</h3>
                     <br>
-                    <p class="image featured"><img src="article/assets/cha-eunwoo.webp" alt="Cha Eun Woo" /></p>
+                    <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/cha-eunwoo.webp" alt="Cha Eun Woo" /></p>
                     <p>
                         <b>Instagram Handle:</b> <a href="https://www.instagram.com/eunwo.o_c"
                             target="_blank">@eunwo.o_c</a><br>
@@ -392,9 +365,6 @@
                 </div>
 
                 <div class="content-ads">
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-format="auto"
                         data-ad-client="ca-pub-2272028859368526" data-ad-slot="8842870052" data-full-width-responsive="true"></ins>
                     <script>
@@ -402,69 +372,27 @@
                     </script>
                 </div>
 
+                <?php $article_category = 'K-Drama Top 10 List'; $article_tags = ['instagram', 'k-drama', 'cha eun woo', 'lee min ho']; include __DIR__ . '/includes/read-next-box.php'; ?>
+
                 <footer>
-                    <ul class="stats">
-                        <li><a href="#">Support us</a></li>
-                        <li><a href="https://www.paypal.me/harishpanwar1998" class="icon solid fa-heart">PayPal</a>
-                        </li>
-                        <i class="fab fa-google-pay"></i>
-                        <li><a href="https://paytm.me/4-XO7RC" class="icon solid fa-heart">Paytm</a></li>
-                        <li><a href="#" class="icon solid fa-heart">GPay</a></li><i class="fab fa-google-pay"></i>
-                        <li><a href="#" class="icon solid fa-heart">Phone Pay</a></li>
-                    </ul>
+                    <?php
+                    $donation_location = 'top10_actors_footer';
+                    $donation_article = 'top-10-most-followed-kdrama-actors-on-instagram';
+                    include __DIR__ . '/includes/donation-support-links.php';
+                    ?>
                 </footer>
             </article>
 
         </div>
-        <section id="sidebar">
-
-            <!-- Mini Posts -->
-            <section>
-                <h2>Trending<i class="fa fa-fire trendingIcon" aria-hidden="true"></i></h2>
-                <div class="mini-posts">
-
-                </div>
-            </section>
-            <!-- Posts List -->
-            <section>
-                <h2>Top 10 List</h2>
-                <ul class="posts">
-                </ul>
-            </section>
-
-            <!-- About -->
-            <section class="blurb">
-                <h2>About</h2>
-                <p>Top2Ten Asia is a Korean entertainment media website providing complete coverage of Korean Drama and
-                    pop culture. Founded on March 21, 2020.</p>
-                <ul class="actions">
-                    <li><a href="#" class="button">Learn More</a></li>
-                </ul>
-            </section>
-
-            <!-- Footer -->
-            <section id="footer">
-                <ul class="icons">
-                    <li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span
-                                class="label">Twitter</span></a></li>
-                    <li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span
-                                class="label">Facebook</span></a></li>
-                    <li><a href="https://www.instagram.com/top2ten.asia/" class="icon brands fa-instagram"><span
-                                class="label">Instagram</span></a></li>
-                    <!-- <li><a href="#" class="icon solid fa-pinterest"><span class="label">Email</span></a></li> -->
-                </ul>
-                <p class="copyright">&copy; top2tenasia 2026.</p>
-            </section>
-
-        </section>
+        <?php include __DIR__ . '/includes/sidebar-editorial.php'; ?>
     </div>
 
     <!-- Scripts -->
-    <script src="article/assets/js/jquery.min.js"></script>
-    <script src="article/assets/js/browser.min.js"></script>
-    <script src="article/assets/js/breakpoints.min.js"></script>
-    <script src="article/assets/js/util.js"></script>
-    <script src="article/assets/js/main.js"></script>
+    <script src="article/assets/js/jquery.min.js" defer></script>
+    <script src="article/assets/js/browser.min.js" defer></script>
+    <script src="article/assets/js/breakpoints.min.js" defer></script>
+    <script src="article/assets/js/util.js" defer></script>
+    <script src="article/assets/js/main.js" defer></script>
 
 </body>
 

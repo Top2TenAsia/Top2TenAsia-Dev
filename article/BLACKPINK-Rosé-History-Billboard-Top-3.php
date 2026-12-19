@@ -1,23 +1,14 @@
-<html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
+<html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>BLACKPINK's Rosé Makes History as First Female K-Pop Artist to Reach Top 3 on Billboard Hot 100</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <!-- Website Name -->
     <meta property="og:site_name" content="Top2Ten Asia" />
     <!-- Post Title -->
@@ -29,7 +20,7 @@
     <meta property="og:image" content="https://www.top2tenasia.xyz/article/assets/articleImage/Rose_APT.webp" />
     <!-- Post Url -->
     <meta property="og:url" content="https://www.top2tenasia.xyz/article/BLACKPINK-Rosé-History-Billboard-Top-3" />
-    <link rel="canonical" href="/article/BLACKPINK-Rosé-History-Billboard-Top-3" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/article/BLACKPINK-Rosé-History-Billboard-Top-3" />
     <!-- Post Description -->
     <meta property="og:description"
         content="Rosé becomes the first female K-pop artist to achieve a Top 3 spot on Billboard's Hot 100 with 'APT.' alongside Bruno Mars." />
@@ -38,6 +29,26 @@
         content="BLACKPINK, Rosé, Billboard Hot 100, Kpop, APT, Top 3 Billboard, Rosé Billboard history, Rosé and Bruno Mars, music, Kpop history, Rosé achievements" />
     <!-- Website Owner  -->
     <meta name="owner" content="Harish Panwar">
+
+    <meta name="description" content="Ros&#233; becomes the first female K-pop artist to achieve a Top 3 spot on Billboard&#39;s Hot 100 with &#39;APT.&#39; alongside Bruno Mars." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "BLACKPINK's Rosé Makes History as First Female K-Pop Artist to Reach Top 3 on Billboard Hot 100",
+        "description": "Rosé becomes the first female K-pop artist to achieve a Top 3 spot on Billboard's Hot 100 with 'APT.' alongside Bruno Mars.",
+        "image": "https://www.top2tenasia.xyz/article/assets/articleImage/Rose_APT.webp",
+        "datePublished": "2025-02-02",
+        "dateModified": "2025-02-02",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/article/BLACKPINK-Ros%C3%A9-History-Billboard-Top-3" }
+    }
+    </script>
 </head>
 
 <body class="single is-preload">
@@ -55,8 +66,8 @@
             <article class="post">
                 <header>
                     <div class="title">
-                        <h2><a href="#">BLACKPINK's Rosé Makes History as First Female K-Pop Artist to Reach Top 3 on
-                                Billboard Hot 100</a></h2>
+                        <h1>BLACKPINK's Rosé Makes History as First Female K-Pop Artist to Reach Top 3 on
+                                Billboard Hot 100</h1>
                         <p>Rosé's groundbreaking achievement on Billboard's Hot 100</p>
                     </div>
                     <div class="meta">
@@ -65,14 +76,12 @@
                                 class="name">Shadow</span><img src="images/avatar.jpg" alt="" /></a>
                     </div>
                 </header>
+<?php $article_slug = 'BLACKPINK-Rosé-History-Billboard-Top-3'; include dirname(__DIR__) . '/includes/article-views.php'; include dirname(__DIR__) . '/includes/article-stats-bar.php'; ?>
+
 
                 <span class="image featured"><img src="assets/articleImage/Rose_APT.webp"
                         alt="Rosé Billboard History" /></span>
                 <div class="content-ads">
-
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <!-- Shadow -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -80,9 +89,6 @@
                     (adsbygoogle = window.adsbygoogle || []).push({});
                     </script>
                 </div>
-                (adsbygoogle = window.adsbygoogle || []).push({});
-                </script>
-        </div>
         <p>BLACKPINK’s Rosé has made history by becoming the first female K-pop artist to reach the top 3 of
             Billboard's Hot 100 with her hit song “APT.”, a collaboration with Bruno Mars. Here are the key
             highlights of her remarkable achievements:</p>
@@ -117,10 +123,6 @@
 
     </div>
     <div class="content-ads">
-
-        <script async
-            src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-            crossorigin="anonymous"></script>
         <!-- Alpha -->
         <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
             data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -141,7 +143,7 @@
                         class="label">Facebook</span></a></li>
             <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span
                         class="label">Instagram</span></a></li>
-            <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span
+            <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span
                         class="label">Email</span></a></li>
         </ul>
         <p class="copyright">&copy;: <a href="#">Top2Ten Asia 2025</a>.</p>

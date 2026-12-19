@@ -3,7 +3,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/Top-10-Best-Comedy-Korean-Drama-Of-All-Time">
-    <img src="<?php echo base_path(); ?>/assets/Comedy-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/Comedy-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Comedy Korean Drama of All Time" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -23,7 +23,7 @@
 			<div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-best-korean-dramas-on-netflix">
-    <img src="<?php echo base_path(); ?>/assets/Netflix-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/Netflix-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas on Netflix" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -43,7 +43,7 @@
 				<div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-best-korean-dramas-of-2018">
-    <img src="<?php echo base_path(); ?>/assets/2018-K-Drama.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/2018-K-Drama.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas of 2018" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -63,7 +63,7 @@
 			<div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-best-korean-dramas-of-2020">
-    <img src="<?php echo base_path(); ?>/assets/2020-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/2020-K-Dramas.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas of 2020" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -81,12 +81,12 @@
 		</div>
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
-    <a href="<?php echo base_path(); ?>/top-10-most-followed-kdrama-actresses-on-instagram.php">
-    <img src="<?php echo base_path(); ?>/assets/Suzy.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <a href="<?php echo base_path(); ?>/top-10-most-followed-kdrama-actresses-on-instagram">
+    <img src="<?php echo base_path(); ?>/assets/Suzy.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Most Followed K-Drama Actresses on Instagram" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
-		<a href="<?php echo base_path(); ?>/top-10-most-followed-kdrama-actresses-on-instagram.php">
+		<a href="<?php echo base_path(); ?>/top-10-most-followed-kdrama-actresses-on-instagram">
 
 			<h2>
 			 TOP 10 MOST FOLLOWED K-DRAMA ACTRESSES ON INSTAGRAM [Top2Ten Asia]</h2>
@@ -99,7 +99,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-most-followed-kdrama-actors-on-instagram">
-    <img src="<?php echo base_path(); ?>/assets/In-Yeop.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/In-Yeop.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Most Followed K-Drama Actors on Instagram" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -116,7 +116,7 @@
     <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-best-korean-drama-of-2016">
-    <img src="<?php echo base_path(); ?>/assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/moonlight.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama of 2016" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -133,7 +133,7 @@
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/top-10-best-historical-korean-drama-of-all-time">
-    <img src="<?php echo base_path(); ?>/assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/hwarang.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Historical Korean Drama of All Time" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -150,7 +150,7 @@
 <div class="row" style="margin-top:5ex;border: 1px solid #ccc;border-radius: 4px;" >
     <div class="col-md-5"> 
     <a href="<?php echo base_path(); ?>/best-korean-drama-from-each-year">
-    <img src="<?php echo base_path(); ?>/assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;" >
+    <img src="<?php echo base_path(); ?>/assets/king.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year" loading="lazy" decoding="async" >
     </a>
     </div>
     <div class="col-md-7" >
@@ -169,7 +169,7 @@
 		
 		<div class="col-md-5">
         <a href="<?php echo base_path(); ?>/top-10-best-korean-drama-of-the-decade">
-			<img src="<?php echo base_path(); ?>/assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;" >
+			<img src="<?php echo base_path(); ?>/assets/k-drama.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama of the Decade" loading="lazy" decoding="async" >
             </a>
             </div>
             <div class="col-md-7">

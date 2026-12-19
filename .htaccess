@@ -1,14 +1,79 @@
-
 RewriteEngine on
+
+# Force HTTPS and www in production (skip on localhost / 127.0.0.1)
+RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
+RewriteCond %{HTTPS} off [OR]
+RewriteCond %{HTTP_HOST} !^www\. [NC]
+RewriteRule ^(.*)$ https://www.top2tenasia.xyz/$1 [L,R=301]
+
+# Strip InfinityFree ?i= query parameter
+RewriteCond %{QUERY_STRING} ^(.*)i=[^&]+(.*)$ [NC]
+RewriteRule ^(.*)$ $1?%1%2 [R=301,L]
+
+# 301 Redirects for retired, stub, and duplicate pages
+RewriteRule ^Drama(\.php)?$ top-10-lists [R=301,L,NC]
+RewriteRule ^article/october-2026-korean-drama-full-list(\.php)?$ october-2026-korean-drama-full-list [R=301,L,NC]
+RewriteRule ^new_index(\.php)?$ ./ [R=301,L,NC]
+RewriteRule ^pop(\.php)?$ ./ [R=301,L,NC]
+RewriteRule ^article/testing-post(\.php)?$ ./ [R=301,L,NC]
+RewriteRule ^top10-article/best-korean-drama-2025(\.php)?$ /article/best-korean-dramas-of-2026 [R=301,L,NC]
+
+# Canonical clean URLs for legacy space/bracket filenames
+RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?about(%20|\s)us(\.php)?[\s?] [NC]
+RewriteRule ^ about-us [R=301,L]
+RewriteRule ^about-us/?$ "about us.php" [L]
+
+RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?contact(%20|\s)us(\.php)?[\s?] [NC]
+RewriteRule ^ contact-us [R=301,L]
+RewriteRule ^contact-us/?$ "contact us.php" [L]
+
+RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?K-Drama&K-POP(\[|%5B)Quiz(\]|%5D)(\.php)?[\s?] [NC]
+RewriteRule ^ quiz [R=301,L]
+RewriteRule ^quiz/?$ "K-Drama&K-POP[Quiz].php" [L]
+
+# Clean feature routes
+RewriteRule ^search/?$ search.php [L]
+RewriteRule ^watchlist/?$ watchlist.php [L]
+RewriteRule ^rss\.xml$ rss.php [L]
+
+# Extensionless PHP routing
 RewriteCond %{REQUEST_FILENAME} !-d
 RewriteCond %{REQUEST_FILENAME}\.php -f
-RewriteRule ^(.*)$ $1.php
-RewriteCond %{QUERY_STRING} ^(.*)i=[^&]+(.*)$ [NC]
-RewriteRule ^(.*)$ /$1?%1%2 [R=301,L]
+RewriteRule ^(.*)$ $1.php [L]
 
-RewriteCond %{HTTPS} off
-	RewriteRule (.*) https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-	
-	RewriteCond %{HTTP_HOST} !^www\. [NC]
-	RewriteRule (.*) https://www.%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+# Custom K-Drama 404 Page (works in both root production and XAMPP subfolders)
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteRule . 404.php [L]
 
+# Gzip / Deflate Compression
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/xml text/css text/javascript application/javascript application/json application/xml image/svg+xml
+</IfModule>
+
+# Browser Caching for Static Assets
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/gif "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType image/x-icon "access plus 1 year"
+    ExpiresByType text/css "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType font/woff "access plus 1 year"
+    ExpiresByType application/json "access plus 5 minutes"
+</IfModule>
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(webp|jpg|jpeg|png|gif|ico|svg|woff|woff2)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <FilesMatch "\.(css|js)$">
+        Header set Cache-Control "public, max-age=2592000"
+    </FilesMatch>
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>

@@ -10,15 +10,12 @@ require_once __DIR__ . '/includes/config.php';
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-160757768-2');</script>
-    <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
     <title>April 2026 Korean Dramas: Full List, Release Dates, Cast & Must-Watch Shows</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css" />
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="<?php echo base_path(); ?>/mainScript.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="7 New K-Dramas Releasing in April 2026 You Can't Miss 🔥" />
     <meta property="og:type" content="article" />
@@ -35,10 +32,10 @@ require_once __DIR__ . '/includes/config.php';
     <meta name="owner" content="Harish Panwar">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .post.top10-list-format .content-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #FF5733; font-size: 1.05em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; }
+        .post.top10-list-format .content-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #e11d48; font-size: 1.05em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; }
         .post.top10-list-format .content-section .image.featured { text-align: center; }
         .post.top10-list-format .content-section .image.featured img { width: 100%; max-width: 420px; height: auto; border-radius: 12px; object-fit: cover; margin: 0 auto 1em; display: block; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
-        .post.top10-list-format .intro-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #3c3b3b; }
+        .post.top10-list-format .intro-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #3c3b3b; }
         .drama-meta { margin: 0.5em 0 1em; padding: 0.75em 1em; background: rgba(0,0,0,0.04); border-radius: 8px; font-size: 0.9em; line-height: 1.6; }
         .drama-meta strong { color: #333; }
     </style>
@@ -136,7 +133,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>April 3, 2026 — Bloodhounds 2</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/bloodhounds-2.webp" alt="Bloodhounds 2 Korean Drama April 2026" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/bloodhounds-2.webp" alt="Bloodhounds 2 Korean Drama April 2026" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Action, Noir &nbsp;|&nbsp; <strong>Also Known As:</strong> Hunting Dogs &nbsp;|&nbsp; <strong>Episodes:</strong> 7<br>
                     <strong>Cast:</strong> Woo Do Hwan, Lee Sang Yi &nbsp;|&nbsp; <strong>Writer:</strong> Jack Park Sayean &nbsp;|&nbsp; <strong>Director:</strong> Jason Kim &nbsp;|&nbsp; <strong>Network:</strong> SBS TV
@@ -146,14 +143,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>April 10, 2026 — Perfect Crown</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/Perfect Crown.webp" alt="Perfect Crown IU Korean Drama April 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/Perfect Crown.webp" alt="Perfect Crown IU Korean Drama April 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Romance &nbsp;|&nbsp; <strong>Also Known As:</strong> 21st Century Prince's Wife &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Cast:</strong> IU, Byeon Woo Seok &nbsp;|&nbsp; <strong>Writer:</strong> Yoo Ah-In &nbsp;|&nbsp; <strong>Director:</strong> Park Joon Hwa &nbsp;|&nbsp; <strong>Network:</strong> MBC &nbsp;|&nbsp; <strong>Streaming:</strong> Disney+
@@ -164,7 +160,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>April 13, 2026 — Yumi's Cells 3</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/Yumi Cells 3.webp" alt="Yumi's Cells 3 Korean Drama April 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/Yumi Cells 3.webp" alt="Yumi's Cells 3 Korean Drama April 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Romance, Psychological &nbsp;|&nbsp; <strong>Based On:</strong> Webtoon <em>Yumi's Cells</em> &nbsp;|&nbsp; <strong>Episodes:</strong> 8<br>
                     <strong>Cast:</strong> Kim Go Eun, Kim Jae Won, Choi Daniel &nbsp;|&nbsp; <strong>Network:</strong> tvN, TVING &nbsp;|&nbsp; <strong>Streaming:</strong> HBO Max
@@ -174,14 +170,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>April 18, 2026 — We Are All Trying Here</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/We Are All Trying Here.webp" alt="We Are All Trying Here Korean Drama April 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/We Are All Trying Here.webp" alt="We Are All Trying Here Korean Drama April 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Slice-of-Life &nbsp;|&nbsp; <strong>Also Known As:</strong> Everyone Is Fighting Their Own Worthlessness &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Cast:</strong> Koo Kyo Hwan, Go Youn Jung, Oh Jung Se &nbsp;|&nbsp; <strong>Network:</strong> JTBC &nbsp;|&nbsp; <strong>Streaming:</strong> Netflix
@@ -192,7 +187,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>April 20, 2026 — The Scarecrow</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/The Scarecrow.webp" alt="The Scarecrow Korean Drama Thriller April 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/The Scarecrow.webp" alt="The Scarecrow Korean Drama Thriller April 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Crime, Mystery, Thriller &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Cast:</strong> Park Hae Soo, Lee Hee Joon, Seo Ji Hye &nbsp;|&nbsp; <strong>Network:</strong> ENA, Genie TV
@@ -202,14 +197,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>April 22, 2026 — Sold Out On You</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/Sold Out On You.webp" alt="Sold Out On You Ahn Hyo Seop Korean Drama April 2026" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/Sold Out On You.webp" alt="Sold Out On You Ahn Hyo Seop Korean Drama April 2026" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Romantic Comedy &nbsp;|&nbsp; <strong>Also Known As:</strong> Sold Out Again Today &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Cast:</strong> Ahn Hyo Seop, Chae Won Bin &nbsp;|&nbsp; <strong>Network:</strong> SBS TV &nbsp;|&nbsp; <strong>Streaming:</strong> Netflix
@@ -220,7 +214,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>April 25, 2026 — Filing For Love</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/article/assets/top-10-list/Filing For Love.webp" alt="Filing For Love Shin Hae Sun Korean Drama April 2026" loading="lazy" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/article/assets/top-10-list/Filing For Love.webp" alt="Filing For Love Shin Hae Sun Korean Drama April 2026" loading="lazy" /></p>
                 <div class="drama-meta">
                     <strong>Genre:</strong> Romantic Comedy &nbsp;|&nbsp; <strong>Episodes:</strong> 12<br>
                     <strong>Cast:</strong> Shin Hae Sun, Gong Myung &nbsp;|&nbsp; <strong>Network:</strong> tvN
@@ -230,7 +224,6 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
@@ -269,7 +262,7 @@ require_once __DIR__ . '/includes/config.php';
             <div class="intro-section">
                 <h3>Final Thoughts</h3>
                 <p>April 2026 isn't just another month — it's a full lineup of high-quality K-dramas that cater to every mood. Whether you want something emotional, thrilling, or comforting, this month has it all.</p>
-                <p>Explore more: <a href="<?php echo base_path(); ?>/category-kdrama">K-Drama category</a> &middot; <a href="<?php echo base_path(); ?>/top-10-lists">Top 10 Lists hub</a> &middot; <a href="<?php echo base_path(); ?>/top-10-best-korean-dramas-on-netflix">Best Korean dramas on Netflix</a> &middot; <a href="<?php echo base_path(); ?>/top10-article/best-korean-drama-2025">Best K-dramas of 2025</a>. Your next favorite drama might be just one episode away.</p>
+                <p>Explore more: <a href="<?php echo base_path(); ?>/category-kdrama">K-Drama category</a> &middot; <a href="<?php echo base_path(); ?>/top-10-lists">Top 10 Lists hub</a> &middot; <a href="<?php echo base_path(); ?>/top-10-best-korean-dramas-on-netflix">Best Korean dramas on Netflix</a> &middot; <a href="<?php echo base_path(); ?>/article/best-webtoon-based-k-dramas-of-all-time">Best Webtoon K-Dramas of All Time</a>. Your next favorite drama might be just one episode away.</p>
             </div>
 
 <?php include __DIR__ . '/includes/top10-new-format-footer.php'; ?>

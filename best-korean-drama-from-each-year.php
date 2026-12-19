@@ -1,24 +1,14 @@
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
   <title>Best Korean Drama From Each Year (2010-2019)[Highly Recommended]</title>
   
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-  <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
    <meta property="og:site_name" content="Top2Ten Asia"/>
    <meta property="og:title" content="Best Korean Drama From Each Year (2010-2020)" />
 <meta property="og:type" content="article" />
@@ -26,68 +16,40 @@
 <meta property="og:url" content="https://www.top2tenasia.xyz/best-korean-drama-from-each-year" />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/king.jpg" />
    <meta property="og:title" content="Best Korean Drama From Each Year (2010-2020)"/>
-<link rel="canonical" href="/best-korean-drama-from-each-year" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/best-korean-drama-from-each-year" />
   <meta name="description" content="Best Korean Drama From Each Year 2010-2020 that must be watched by a korean drama fan. The list is based on IMDB ratings, Audience ratings , MyDramaList and my personal opinion combined.">
 <meta name="keywords" content="best korean drama from each year,korean drama of the year,top 10 korean drama from each year, best korean drama to watch, best korean drama of the decade,top korean drama of the year from 2010 to 2020, best korean drama of the year from 2010 to 2020, top korean drama from 2010 to 2020, good korean drama to watch from 2010 t0 2020, best korean drama to watch from 2010 to 2020, best korean drama of all time, most popular korean drama of the decade, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, top 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean drama of the decade, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun,best korean drama 2016, best korean drama 2011, best korean drama 2012, best korean drama 2013, best korean drama 2014, best korean drama 2015, best korean drama 2017, best korean drama 2018, best korean drama 2019, best korean drama 2020">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Best Korean Drama From Each Year (2010-2019)[Highly Recommended]",
+        "description": "Best Korean Drama From Each Year 2010-2020 that must be watched by a korean drama fan. The list is based on IMDB ratings, Audience ratings , MyDramaList and my personal opinion combined.",
+        "image": "https://www.top2tenasia.xyz/assets/king.jpg",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/best-korean-drama-from-each-year" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 
  
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Best Korean Drama From Each Year [2010-2020]</h1>
+<h1 style="text-align:center;">Best Korean Drama From Each Year [2010-2020]</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -100,18 +62,18 @@ html {
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span></h2>
 <p><i class="fa fa-clock-o"></i> 12:00 PM  FEB 28, 2021</p>
-<?php $article_slug = 'best-korean-drama-from-each-year'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
+<?php $article_slug = 'best-korean-drama-from-each-year'; include __DIR__ . '/includes/article-views.php'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
 <div class="row">
 <center>
-<img src="assets/king.jpg" class="img-thumbnail ok">
+<img src="assets/king.jpg" class="img-thumbnail ok" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async">
 </center>
 </div>
 
 
 
-<h3 style="font-family: Times new roman;">
+<h3>
   When it's comes to watch korean dramas a newbie prefers the best dramas that he/she can enjoy as for the first time you need a kick that can hook you up to Korean drama world, for me It's the Boys Over Flowers from 2009 that introduce me to this beautiful K-Drama world and after that i am just watching on and on and on. So this list contains the best drama of every year from 2010-2020 that a newbie can watch and should be in the collection of korean Drama Lovers.
-<h4 style="font-family: Times new roman;">
+<h4>
 <span style="color: coral">Note</span>: korean drama that are included in the Best Korean Drama from every year 2010-2019 list have been aired on or after 2010<br><br>
 criteria for judgement
 <br>
@@ -125,9 +87,9 @@ criteria for judgement
   <div class="row">
     <h2>&nbsp; &nbsp; Slave Hunters [2010]</h2>
  <div class="col-md-7">
-      <img src="assets/slave.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/slave.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -159,9 +121,9 @@ It was the KBS2’s drama aired from Jan 2010 to March 2010 for 24 episodes.
     <div class="row">       
      <h2>&nbsp; &nbsp; City Hunter [2011]</h2>
 <div class="col-md-7">
-      <img src="assets/city.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/city.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -187,9 +149,9 @@ Now, with his amazing fighting skills, weapon expertise, and Expert IT knowledge
     <div class="row">       
      <h2>&nbsp; &nbsp; Moon Embracing The Sun [2012]</h2>
 <div class="col-md-7">
-      <img src="assets/sun.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/sun.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -219,9 +181,9 @@ It was the MBC drama aired from Jan 2012 to Mar 2012 fror 20 episodes. The drama
       <div class="row">
     <h2>&nbsp; &nbsp; My Love From The Star [2013]</h2>
 <div class="col-md-7">
-      <img src="assets/mylove.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/mylove.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -249,9 +211,9 @@ It was the MBC drama aired from Jan 2012 to Mar 2012 fror 20 episodes. The drama
     <div class="row" id="2013">
     <h2>&nbsp; &nbsp; Healer [2014]</h2>
 <div class="col-md-7">
-      <img src="assets/healer.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/healer.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -281,9 +243,9 @@ It was the KBS2 drama aired from Dec 2014 to Feb 2015 from 20 episodes. Nonethel
 <div class="row">       
      <h2>&nbsp; &nbsp; Reply 1988 [2015]</h2>
 <div class="col-md-7">
-      <img src="assets/reply1988.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/reply1988.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -312,9 +274,9 @@ Jung-Hwan's family is having plot they became rich overnight buy winning some lo
     <div class="row" id="2016">      
     <h2>&nbsp; &nbsp; Moon Lovers [2016]</h2>
 <div class="col-md-7">
-      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -342,9 +304,9 @@ Jung-Hwan's family is having plot they became rich overnight buy winning some lo
     <div class="row">
     <h2>&nbsp; &nbsp; Strong girl Bong-soon [2017]</h2>
 <div class="col-md-7">
-      <img src="assets/bong.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/bong.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -369,9 +331,9 @@ Jung-Hwan's family is having plot they became rich overnight buy winning some lo
     <div class="row">       
      <h2>&nbsp; &nbsp; Are You Human? [2018]</h2>
 <div class="col-md-7">
-      <img src="assets/human.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/human.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -402,9 +364,9 @@ Kang So-bong who is a member of Nam Shin's security team becomes Nam Shin III's 
        <div class="row" id="2016">      
     <h2>&nbsp; &nbsp; Hotel Del Luna [2019]</h2>
 <div class="col-md-7">
-      <img src="assets/hotel.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/hotel.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -431,9 +393,9 @@ Kang So-bong who is a member of Nam Shin's security team becomes Nam Shin III's 
     <div class="row" id="2016">      
     <h2>&nbsp; &nbsp; Flower Of Evil [2020]</h2>
 <div class="col-md-7">
-      <img src="assets/evil-flower.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/evil-flower.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span> 
@@ -459,7 +421,7 @@ Kang So-bong who is a member of Nam Shin's security team becomes Nam Shin III's 
    <hr style="background-color:coral;">
     <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
     
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center> 
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Best Korean Drama From Each Year (2010-2019)[Highly Recommended]" loading="lazy" decoding="async"></a></center> 
     <hr style="background-color:coral;">
 <br>     
  <h3 style="color:coral">Popular Top 10 Lists</h3>

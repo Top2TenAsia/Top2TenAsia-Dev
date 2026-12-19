@@ -10,16 +10,19 @@ if (!isset($article_slug) || $article_slug === '') {
     return;
 }
 
-if (session_status() === PHP_SESSION_NONE) {
-    session_start();
+if (session_status() === PHP_SESSION_NONE && !headers_sent()) {
+    @session_start();
 }
 
-if (isset($_SESSION['views'][$article_slug])) {
-    // Already counted this article in this session.
+if (session_status() === PHP_SESSION_ACTIVE) {
+    if (isset($_SESSION['views'][$article_slug])) {
+        // Already counted this article in this session.
+        return;
+    }
+    $_SESSION['views'][$article_slug] = true;
+} elseif (!empty($_COOKIE['t2t_viewed_' . md5($article_slug)])) {
     return;
 }
-
-$_SESSION['views'][$article_slug] = true;
 
 $statsPath = dirname(__DIR__) . '/article/JSON/Stats.json';
 $data      = [];

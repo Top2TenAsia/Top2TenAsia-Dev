@@ -10,15 +10,12 @@ require_once __DIR__ . '/includes/config.php';
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'UA-160757768-2');</script>
-    <script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
     <title><?php echo htmlspecialchars($top10_title); ?> [Highly Recommended]</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css" />
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="<?php echo base_path(); ?>/mainScript.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="<?php echo htmlspecialchars($top10_title); ?>" />
     <meta property="og:type" content="article" />
@@ -31,10 +28,10 @@ require_once __DIR__ . '/includes/config.php';
     <meta name="owner" content="Harish Panwar">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
     <style>
-        .post.top10-list-format .content-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #FF5733; font-size: 1.05em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; }
+        .post.top10-list-format .content-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #e11d48; font-size: 1.05em; letter-spacing: 0.02em; line-height: 1.4; text-transform: none; }
         .post.top10-list-format .content-section .image.featured { text-align: center; }
         .post.top10-list-format .content-section .image.featured img { width: 100%; max-width: 420px; height: auto; border-radius: 12px; object-fit: cover; margin: 0 auto 1em; display: block; box-shadow: 0 4px 16px rgba(0,0,0,0.12); }
-        .post.top10-list-format .intro-section h3 { font-family: "Raleway", Helvetica, sans-serif; font-weight: 800; color: #3c3b3b; }
+        .post.top10-list-format .intro-section h3 { font-family: "Outfit", "Plus Jakarta Sans", sans-serif; font-weight: 800; color: #3c3b3b; }
         .drama-stats { display: flex; flex-wrap: wrap; align-items: center; gap: 1em 1.5em; margin: 1em 0 1.25em; padding: 0.75em 1em; background: rgba(0,0,0,0.04); border-radius: 10px; font-size: 0.95em; }
         .drama-stats .stars { letter-spacing: 0.05em; }
         .drama-stats .stars .fa-star { margin-right: 2px; color: #ccc; }
@@ -46,12 +43,28 @@ require_once __DIR__ . '/includes/config.php';
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo base_path(); ?>/assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="<?php echo base_path(); ?>/assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="<?php echo base_path(); ?>/assets/favicon-16x16.png">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "top 10 best korean dramas of 2020",
+        "description": "<?php echo htmlspecialchars($top10_description); ?>",
+        "image": "<?php echo SITE_BASE_URL; ?>/<?php echo $top10_featured_img; ?>",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-best-korean-dramas-of-2020" }
+    }
+    </script>
 </head>
 <body class="is-preload">
 <?php include __DIR__ . '/includes/top10-new-format-header.php'; ?>
             <div class="intro-section">
                 <p>2020 was the year when we were helpless and totally stayed at home and had plenty of free time in our hands. This year was the year when many new viewers started to get attracted to the K-drama world. Here we have some of the 2020 K-dramas which attracted a large number of viewers and the craze of K-dramas went on another level.</p>
-                <p><strong style="color: #FF5733;">Criteria For Judgement</strong>:</p>
+                <p><strong style="color: #e11d48;">Criteria For Judgement</strong>:</p>
                 <ul>
                     <li>IMDB rating – |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li>
                     <li>Audience rating – |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li>
@@ -62,7 +75,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>10. Hi Bye, Mama!</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/mama.webp" alt="Hi Bye Mama" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/mama.webp" alt="Hi Bye Mama" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -76,14 +89,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>9. Itaewon Class</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/itaewon.webp" alt="Itaewon Class" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/itaewon.webp" alt="Itaewon Class" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star-half-o checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -98,7 +110,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>8. The World of the Married</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/world.webp" alt="The World of the Married" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/world.webp" alt="The World of the Married" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -113,7 +125,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>7. Mystic Pop-up Bar</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/mystic.webp" alt="Mystic Pop-up Bar" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/mystic.webp" alt="Mystic Pop-up Bar" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star-half-o checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -127,14 +139,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6606716818" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>6. 18 Again</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/18.webp" alt="18 Again" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/18.webp" alt="18 Again" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -149,7 +160,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>5. Penthouse</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/penthouse.webp" alt="Penthouse" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/penthouse.webp" alt="Penthouse" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star"></span><span class="fa fa-star"></span>
@@ -164,7 +175,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>4. Crash Landing on You</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/crash.webp" alt="Crash Landing on You" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/crash.webp" alt="Crash Landing on You" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star-half-o checked"></span><span class="fa fa-star"></span>
@@ -178,14 +189,13 @@ require_once __DIR__ . '/includes/config.php';
             </div>
 
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                 <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
             <div class="content-section">
                 <h3>3. Hospital Playlist</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/hospital.webp" alt="Hospital Playlist" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/hospital.webp" alt="Hospital Playlist" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star"></span>
@@ -200,7 +210,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>2. It's Okay to Not Be Okay</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/okay.webp" alt="It's Okay to Not Be Okay" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/okay.webp" alt="It's Okay to Not Be Okay" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star-half-o checked"></span>
@@ -215,7 +225,7 @@ require_once __DIR__ . '/includes/config.php';
 
             <div class="content-section">
                 <h3>1. Flower of Evil</h3>
-                <p class="image featured"><img src="<?php echo base_path(); ?>/assets/evil-flower.webp" alt="Flower of Evil" /></p>
+                <p class="image featured"><img loading="lazy" decoding="async" src="<?php echo base_path(); ?>/assets/evil-flower.webp" alt="Flower of Evil" /></p>
                 <div class="drama-stats">
                     <span class="stars">
                         <span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span><span class="fa fa-star checked"></span>

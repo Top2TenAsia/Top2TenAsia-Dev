@@ -1,91 +1,142 @@
+<?php
+require_once __DIR__ . '/includes/config.php';
+$bp = rtrim(base_path(), '/');
+$canonical_url = site_url('/contact-us');
+?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<title>Top2Ten</title>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-<script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-<link rel="stylesheet" type="text/css" href="fontawesome-free-5.1.1-web/css/fontawesome.css">
-<link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/font-awesome/4.4.0/css/font-awesome.min.css">
-<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<link rel="stylesheet" type="text/css" href="top.css">
-<style>
-  h1{
-         font-size:28px;
-         font-family:calibri;
-         letter-spacing:0.2ex;
-     }
-  h2 {
-    font-size:24px;
-    font-family:calibri;
-    
-   
-  }
-  h3{
-      font-size:20px;
-      font-family:calibri;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         font-size:19px;
-         font-family:times new roman;
-     }
-  h2 {
-    font-size:18px;
-     font-family:times new roman;
-   
-  }
-  h3{
-      font-size:17px;
-      font-family:times new roman;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      
-  }
-</style>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Contact Us | Top2Ten Asia</title>
+    <meta name="description" content="Contact the Top2Ten Asia editorial team at contact@top2tenasia.xyz for K-drama news tips, corrections, partnerships, and press inquiries." />
+    <link rel="canonical" href="<?php echo htmlspecialchars($canonical_url); ?>" />
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:title" content="Contact Us | Top2Ten Asia" />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="<?php echo htmlspecialchars($canonical_url); ?>" />
+    <meta property="og:description" content="Contact the Top2Ten Asia editorial team at contact@top2tenasia.xyz for K-drama news tips, corrections, partnerships, and press inquiries." />
+    <meta property="og:image" content="<?php echo htmlspecialchars(site_url('/assets/top2ten-brand-og.jpg')); ?>" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="apple-touch-icon" sizes="180x180" href="<?php echo htmlspecialchars($bp); ?>/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-16x16.png" />
 </head>
-<body>
-<?php include("header.php") ?>
-<div class="container">
-<center><h1 style="text-decoration:underline">Contact Us</h1></center><br><br>
-<h3> Hi!! Chingus Top2Ten Asia provides you the News, Updates & Top 10 list based on K-Drama, Kpop, C-Drama, Anime and other Asian entertainment related stuff. Top2Ten Asia is always ready to resolve your  queries at any time. If you have any queries, suggesstion and other related topics to Korean Dramas, Chinese Dramas, Kpop, Anime and other Asian entertainment stuff  please fell free to contact us. We usually responds within 6 hrs maximum. we also have a watch drama section where you can get the links to download and watch the ongoing korean dramas and other top dramas that is famous among the Asian drama lovers. You can also request the drama links from us that you want to watch or download. </h3>
-<div class="row">
-<a href="https://www.facebook.com/Top2Ten-105271447753021/" target="_blank">
-<div class="col-md-6" style="background-color: #3b5998;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
-<center>
-Contact us on Facebook <i class="fa fa-facebook-square"></i>
-</center>
-</div> </a>
-<a href="https://www.instagram.com/top2ten.asia/" target="_blank">
-<div class="col-md-6" style="background-color: #e4405f;font-family: Times new roman;height: 6ex;padding: 1.3ex;color: white;border:  3px solid white;">
-<center>
-Contact us on Instagram <i class="fa fa-instagram"></i>
+<body class="is-preload">
+    <div id="wrapper">
+        <?php include __DIR__ . '/article/header.php'; ?>
 
-</center>
-</div>
-</a>
-</div><br>
-<br>
+        <div id="main_other">
+            <section class="ed-contact-hero">
+                <div>
+                    <span class="ed-eyebrow">Editorial Desk</span>
+                    <h1>Get in Touch with Top2Ten Asia</h1>
+                    <p>Whether you have a breaking K-drama casting tip, need to update release details, or want to collaborate with our team, we&rsquo;d love to hear from you.</p>
+                </div>
+                <div class="ed-email-pill-box">
+                    <span class="ed-email-label">Official Editorial Email</span>
+                    <a href="mailto:contact@top2tenasia.xyz" class="ed-email-addr">contact@top2tenasia.xyz</a>
+                    <div class="ed-email-actions">
+                        <a href="mailto:contact@top2tenasia.xyz" class="ed-btn-primary">Send Email</a>
+                        <button type="button" class="ed-btn-outline" id="t2t-copy-email-btn" data-email="contact@top2tenasia.xyz">Copy Address</button>
+                    </div>
+                </div>
+            </section>
 
-<h3>Despite the fact that our  website is just 3 months old. We have an estimate average of 15,000 + users every month with more and estimate 60,000+ page views. We have highest traffic or users from Philippines, United States, UK, Australia and India and also also we get users from 100+ countries from all around the world.<br><br>
-<center>
-" So if you have any Bussiness related issues, queries and other stuff you can contact us on"<br><br>
-Email:<span style="color:coral"> toptwodown@gmail.com</span><br>
-Phone:<span style="color:green">+91 9999827318</span><br><br>
-</center>
-<br><h3>
-<center>🔥🔥Special Message🔥🔥<br>
-<span style="color:grey">
-" Top2Ten Asia warm heartedly welcomes you to the family of Asian entertainment. To get regular updates, news and high quality Asian entertainment content stay connected to us. "</center></h3><br>
-<h3 style="font-family: times new roman;">
-<span style="color:red">Developed & Owned by</span><br>
-<span style="color:#3b5998;text-decoration:underline">Saranghe Developers</span><br>
-Harish panwar<br>
-New Delhi, India
-</h3>
-</div>
-<?php include("footer.php") ?>
+            <div class="ed-contact-grid">
+                <a href="mailto:contact@top2tenasia.xyz?subject=K-Drama%20News%20Tip%20or%20Topic%20Suggestion" class="ed-contact-card">
+                    <span class="ed-contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </span>
+                    <strong>News Tips &amp; Drama Requests</strong>
+                    <p>Want us to cover an upcoming K-drama, webtoon adaptation, or actor filmography? Pitch a topic.</p>
+                    <span class="ed-contact-link">Email Tip &rarr;</span>
+                </a>
+
+                <a href="mailto:contact@top2tenasia.xyz?subject=Brand%20Partnership%20or%20Press%20Inquiry" class="ed-contact-card">
+                    <span class="ed-contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
+                    </span>
+                    <strong>Press &amp; Brand Partnerships</strong>
+                    <p>Media kits, streaming platform screeners, sponsored features, and promotional collaborations.</p>
+                    <span class="ed-contact-link">Partner With Us &rarr;</span>
+                </a>
+
+                <a href="mailto:contact@top2tenasia.xyz?subject=Correction%20or%20Site%20Feedback" class="ed-contact-card">
+                    <span class="ed-contact-icon" aria-hidden="true">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
+                    </span>
+                    <strong>Corrections &amp; Reader Support</strong>
+                    <p>Spotted an outdated broadcast date, cast change, or broken link? Let our editors know.</p>
+                    <span class="ed-contact-link">Report Update &rarr;</span>
+                </a>
+            </div>
+
+            <article class="post ed-social-showcase">
+                <h2>Connect With Our Community</h2>
+                <p>Follow Top2Ten Asia for daily K-drama reels, casting confirmations, and fan polls.</p>
+                <div class="ed-social-cards">
+                    <a href="https://www.instagram.com/top2ten.asia/" target="_blank" rel="noopener noreferrer" class="ed-social-card ed-soc-ig">
+                        <i class="icon brands fa-instagram" aria-hidden="true"></i>
+                        <div>
+                            <strong>Instagram</strong>
+                            <span>@top2ten.asia &bull; 128K+</span>
+                        </div>
+                    </a>
+                    <a href="https://www.facebook.com/top2ten.asia/" target="_blank" rel="noopener noreferrer" class="ed-social-card ed-soc-fb">
+                        <i class="icon brands fa-facebook-f" aria-hidden="true"></i>
+                        <div>
+                            <strong>Facebook</strong>
+                            <span>top2ten.asia &bull; 65K+</span>
+                        </div>
+                    </a>
+                    <a href="https://twitter.com/top2tenasia" target="_blank" rel="noopener noreferrer" class="ed-social-card ed-soc-x">
+                        <i class="icon brands fa-twitter" aria-hidden="true"></i>
+                        <div>
+                            <strong>Twitter / X</strong>
+                            <span>@top2tenasia</span>
+                        </div>
+                    </a>
+                    <a href="https://in.pinterest.com/Top2Ten_Asia/" target="_blank" rel="noopener noreferrer" class="ed-social-card ed-soc-pin">
+                        <i class="icon brands fa-pinterest" aria-hidden="true"></i>
+                        <div>
+                            <strong>Pinterest</strong>
+                            <span>Top2Ten_Asia</span>
+                        </div>
+                    </a>
+                </div>
+            </article>
+
+            <?php include __DIR__ . '/includes/newsletter-box.php'; ?>
+        </div>
+
+        <?php include __DIR__ . '/includes/site-footer.php'; ?>
+    </div>
+
+    <script>
+    (function() {
+        var btn = document.getElementById('t2t-copy-email-btn');
+        if (!btn) return;
+        btn.addEventListener('click', function() {
+            var email = btn.getAttribute('data-email') || 'contact@top2tenasia.xyz';
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(email).then(function() {
+                    btn.textContent = 'Copied ✓';
+                    setTimeout(function() { btn.textContent = 'Copy Address'; }, 2200);
+                });
+            } else {
+                window.location.href = 'mailto:' + email;
+            }
+        });
+    })();
+    </script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/jquery.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/browser.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/breakpoints.min.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/util.js" defer></script>
+    <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/main.js" defer></script>
+</body>
+</html>

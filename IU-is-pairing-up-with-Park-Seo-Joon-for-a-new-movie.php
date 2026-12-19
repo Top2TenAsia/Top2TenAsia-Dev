@@ -1,118 +1,61 @@
-﻿<!DOCTYPE html>
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
 
     <title>IU is pairing up with Park Seo Joon for a new movie</title>
 
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
-    <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
     <meta property="og:site_name" content="Top2Ten" />
     <meta property="og:title" content="IU is pairing up with Park Seo Joon for a new movie" />
-    <link rel="canonical" href="/IU-is-pairing-up-with-Park-Seo-Joon-for-a-new-movie" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/IU-is-pairing-up-with-Park-Seo-Joon-for-a-new-movie" />
     <meta name="description" content="IU is pairing up with Park Seo Joon for a new movie" />
     <meta name="keywords"
         content="IU, Bts, lee jong gi new drama, scarlet heart reyo,TVN's new drama, Korean movie, Park Seo Joon,What’s wrong with secretary Kim ">
     <meta name="owner" content="Harish Panwar">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <style>
-    .container {
-        width: 95%
-    }
-
-    .test {
-        width: 100%;
-    }
-
-    h1 {
-        font-size: 28px;
-        font-family: calibri;
-        letter-spacing: 0.2ex;
-    }
-
-    h2 {
-        font-size: 22px;
-        font-family: calibri;
-
-
-    }
-
-    h3 {
-        font-size: 18px;
-        font-family: calibri;
-        letter-spacing: 0.2ex;
-        line-height: 1.6;
-    }
-
-    @media only screen and (max-width: 600px) {
-        .container {
-            width: auto;
-        }
-
-        h1 {
-            font-size: 19px;
-            font-family: times new roman;
-        }
-
-        h2 {
-            font-size: 18px;
-            font-family: times new roman;
-
-        }
-
-        h3 {
-            font-size: 17px;
-            font-family: times new roman;
-            letter-spacing: 0.2ex;
-            line-height: 1.6;
-
-        }
-
-        .test {
-            width: 100%;
-        }
-    }
-
-    html {
-        scroll-behavior: smooth;
-    }
-
-    a:hover {
-        color: coral;
-    }
-
-    .videoWrapper {
-        position: relative;
-        padding-bottom: 56.25%;
-        /* 16:9 */
-        height: 0;
-    }
-
-    .videoWrapper iframe {
-        position: absolute;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-    }
-    </style>
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
     <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
     <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="IU is pairing up with Park Seo Joon for a new movie" />
+    <meta property="og:description" content="IU is pairing up with Park Seo Joon for a new movie" />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/IU-is-pairing-up-with-Park-Seo-Joon-for-a-new-movie" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/dream.webp" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "IU is pairing up with Park Seo Joon for a new movie",
+        "description": "IU is pairing up with Park Seo Joon for a new movie",
+        "image": "https://www.top2tenasia.xyz/assets/dream.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/IU-is-pairing-up-with-Park-Seo-Joon-for-a-new-movie" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
 
-<body>
+<body class="is-preload legacy-page">
     <?php include("header.php") ?>
     <br>
     <div class="container">
         <div class="row">
             <div class="col-md-8">
-                <center><img src="assets/dream.webp" class="img-thumbnail test"></center>
+                <center><img src="assets/dream.webp" class="img-thumbnail test" alt="IU is pairing up with Park Seo Joon for a new movie" loading="lazy" decoding="async"></center>
                 <center>
                     <h1>IU is pairing up with Park Seo Joon for a new movie</h1>
                 </center>
@@ -181,7 +124,7 @@
             <h3 style="color:coral;font-weight:bold;border;text-align:center">Loved Our Content?</h3>
             <center>
                 <form action="https://www.paypal.me/harishpanwar1998">
-                    <img src="assets/kimchi.png"> <input type="submit" value="Buy us a kimchi" class="btn btn-success" />
+                    <img src="assets/kimchi.png" alt="IU is pairing up with Park Seo Joon for a new movie" loading="lazy" decoding="async"> <input type="submit" value="Buy us a kimchi" class="btn btn-success" />
                 </form>
             </center>
             <div class="col-md-4">

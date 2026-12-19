@@ -1,21 +1,13 @@
-
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
   <title>Top 10 Best Korean Dramas Of 2018 [Highly Recommended]</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  
   
    <meta property="og:site_name" content="Top2Ten Asia"/>
@@ -24,67 +16,40 @@
 <meta property="og:description" content="2018 was one of the best year for kdrama fans as in this many well know and megit kdrama series were aired." />
 <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-best-korean-dramas-of-2018" />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/2018.webp" />
-<link rel="canonical" href="/top-10-best-korean-dramas-of-2018" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/top-10-best-korean-dramas-of-2018" />
   <meta name="description" content="2018 was one of the best year for kdrama fans as in this many well know and megit kdrama series were aired.">
 <meta name="keywords" content="top 10 best thriller korean drama, Top 10 Best Korean Dramas Of 2018, thriller k-dramas, vagabobd, healer, two weeks, descendents of the sun, top 10 korean best korean drama of 2016,korean best korean drama of 2016,top 10 korean best korean drama of 2016, best korean best korean drama of 2016 to watch, best korean best korean drama of 2016,top korean best korean drama of 2016, best korean drama from 2010 to 2018, best korean best korean drama of 2016 from 2010 to 2018, top korean drama from 2010 to 2018, good korean drama to watch from 2010 t0 2018, best korean drama to watch from 2010 to 2018, best korean drama of all time, most popular korean drama, best korean drama of 2016, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, gtop 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean best korean drama of 2016, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun, k2, two worlds">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Best Korean Dramas Of 2018 [Highly Recommended]",
+        "description": "2018 was one of the best year for kdrama fans as in this many well know and megit kdrama series were aired.",
+        "image": "https://www.top2tenasia.xyz/assets/2018.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-best-korean-dramas-of-2018" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 
 <?php include("header.php");?>
 
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Top 10 Best Korean Dramas Of 2018</h1>
+<h1 style="text-align:center;">Top 10 Best Korean Dramas Of 2018</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -107,25 +72,25 @@ html {
 
 <br>
  
-<h4 style="font-family: Times new roman;text-align: justify;">
-<span style="color: coral;font-family: Times new roman">Criteria For Judgement</span>:
+<h4 style="text-align: justify;">
+<span style="color: coral;">Criteria For Judgement</span>:
 <br><br>
 
 <ul>
     <hr>
-<li style="color:black;font-family: Times new roman;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
+<li style="color:black;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
 <hr>
 </ul>
 </h4><br>
 <div class="row" id="2011">       
      <h2>&nbsp; &nbsp;10. Tempted </h2>
 <div class="col-md-7">
-      <img src="assets/tempted.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/tempted.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -155,9 +120,9 @@ However, all does not go as planned, when SiHyun and TaeHee begin to actually fa
      <div class="row" id="2017">
     <h2>&nbsp; &nbsp;9. Where stars land </h2>
 <div class="col-md-7">
-      <img src="assets/stars.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/stars.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -191,9 +156,9 @@ Total episodes: 32 <br><br>
     <div class="row">
 <h2>&nbsp; &nbsp;8. My Id is Gangnam beauty </h2>
 <div class="col-md-7">
-<img src="assets/gangnam.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/gangnam.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -225,9 +190,9 @@ MyDramaList Ratings: 8.1/10</span><br><br> </h3>
     <div class="row" id="2013">
     <h2>&nbsp; &nbsp;7. The smile has left your eye </h2>
 <div class="col-md-7">
-      <img src="assets/smile.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/smile.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -260,9 +225,9 @@ MyDramaList Ratings: 8.1/10</span><br><br> </h3>
  <div class="row" id="2017">
 <h2>&nbsp; &nbsp;6.  100 days My Prince</h2>
 <div class="col-md-7">
-<img src="assets/100day.webp"  class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/100day.webp"  class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -293,9 +258,9 @@ meets Hong Sim, head of the first detective agency in Joseon.
       <div class="row" id="2013">
 <h2>&nbsp; &nbsp;5.  Are you human too? </h2>
 <div class="col-md-7">
-<img src="assets/human.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/human.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -325,9 +290,9 @@ falling for him - and has to keep him safe from the very people who'd tried to m
       <div class="row">
 <h2>&nbsp; &nbsp;4.  A Korean Odyssey </h2>
 <div class="col-md-7">
-<img src="assets/korean.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/korean.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -360,9 +325,9 @@ whenever she calls him in exchange for letting him free, the two meet again in a
 <div class="row">
 <h2>&nbsp; &nbsp;3. I am not a Robot</h2>
 <div class="col-md-7">
-<img src="assets/robot.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/robot.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -395,9 +360,9 @@ by interacting with her, Min Kyu slowly learns how to break out of his shell, lo
     <div class="row" id="2015">       
      <h2>&nbsp; &nbsp;2. What’s wrong with Secretary Kim  </h2>
 <div class="col-md-7">
-      <img src="assets/secretary.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/secretary.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -439,9 +404,9 @@ traumatic experience of being kidnapped.
     <div class="row" id="2015">   
      <h2>&nbsp; &nbsp;1. Mr. Sunshine </h2>
 <div class="col-md-7">
-      <img src="assets/sunshine.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/sunshine.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -472,7 +437,7 @@ mission to prolong Joseon’s demise a mission to also protect those he holds cl
     </div>  <br><br>    
     <hr style="background-color:coral;">
 <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center>
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Top 10 Best Korean Dramas Of 2018 [Highly Recommended]" loading="lazy" decoding="async"></a></center>
 <hr style="background-color:coral;">
     <br>
     <h3 style="color:coral">Our Other Popular Top 10 Lists</h3>
@@ -483,12 +448,12 @@ mission to prolong Joseon’s demise a mission to also protect those he holds cl
     <hr>
 
 </div>
-</div>
-</div>
+
+
 <br>
 <br>
 <br>
-</div>
+
 <?php include("footer.php") ?>
 
 

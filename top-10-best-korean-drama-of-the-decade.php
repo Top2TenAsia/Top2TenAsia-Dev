@@ -1,87 +1,57 @@
-
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<!-- Global site tag (gtag.js) - Google Analytics -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
   <title>Top 10 Best Korean Drama Of The Decade [Highly Recommended]</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  
   
    <meta property="og:site_name" content="Top2Ten"/>
    <meta property="og:title" content="Top 10 Best korean drama of the decade"/>
-<link rel="canonical" href="/top-10-best-korean-drama-of-the-decade" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/top-10-best-korean-drama-of-the-decade" />
   <meta name="description" content="Top 10 best korean drama of the decade from 2010-2020 that must be watched by a korean drama fan. The list is based on IMDB ratings, Audience ratings , MyDramaList and my personal opinion combined.">
 <meta name="keywords" content="top 10 korean drama of the decade,korean drama of the decade,top 10 korean drama of the decade, best korean drama of the decade to watch, best korean drama of the decade,top korean drama of the decade from 2010 to 2020, best korean drama of the decade from 2010 to 2020, top korean drama from 2010 to 2020, good korean drama to watch from 2010 t0 2020, best korean drama to watch from 2010 to 2020, best korean drama of all time, most popular korean drama of the decade, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, gtop 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean drama of the decade, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta property="og:site_name" content="Top2Ten Asia" />
+    <meta property="og:type" content="article" />
+    <meta property="og:title" content="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" />
+    <meta property="og:description" content="Top 10 best korean drama of the decade from 2010-2020 that must be watched by a korean drama fan. The list is based on IMDB ratings, Audience ratings , MyDramaList and my personal opinion combined." />
+    <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-best-korean-drama-of-the-decade" />
+    <meta property="og:image" content="https://www.top2tenasia.xyz/assets/city.jpg" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Best Korean Drama Of The Decade [Highly Recommended]",
+        "description": "Top 10 best korean drama of the decade from 2010-2020 that must be watched by a korean drama fan. The list is based on IMDB ratings, Audience ratings , MyDramaList and my personal opinion combined.",
+        "image": "https://www.top2tenasia.xyz/assets/city.jpg",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-best-korean-drama-of-the-decade" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 
 <?php include("header.php");?>
 
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Top 10 Best Korean Drama of The Decade [2010-2019]</h1>
+<h1 style="text-align:center;">Top 10 Best Korean Drama of The Decade [2010-2019]</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -94,15 +64,15 @@ html {
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span></h2>
 <p><i class="fa fa-clock-o"></i> 5:00 PM 27 Feb, 2021</p>
-<?php $article_slug = 'top-10-best-korean-drama-of-the-decade'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
+<?php $article_slug = 'top-10-best-korean-drama-of-the-decade'; include __DIR__ . '/includes/article-views.php'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
   <div style="font-size: 12px;">
 <a href="#2011" style="color: coral">K-Drama</a> > <a href="#2011">korean drama 2011</a>, <a href="#2013">korean drama 2013</a>, <a href="#2015"> korean drama 2015</a>, <a href="#2016">korean drama 2016</a>, <a href="#2017">korean drama 2017</a>, <a href="#2018">korean drama 2018</a> [Best Recommendations]</div>
 <br>
-<h3 style="font-family: Times new roman;text-align: justify;">
+<h3 style="text-align: justify;">
  In the past 10 years the Korean Drama Indusrty have given one of the best korean drama of all time and also have grown huge specially on International standards. It have produced plenty of good dramas for theirs viewers, Many of the korean actor/actress like Lee Min Ho, Jun Ji Hyun, Song Joong Ki, Song Hye Kyo, Park Shin Hye and many others have become the heartthrobe of the korean drama lovers, not only in South Korea or asia the popularity of the korean drama is global now and the fans are just growing on and on and on.</h3><br>
  
-<h4 style="font-family: Times new roman;text-align: justify;">
-<span style="color: coral;font-family: Times new roman">Note</span>: Korean Drama that are included in the Top 10 Korean Drama of the decade 2010-2019 list have been aired on or after 2010. <br><br>
+<h4 style="text-align: justify;">
+<span style="color: coral;">Note</span>: Korean Drama that are included in the Top 10 Korean Drama of the decade 2010-2019 list have been aired on or after 2010. <br><br>
 Criteria For Judgement-
 <br>
 <ul>
@@ -115,9 +85,9 @@ Criteria For Judgement-
     <div class="row" id="2011">       
      <h2>&nbsp; &nbsp;10. City hunter</h2>
 <div class="col-md-7">
-      <img src="assets/city.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/city.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -147,9 +117,9 @@ Criteria For Judgement-
       <div class="row" id="2017">
     <h2>&nbsp; &nbsp;9. The Legend Of Blue Sea </h2>
 <div class="col-md-7">
-      <img src="assets/legend.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/legend.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -177,9 +147,9 @@ Criteria For Judgement-
     <div class="row" id="2013">
     <h2>&nbsp; &nbsp;8. Descendants of the sun </h2>
 <div class="col-md-7">
-      <img src="assets/des.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/des.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -212,9 +182,9 @@ Criteria For Judgement-
     <div class="row">      
     <h2>&nbsp; &nbsp;7. My Love From The Star </h2>
 <div class="col-md-7">
-<img src="assets/mylove.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/mylove.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -242,9 +212,9 @@ Total episodes: 21 *Highly Recommended*<br><br>
     <div class="row">      
     <h2>&nbsp; &nbsp;6. Weightlifting fairy Kim Bok-joo </h2>
 <div class="col-md-7">
-<img src="assets/fairy.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/fairy.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -273,9 +243,9 @@ Total episodes: 21 *Highly Recommended*<br><br>
       <div class="row" id="2013">
     <h2>&nbsp; &nbsp;5.Healer</h2>
 <div class="col-md-7">
-      <img src="assets/healer.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/healer.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -303,9 +273,9 @@ It was the KBS2 drama aired from Dec 2014 to Feb 2015 from 20 episodes. Nonethel
     <div class="row">       
      <h2>&nbsp; &nbsp;4. Goblin</h2>
 <div class="col-md-7">
-      <img src="assets/goblin.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/goblin.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -333,9 +303,9 @@ It was the KBS2 drama aired from Dec 2014 to Feb 2015 from 20 episodes. Nonethel
        <div class="row" id="2016">      
     <h2>&nbsp; &nbsp;3. Moon Lovers </h2>
 <div class="col-md-7">
-      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/moon.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -365,9 +335,9 @@ It was the KBS2 drama aired from Dec 2014 to Feb 2015 from 20 episodes. Nonethel
     <div class="row" id="2015">       
      <h2>&nbsp; &nbsp;2. Crash Landing On You  </h2>
 <div class="col-md-7">
-      <img src="assets/test.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/test.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -399,9 +369,9 @@ It was the KBS2 drama aired from Dec 2014 to Feb 2015 from 20 episodes. Nonethel
     <div class="row" id="2015">       
      <h2>&nbsp; &nbsp;1. Reply 1988  </h2>
 <div class="col-md-7">
-      <img src="assets/reply1988.jpg" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/reply1988.jpg" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -430,7 +400,7 @@ Jung-Hwan's family is having plot they became rich overnight buy winning some lo
 <hr style="background-color:coral;">
     <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
     
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center> 
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Top 10 Best Korean Drama Of The Decade [Highly Recommended]" loading="lazy" decoding="async"></a></center> 
     <hr style="background-color:coral;">
     
     <br>
@@ -447,7 +417,7 @@ Jung-Hwan's family is having plot they became rich overnight buy winning some lo
 <br>
 <br>
 <br>
-</div>
+
 <?php include("footer.php") ?>
 <script>
 function MORE(one,two){

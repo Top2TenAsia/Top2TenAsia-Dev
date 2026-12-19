@@ -16,18 +16,17 @@ $top10_description = $top10_description ?? '';
         <article class="post top10-list-format">
             <header>
                 <div class="title">
-                    <h2><a href="#"><?php echo htmlspecialchars($top10_title); ?></a></h2>
+                    <h1><?php echo htmlspecialchars($top10_title); ?></h1>
                     <p><?php echo htmlspecialchars($top10_subtitle); ?></p>
                 </div>
                 <div class="meta">
                     <time class="published" datetime="<?php echo date('Y-m-d', strtotime($top10_date)); ?>"><?php echo htmlspecialchars($top10_date); ?></time>
-                    <a href="https://www.instagram.com/top2ten.asia" class="author"><span class="name">Top2Ten Asia</span><img src="<?php echo base_path(); ?>/article/images/avatar.jpg" alt="" /></a>
+                    <a href="<?php echo htmlspecialchars(base_path() . '/about-us'); ?>" class="author"><span class="name">Top2Ten Asia</span><img src="<?php echo base_path(); ?>/article/images/avatar.jpg" alt="" /></a>
                 </div>
             </header>
             <?php $article_slug = $top10_slug; include __DIR__ . '/article-views.php'; include __DIR__ . '/article-stats-bar.php'; ?>
-            <span class="image featured"><img src="<?php echo base_path(); ?>/<?php echo htmlspecialchars($top10_featured_img); ?>" alt="<?php echo htmlspecialchars($top10_title); ?>" /></span>
+            <span class="image featured"><img src="<?php echo base_path(); ?>/<?php echo htmlspecialchars($top10_featured_img); ?>" alt="<?php echo htmlspecialchars($top10_title); ?>" fetchpriority="high" /></span>
             <div class="content-ads">
-                <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
-                <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
+                <ins class="adsbygoogle" style="display:block" data-ad-client="<?php echo htmlspecialchars(ADSENSE_CLIENT_ID); ?>" data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>

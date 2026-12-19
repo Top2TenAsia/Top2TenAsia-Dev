@@ -1,21 +1,13 @@
-
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
   <title>Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  
   
    <meta property="og:site_name" content="Top2Ten Asia"/>
@@ -29,7 +21,7 @@ let’s begin the thrilling journey of most hit k-dramas of first half
 of 2021." />
 <meta property="og:url" content="https://www.top2tenasia.xyz/Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time" />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/scifi-k-drama.webp" />
-<link rel="canonical" href="/Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time" />
   <meta name="description" content="The year of 2021 is full of thrilling and amazing dramas which
 will make it difficult to choose the best 10 dramas among all hit
 and impactful dramas in half 2021. We can expect more
@@ -39,62 +31,35 @@ of 2021.">
 <meta name="keywords" content="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time, Top 10 Best Sci-Fi K-Drama of All Time, Top 10 Best Science Fiction K-Drama, Top 10 Best Comedy Korean Drama Of All Time, Top 10 Best Action Korean Dramas, action k-dramas, vagabobd, healer, two weeks, descendents of the sun, top 10 korean best korean drama of 2016,korean best korean drama of 2016,top 10 korean best korean drama of 2016, best korean best korean drama of 2016 to watch, best korean best korean drama of 2016,top korean best korean drama of 2016, best korean drama from 2010 to 2020, best korean best korean drama of 2016 from 2010 to 2020, top korean drama from 2010 to 2020, good korean drama to watch from 2010 t0 2020, best korean drama to watch from 2010 to 2020, best korean drama of all time, most popular korean drama, best korean drama of 2016, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, gtop 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean best korean drama of 2016, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun, k2, two worlds">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time",
+        "description": "The year of 2021 is full of thrilling and amazing dramas which will make it difficult to choose the best 10 dramas among all hit and impactful dramas in half 2021. We can expect more amazing dramas in upcoming year as 2021 is not over yet. So let’s begin the thrilling journey of most hit k-dramas of first half of 2021.",
+        "image": "https://www.top2tenasia.xyz/assets/scifi-k-drama.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 
 <?php include("header.php");?>
 
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time</h1>
+<h1 style="text-align:center;">Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -107,13 +72,13 @@ html {
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span></h2>
 <p><i class="fa fa-clock-o"></i> 9:00 PM 8 August, 2021</p>
-<?php $article_slug = 'Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
+<?php $article_slug = 'Top-10-Best-Science-Fiction-K-Dramas-Of-All-Time'; include __DIR__ . '/includes/article-views.php'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
 <p  style="float:right"> By <a href="https://www.instagram.com/art_lover_2307/">art_lover_2307</a></p><br>
 <br>
 
 <br>
  
-<h3 style="font-family: Times new roman;text-align: justify;">
+<h3 style="text-align: justify;">
 When we talk about K-Dramas we have multiple
 numbers of varieties in k-drama world. Science-fiction is
 one of them. There are number of people who don’t just
@@ -122,22 +87,22 @@ innovative, something possible and amazing. In the
 developing era of science there are many fascinating fans
 who want to see more of sci-fic dramas. So here is the list
 of best 10 science-fiction k-dramas you should never miss.</h3><br>
-<h4 style="font-family: Times new roman;text-align: justify;">
-<span style="color: coral;font-family: Times new roman">Criteria For Judgement</span>:
+<h4 style="text-align: justify;">
+<span style="color: coral;">Criteria For Judgement</span>:
 <br><br>
 <ul>
-<li style="color:black;font-family: Times new roman;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
+<li style="color:black;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
 </ul>
 </h4><br>
 <div class="row" id="2011">       
      <h2>&nbsp; &nbsp;10. Alice (2020)</h2>
 <div class="col-md-7">
-      <img src="assets/alice.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/alice.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -170,9 +135,9 @@ of best 10 science-fiction k-dramas you should never miss.</h3><br>
      <div class="row">
     <h2>&nbsp; &nbsp;9. Memories Of Alhambra (2018) </h2>
 <div class="col-md-7">
-      <img src="assets/alhambra.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/alhambra.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -210,9 +175,9 @@ inspired by the stories of the Alhambra Palace.
     <div class="row">
 <h2>&nbsp; &nbsp;8. My Holo Love (2020)</h2>
 <div class="col-md-7">
-<img src="assets/holo.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/holo.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -247,9 +212,9 @@ The love story is full of romance and unexpected story.
     <div class="row">
     <h2>&nbsp; &nbsp;7. Duel (2017)</h2>
 <div class="col-md-7">
-      <img src="assets/duel.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/duel.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -284,9 +249,9 @@ also see a father’s concern and love for his daughter.</h3>
  <div class="row" id="2017">
 <h2>&nbsp; &nbsp;6. I’m Not A Robot (2017)</h2>
 <div class="col-md-7">
-<img src="assets/robot.webp"  class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/robot.webp"  class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -320,9 +285,9 @@ machines and finally found love of his life.</div>
       <div class="row" id="2013">
 <h2>&nbsp; &nbsp;5. Are You Human? (2018) </h2>
 <div class="col-md-7">
-<img src="assets/human.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/human.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -358,9 +323,9 @@ advanced technology showed in the drama.
       <div class="row">
 <h2>&nbsp; &nbsp;4. Sweet Home(2020) </h2>
 <div class="col-md-7">
-<img src="assets/sweet-home.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/sweet-home.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -397,9 +362,9 @@ things which will take you in another world.
 <div class="row">
 <h2>&nbsp; &nbsp;3. Circle (2017)</h2>
 <div class="col-md-7">
-<img src="assets/circle.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/circle.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -435,9 +400,9 @@ with fantasy and technology.
     <div class="row" id="2015">       
      <h2>&nbsp; &nbsp;2. Life On Mars (2018) </h2>
 <div class="col-md-7">
-      <img src="assets/life-on-mars.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/life-on-mars.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -476,9 +441,9 @@ case. The drama is full to thrill and excites us at every moment.
     <div class="row" id="2015">   
      <h2>&nbsp; &nbsp;1. My Love From Another Star (2013) </h2>
 <div class="col-md-7">
-      <img src="assets/my-love-from-the-star.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/my-love-from-the-star.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -512,7 +477,7 @@ case. The drama is full to thrill and excites us at every moment.
     </div>  <br><br>    
     <hr style="background-color:coral;">
 <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center>
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Top 10 Best Science-Fiction (Sci-Fi) K-Dramas Of All Time" loading="lazy" decoding="async"></a></center>
 <hr style="background-color:coral;">
     <br>
     <h3 style="color:coral">Popular Top 10 Lists</h3>
@@ -523,12 +488,12 @@ case. The drama is full to thrill and excites us at every moment.
     <hr>
 
 </div>
-</div>
-</div>
+
+
 <br>
 <br>
 <br>
-</div>
+
 <?php include("footer.php") ?>
 
 

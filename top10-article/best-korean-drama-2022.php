@@ -3,8 +3,8 @@ $year = 2022;
 $title = "Top 10 Best Korean Dramas of $year";
 $slug = "best-korean-drama-$year";
 $canonical = "/top10-article/$slug";
-$description = "The best K-dramas of $year—from Extraordinary Attorney Woo and Alchemy of Souls to The Glory and Reborn Rich. Our ranked list of the top 10 Korean dramas of $year.";
-$featured_img = "assets/k-drama.png";
+$description = "The best K-dramas of {$year} — from Extraordinary Attorney Woo and Alchemy of Souls to The Glory and Reborn Rich. Our ranked list of the top 10 Korean dramas of $year.";
+$featured_img = "assets/glory.webp";
 $list = [
     ['num' => 10, 'name' => 'Under the Queen\'s Umbrella', 'sub' => '2022', 'img' => 'assets/historical.webp', 'text' => 'Kim Hye-soo leads as a queen protecting her sons in the palace. A fusion sageuk with humor and heart that won viewers and awards.'],
     ['num' => 9,  'name' => 'Narco-Saints', 'sub' => '2022', 'img' => 'assets/crash.jpg', 'text' => 'Ha Jung-woo and Hwang Jung-min in a Netflix crime drama based on real events in Suriname. Gritty and binge-worthy.'],

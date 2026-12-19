@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+Disallow: /includes/
+Disallow: /article/includes/
+Disallow: /article/tools/
+Disallow: /article/JSON/
+Disallow: /donate-out
+
+Sitemap: https://www.top2tenasia.xyz/sitemap.xml

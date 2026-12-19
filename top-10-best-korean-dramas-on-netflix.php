@@ -1,21 +1,13 @@
-
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'UA-160757768-2');
-</script>
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
   <title>Top 10 Best Korean Dramas On Netflix [Highly Recommended]</title>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
  
   
    <meta property="og:site_name" content="Top2Ten Asia"/>
@@ -30,7 +22,7 @@ lovers who prefer Netflix to enjoy their loving dramas. Here we
 have top 10 k-dramas aired on Netflix." />
 <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-best-korean-dramas-on-netflix" />
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/2018.webp" />
-<link rel="canonical" href="/top-10-best-korean-dramas-on-netflix" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/top-10-best-korean-dramas-on-netflix" />
   <meta name="description" content="If we talk about today’s era, then we can call it an era own by
 OTT platforms. Recently Netflix is one of the most popular
 platforms among the audience. Netflix is famous for
@@ -41,62 +33,35 @@ have top 10 k-dramas aired on Netflix.">
 <meta name="keywords" content="top 10 best thriller korean drama, Top 10 Best Korean Dramas On Netflix, thriller k-dramas, vagabobd, healer, two weeks, descendents of the sun, top 10 korean best korean drama of 2016,korean best korean drama of 2016,top 10 korean best korean drama of 2016, best korean best korean drama of 2016 to watch, best korean best korean drama of 2016,top korean best korean drama of 2016, best korean drama from 2010 to 2018, best korean best korean drama of 2016 from 2010 to 2018, top korean drama from 2010 to 2018, good korean drama to watch from 2010 t0 2018, best korean drama to watch from 2010 to 2018, best korean drama of all time, most popular korean drama, best korean drama of 2016, best korean drama on hulu, studio ghibli collection, dragon ball super, most popular korean drama movie of all time, dragon ball super broly, good korean drama to watch, top korean drama 2018, good korean drama to watch 2019, best korean drama ever, top 10 korean drama of 2010, gtop 10 korean drama of 2011, top 10 korean drama of 2012, top 10 korean drama of 2011,top 10 korean drama of 2013, most popular korean dramas, top 10 korean drama of 2014, top 10 korean drama of 2015,top 10 korean drama of 2016, best 2019 korean drama, best korean best korean drama of 2016, great korean drama movie to watch, best new korean drama movie 2019, top 10 korean drama movie 2019, top korean drama movies of all time, korean drama movies, top 10 korean drama movies, Reply 1998, Scarlet heart reyo, Moon lovers, The legend of blue sea, My ID is Gangnam Beauty, Strong girl Bong-soon, City hunter, My love from the star, Descendants of the sun, Weightlifting fairy Kim Bok-joo, Descendants of the sun, k2, two worlds">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <style>
- h2{
-      font-family:calibri;
-  }
-  h3{
-      font-family:calibri;
-      font-size:18px;
-        letter-spacing:0.2ex;
-      line-height: 1.6;
-  }
- @media only screen and (max-width: 600px) {
-     h1{
-         letter-spacing:0.2ex;
-         font-size:2.5ex;
-
-      
-     }
-     h2{
-         font-size:18px;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      display:block;
-     }
-
-  h3 {
-      font-size:16px;
-       font-family:times new roman;
-         letter-spacing:0.2ex;
-      line-height: 1.6;
-      text-align: justify;
-  }
- }
-html {
-  scroll-behavior: smooth;
-}
- a{
-  color: coral;
- }
- .checked{
-     color:orange;
- }
- li{
-     color:black;
- }
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Best Korean Dramas On Netflix [Highly Recommended]",
+        "description": "If we talk about today’s era, then we can call it an era own by OTT platforms. Recently Netflix is one of the most popular platforms among the audience. Netflix is famous for broadcasting all kind of entertainment shows. K-dramas has made separate fandom on Netflix, there are many k-drama lovers who prefer Netflix to enjoy their loving dramas. Here we have top 10 k-dramas aired on Netflix.",
+        "image": "https://www.top2tenasia.xyz/assets/2018.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-best-korean-dramas-on-netflix" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 
 <?php include("header.php");?>
 
 <div class="container" style="margin-top: 3ex;text-align: justify;">
-<h1 style="text-align:center;font-family: times new roman">Top 10 Best Korean Dramas On Netflix</h1>
+<h1 style="text-align:center;">Top 10 Best Korean Dramas On Netflix</h1>
 <h2 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -109,22 +74,22 @@ html {
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span></h2><br>
 <p  style="float:left"><i class="fa fa-clock-o"></i>5:00 PM 14 Jun, 2021</p>
-<?php $article_slug = 'top-10-best-korean-dramas-on-netflix'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
+<?php $article_slug = 'top-10-best-korean-dramas-on-netflix'; include __DIR__ . '/includes/article-views.php'; include __DIR__ . '/includes/article-stats-bar.php'; ?>
 <p  style="float:right"> By <a href="https://www.instagram.com/art_lover_2307/">art_lover_2307</a></p><br>
 <br>
 
 <br>
  
-<h4 style="font-family: Times new roman;text-align: justify;">
-<span style="color: coral;font-family: Times new roman">Criteria For Judgement</span>:
+<h4 style="text-align: justify;">
+<span style="color: coral;">Criteria For Judgement</span>:
 <br><br>
 
 <ul>
     <hr>
-<li style="color:black;font-family: Times new roman;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
-<li style="color:black;font-family: Times new roman;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
+<li style="color:black;text-align: justify;">IMDB rating - |<span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">Audience rating - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span> <span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">MYDramaList rating - |<span class="fa fa-star checked"> </span><span class="fa fa-star checked"></span>|</li><br>
+<li style="color:black;text-align: justify;">My opinion - |<span class="fa fa-star checked"> </span> <span class="fa fa-star checked"> </span>|</li>
 <hr>
 </ul>
 </h4><br>
@@ -135,9 +100,9 @@ html {
     <div class="row" id="2013">
     <h2>&nbsp; &nbsp;10. Romance is a bonus book (2019) </h2>
 <div class="col-md-7">
-      <img src="assets/romance.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/romance.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -172,9 +137,9 @@ one of the dramas highly watched on Netflix.</div>
  <div class="row" id="2017">
 <h2>&nbsp; &nbsp;9.  When the camellia blooms (2019)</h2>
 <div class="col-md-7">
-<img src="assets/blooms.webp"  class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/blooms.webp"  class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -212,9 +177,9 @@ a do-gooder police officer in their small town.
       <div class="row" id="2013">
 <h2>&nbsp; &nbsp;8.  Itaewon class (2020) </h2>
 <div class="col-md-7">
-<img src="assets/itaewon.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/itaewon.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-       <h3 style="font-family:times new roman;text-align:center">
+       <h3 style="text-align:center">
        <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -252,9 +217,9 @@ confidence and positivity.</h4>
       <div class="row">
 <h2>&nbsp; &nbsp;7.  Vagabond (2019) </h2>
 <div class="col-md-7">
-<img src="assets/vagabond.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/vagabond.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -293,9 +258,9 @@ amazing action.
 <div class="row">
 <h2>&nbsp; &nbsp;6. Kingdom (2019)</h2>
 <div class="col-md-7">
-<img src="assets/kingdom.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/kingdom.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -330,9 +295,9 @@ series with additional season to offer more joy to the audience.
 <div class="row">
 <h2>&nbsp; &nbsp;5. Vincenzo (2021)</h2>
 <div class="col-md-7">
-<img src="assets/vincenzo.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/vincenzo.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -360,9 +325,9 @@ he is known as Vincenzo Cassano to the Mafia, who employ him as a consigliere. B
 <div class="row">
 <h2>&nbsp; &nbsp;4. Crash landing on you (2020)</h2>
 <div class="col-md-7">
-<img src="assets/crash.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/crash.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -392,9 +357,9 @@ If you want to see how love can overcome every boundary in the world then you mu
 <div class="row">
 <h2>&nbsp; &nbsp;3. Hospital playlist (2020)</h2>
 <div class="col-md-7">
-<img src="assets/hospital.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+<img src="assets/hospital.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
 <div class="col-md-5">
-<h3 style="font-family:times new roman;text-align:center">
+<h3 style="text-align:center">
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -430,9 +395,9 @@ the friendship of friends for 20 years.
     <div class="row" id="2015">   
      <h2>&nbsp; &nbsp;2. Mr. Sunshine (2018)</h2>
 <div class="col-md-7">
-      <img src="assets/sunshine.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/sunshine.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -464,9 +429,9 @@ mission to prolong Joseon’s demise a mission to also protect those he holds cl
     <div class="row" id="2015">   
      <h2>&nbsp; &nbsp;1. It's Okay to Not Be Okay </h2>
 <div class="col-md-7">
-      <img src="assets/okay.webp" class="img-thumbnail" style="border-radius: 1ex;"></div>
+      <img src="assets/okay.webp" class="img-thumbnail" style="border-radius: 1ex;" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></div>
       <div class="col-md-5">
-        <h3 style="font-family:times new roman;text-align:center">
+        <h3 style="text-align:center">
         <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
 <span class="fa fa-star checked"></span>
@@ -495,7 +460,7 @@ Total episodes: 16<br><br>
     </div>  <br><br>    
     <hr style="background-color:coral;">
 <h3 style="color:coral;font-weight:bold;border;text-align:center">Did Loved Our Content?</h3>
-<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00"></a></center>
+<center><a href="https://www.buymeacoffee.com/top2tenasia"><img src="https://img.buymeacoffee.com/button-api/?text=Buy me a Ramen&emoji=🍜&slug=top2tenasia&button_colour=FF5F5F&font_colour=ffffff&font_family=Cookie&outline_colour=000000&coffee_colour=FFDD00" alt="Top 10 Best Korean Dramas On Netflix [Highly Recommended]" loading="lazy" decoding="async"></a></center>
 <hr style="background-color:coral;">
     <br>
     <h3 style="color:coral">Our Other Popular Top 10 Lists</h3>
@@ -506,12 +471,12 @@ Total episodes: 16<br><br>
     <hr>
 
 </div>
-</div>
-</div>
+
+
 <br>
 <br>
 <br>
-</div>
+
 <?php include("footer.php") ?>
 
 

@@ -1,29 +1,16 @@
+<?php require_once __DIR__ . '/includes/config.php'; ?>
 <!DOCTYPE html>
 <html lang="en">
 
 <head>
-    <!-- Google Ad and Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-
-    function gtag() {
-        dataLayer.push(arguments);
-    }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include __DIR__ . '/includes/analytics.php'; ?>
+    <?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
     <!-- Seo Content -->
     <title>Top 10 Most Followed K-Drama Actresses On Instagram</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-    <link rel="stylesheet" href="article/assets/css/main.css" />
-    <?php require_once __DIR__ . '/includes/config.php'; ?>
-    <script>window.BASE_PATH = '<?php echo addslashes(base_path()); ?>';</script>
-    <script src="mainScript.js"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="stylesheet" href="article/assets/css/main.css?v=20261231" />
     <!-- Open Graph Tags for Social Media -->
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Top 10 Most Followed K-Drama Actresses On Instagram">
@@ -31,7 +18,7 @@
     <meta property="og:image"
         content="https://www.top2tenasia.xyz/article/assets/top-10-list/most-followed-actresses.webp" />
     <meta property="og:url" content="https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actresses-on-instagram" />
-    <link rel="canonical" href="/top-10-most-followed-kdrama-actresses-on-instagram" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actresses-on-instagram" />
     <meta property="og:description"
         content="Discover the top 10 most followed K-drama actresses on Instagram in 2026. From BLACKPINK's Jisoo and IU to Song Hye Kyo and Han So Hee—explore South Korea's most beloved actresses, their hit dramas, awards, and why millions follow them on social media. Your complete guide to the most popular Korean drama actresses on Instagram." />
     <meta name="keywords"
@@ -49,7 +36,7 @@
             object-fit: cover;
             margin: 0 auto 1.5em;
             display: block;
-            border: 4px solid #FF5733;
+            border: 4px solid #e11d48;
             box-shadow: 0 4px 12px rgba(0,0,0,0.15);
         }
 
@@ -61,27 +48,26 @@
             }
         }
     </style>
-    <script async src="https://fundingchoicesmessages.google.com/i/pub-2272028859368526?ers=1"
-        nonce="iRbgNe1IMKSh4e6oSsogsw"></script>
-    <script nonce="iRbgNe1IMKSh4e6oSsogsw">
-    (function() {
-        function signalGooglefcPresent() {
-            if (!window.frames['googlefcPresent']) {
-                if (document.body) {
-                    const iframe = document.createElement('iframe');
-                    iframe.style =
-                        'width: 0; height: 0; border: none; z-index: -1000; left: -1000px; top: -1000px;';
-                    iframe.style.display = 'none';
-                    iframe.name = 'googlefcPresent';
-                    document.body.appendChild(iframe);
-                } else {
-                    setTimeout(signalGooglefcPresent, 0);
-                }
-            }
-        }
-        signalGooglefcPresent();
-    })();
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Top 10 Most Followed K-Drama Actresses On Instagram",
+        "description": "Discover the top 10 most followed K-drama actresses on Instagram in 2026 including Jisoo, IU, Bae Suzy, Im Yoona, Song Hye Kyo, and Han So Hee.",
+        "image": "https://www.top2tenasia.xyz/article/assets/top-10-list/most-followed-actresses.webp",
+        "datePublished": "2021-05-06",
+        "dateModified": "2026-10-03",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/top-10-most-followed-kdrama-actresses-on-instagram" }
+    }
     </script>
+
+    <meta name="description" content="Discover the top 10 most followed K-drama actresses on Instagram in 2026. From BLACKPINK&#39;s Jisoo and IU to Song Hye Kyo and Han So Hee—explore South Korea&#39;s most beloved actresses, their hit dramas, awards, and why millions follow them on social media. Your complete guide to the most popular Korean drama actresses on Instagram." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="is-preload">
@@ -96,7 +82,7 @@
             <article class="post">
                 <header>
                     <div class="title">
-                        <h2><a href="#">Top 10 Most Followed K-Drama Actresses On Instagram</a></h2>
+                        <h1>Top 10 Most Followed K-Drama Actresses On Instagram</h1>
                         <p>Top 10 List: “Korean Drama Actresses” </p>
                     </div>
                     <div class="meta">
@@ -114,10 +100,6 @@
                 <span class="image featured"><img src="article/assets/top-10-list/most-followed-actresses.webp"
                         alt="Top 10 most followed K-drama actresses on Instagram - Jisoo, IU, Bae Suzy, Song Hye Kyo and more" /></span>
                 <div class="content-ads">
-
-                    <script async
-                        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                        crossorigin="anonymous"></script>
                     <!-- Shadow -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -158,9 +140,9 @@
                 <div class="post-list">
                     <div class="post-list">
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">10. Kim Ji Won</h3>
+                            <h3 style="color: #e11d48;">10. Kim Ji Won</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/kim-ji-won.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/kim-ji-won.webp"
                                     alt="Kim Ji Won" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/geewonii"
@@ -174,9 +156,6 @@
                         </div>
 
                         <div class="content-ads">
-                            <script async
-                                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                                crossorigin="anonymous"></script>
                             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
                             <script>
@@ -185,9 +164,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">9. Lee Sung Kyung</h3>
+                            <h3 style="color: #e11d48;">9. Lee Sung Kyung</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/lee-sung-kyung.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/lee-sung-kyung.webp"
                                     alt="Lee Sung Kyung" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/heybiblee"
@@ -201,9 +180,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">8. Park Shin Hye</h3>
+                            <h3 style="color: #e11d48;">8. Park Shin Hye</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/park-shin-hye.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/park-shin-hye.webp"
                                     alt="Park Shin Hye" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/ssinz7"
@@ -217,9 +196,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">7. Han So Hee</h3>
+                            <h3 style="color: #e11d48;">7. Han So Hee</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/han-so-hee.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/han-so-hee.webp"
                                     alt="Han So Hee" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/xeesoxee"
@@ -232,9 +211,6 @@
                             </p>
                         </div>
                         <div class="content-ads">
-                            <script async
-                                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                                crossorigin="anonymous"></script>
                             <!-- Alpha -->
                             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -243,9 +219,9 @@
                             </script>
                         </div>
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">6. Jung Ho Yeon</h3>
+                            <h3 style="color: #e11d48;">6. Jung Ho Yeon</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/jung-ho-yeon.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/jung-ho-yeon.webp"
                                     alt="Jung Ho Yeon" />
                             </p>
                             <p>
@@ -260,9 +236,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">5. Song Hye Kyo</h3>
+                            <h3 style="color: #e11d48;">5. Song Hye Kyo</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/song-hye-kyo.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/song-hye-kyo.webp"
                                     alt="Song Hye Kyo" />
                             </p>
                             <p>
@@ -277,9 +253,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">4. Im Yoona</h3>
+                            <h3 style="color: #e11d48;">4. Im Yoona</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/im-yoon-ah.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/im-yoon-ah.webp"
                                     alt="Im Yoona" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/yoona__lim"
@@ -292,9 +268,9 @@
                             </p>
                         </div>
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">3. Bae Suzy</h3>
+                            <h3 style="color: #e11d48;">3. Bae Suzy</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/bae-suzy.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/bae-suzy.webp"
                                     alt="Bae Suzy" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/skuukzky"
@@ -307,9 +283,6 @@
                         </div>
 
                         <div class="content-ads">
-                            <script async
-                                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                                crossorigin="anonymous"></script>
                             <!-- Delta -->
                             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                                 data-ad-slot="6606716818" data-ad-format="auto" data-full-width-responsive="true"></ins>
@@ -319,9 +292,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">2. Lee Ji Eun</h3>
+                            <h3 style="color: #e11d48;">2. Lee Ji Eun</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/iu.webp" alt="Lee Ji Eun" />
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/iu.webp" alt="Lee Ji Eun" />
                             </p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/dlwlrma"
@@ -335,9 +308,9 @@
                         </div>
 
                         <div class="content-section">
-                            <h3 style="color: #FF5733;">1. Kim Ji Soo</h3>
+                            <h3 style="color: #e11d48;">1. Kim Ji Soo</h3>
                             <br>
-                            <p class="image featured"><img src="article/assets/top-10-list/jisoo.webp"
+                            <p class="image featured"><img loading="lazy" decoding="async" src="article/assets/top-10-list/jisoo.webp"
                                     alt="Kim Ji Soo (Jisoo) - Most followed K-drama actress on Instagram - Blackpink and Snowdrop" /></p>
                             <p>
                                 <b>Instagram Handle:</b> <a href="https://www.instagram.com/sooyaaa__/"
@@ -357,9 +330,6 @@
                         </div>
 
                         <div class="content-ads">
-                            <script async
-                                src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526"
-                                crossorigin="anonymous"></script>
                             <ins class="adsbygoogle" style="display:block" data-ad-format="auto"
                                 data-ad-client="ca-pub-2272028859368526" data-ad-slot="8842870052" data-full-width-responsive="true"></ins>
                             <script>
@@ -369,71 +339,27 @@
                     </div>
 
                 </div>
+                <?php $article_category = 'K-Drama Top 10 List'; $article_tags = ['instagram', 'k-drama', 'jisoo', 'iu', 'song hye kyo']; include __DIR__ . '/includes/read-next-box.php'; ?>
+
                 <footer>
-                    <ul class="stats">
-                        <li><a href="#">Support us</a></li>
-                        <li><a href="https://www.paypal.me/harishpanwar1998" class="icon solid fa-heart">PayPal</a>
-                        </li>
-                        <i class="fab fa-google-pay"></i>
-                        <li><a href="https://paytm.me/4-XO7RC" class="icon solid fa-heart">Paytm</a></li>
-                        <li><a href="#" class="icon solid fa-heart">GPay</a></li><i class="fab fa-google-pay"></i>
-                        <li><a href="#" class="icon solid fa-heart">Phone Pay</a></li>
-                    </ul>
+                    <?php
+                    $donation_location = 'top10_actresses_footer';
+                    $donation_article = 'top-10-most-followed-kdrama-actresses-on-instagram';
+                    include __DIR__ . '/includes/donation-support-links.php';
+                    ?>
                 </footer>
             </article>
 
         </div>
-
-
-        <section id="sidebar">
-
-            <!-- Mini Posts -->
-            <section>
-                <h2>Trending<i class="fa fa-fire trendingIcon" aria-hidden="true"></i></h2>
-                <div class="mini-posts">
-
-                </div>
-            </section>
-            <!-- Posts List -->
-            <section>
-                <h2>Top 10 List</h2>
-                <ul class="posts">
-                </ul>
-            </section>
-
-            <!-- About -->
-            <section class="blurb">
-                <h2>About</h2>
-                <p>Top2Ten Asia is a Korean entertainment media website providing complete coverage of Korean Drama and
-                    pop culture. Founded on March 21, 2020.</p>
-                <ul class="actions">
-                    <li><a href="#" class="button">Learn More</a></li>
-                </ul>
-            </section>
-
-            <!-- Footer -->
-            <section id="footer">
-                <ul class="icons">
-                    <li><a href="https://twitter.com/top2tenasia" class="icon brands fa-twitter"><span
-                                class="label">Twitter</span></a></li>
-                    <li><a href="https://www.facebook.com/top2ten.asia/" class="icon brands fa-facebook-f"><span
-                                class="label">Facebook</span></a></li>
-                    <li><a href="https://www.instagram.com/top2ten.asia/" class="icon brands fa-instagram"><span
-                                class="label">Instagram</span></a></li>
-                    <!-- <li><a href="#" class="icon solid fa-pinterest"><span class="label">Email</span></a></li> -->
-                </ul>
-                <p class="copyright">&copy; top2tenasia 2025.</p>
-            </section>
-
-        </section>
+        <?php include __DIR__ . '/includes/sidebar-editorial.php'; ?>
     </div>
 
     <!-- Scripts -->
-    <script src="article/assets/js/jquery.min.js"></script>
-    <script src="article/assets/js/browser.min.js"></script>
-    <script src="article/assets/js/breakpoints.min.js"></script>
-    <script src="article/assets/js/util.js"></script>
-    <script src="article/assets/js/main.js"></script>
+    <script src="article/assets/js/jquery.min.js" defer></script>
+    <script src="article/assets/js/browser.min.js" defer></script>
+    <script src="article/assets/js/breakpoints.min.js" defer></script>
+    <script src="article/assets/js/util.js" defer></script>
+    <script src="article/assets/js/main.js" defer></script>
 
 </body>
 

@@ -3,8 +3,8 @@ $year = 2023;
 $title = "Top 10 Best Korean Dramas of $year";
 $slug = "best-korean-drama-$year";
 $canonical = "/top10-article/$slug";
-$description = "The best K-dramas of $year—from The Glory Part 2 and Crash Course in Romance to Doctor Cha and King the Land. Our ranked list of the top 10 Korean dramas of $year.";
-$featured_img = "assets/k-drama.png";
+$description = "The best K-dramas of {$year} — from The Glory Part 2 and Crash Course in Romance to Doctor Cha and King the Land. Our ranked list of the top 10 Korean dramas of $year.";
+$featured_img = "assets/taxi-driver.webp";
 $list = [
     ['num' => 10, 'name' => 'Welcome to Samdalri', 'sub' => '2023–2024', 'img' => 'assets/encounter.webp', 'text' => 'Ji Chang-wook and Shin Hye-sun reunite in a healing romance set in a seaside village. Warm and comforting.'],
     ['num' => 9,  'name' => 'My Demon', 'sub' => '2023–2024', 'img' => 'assets/gumiho.webp', 'text' => 'Kim Yoo-jung and Song Kang in a fantasy rom-com about a demon who loses his powers and a cynical heiress.'],

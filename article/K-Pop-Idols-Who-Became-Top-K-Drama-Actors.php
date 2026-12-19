@@ -9,22 +9,14 @@ if (session_status() === PHP_SESSION_NONE) {
 <html lang="en">
 
 <head>
-    <!-- Global site tag (gtag.js) - Google Analytics -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-    <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag() { dataLayer.push(arguments); }
-    gtag('js', new Date());
-    gtag('config', 'UA-160757768-2');
-    </script>
-    <script data-ad-client="ca-pub-2272028859368526" async
-        src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+    <?php include dirname(__DIR__) . '/includes/analytics.php'; ?>
+    <?php include dirname(__DIR__) . '/includes/adsense-head.php'; ?>
     <title>15 K-Pop Idols Who Became Top K-Drama Actors: Career Journeys, Age, Debut &amp; Best Dramas</title>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="From trending star Park Jin-young (GOT7) and Lee Jun-ho (2PM) to Im Si-wan, Park Hyung-sik, D.O. (EXO), Cha Eun-woo, Rowoon, and V (BTS)—explore 15 idol-turned-actors with their birth dates, ages, group debuts, K-dramas, and career journeys." />
-    <link rel="stylesheet" href="assets/css/main.css" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"
@@ -34,8 +26,7 @@ if (session_status() === PHP_SESSION_NONE) {
         content="https://www.top2tenasia.xyz/article/assets/articleImage/idol-to-actor/1-park-jin-young-got7.webp" />
     <meta property="og:url"
         content="https://www.top2tenasia.xyz/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" />
-    <link rel="canonical"
-        href="/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" />
+    <link rel="canonical" href="https://www.top2tenasia.xyz/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" />
     <meta property="og:description"
         content="Discover how 15 K-pop idols—including Park Jin-young, Lee Jun-ho, Im Si-wan, Park Hyung-sik, D.O., Cha Eun-woo, Ahn Hyo-seop, Rowoon, Park Ji-hoon, and V—transformed from stage performers into acclaimed K-drama leads." />
     <meta name="keywords"
@@ -43,8 +34,8 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="owner" content="Harish Panwar">
     <style>
         .post.article-accent-sections h3 {
-            color: #FF5733;
-            font-family: "Raleway", Helvetica, sans-serif;
+            color: #e11d48;
+            font-family: "Outfit", "Plus Jakarta Sans", sans-serif;
             font-weight: 800;
             font-size: 1.15em;
             letter-spacing: 0.04em;
@@ -79,7 +70,7 @@ if (session_status() === PHP_SESSION_NONE) {
             padding: 1em 1.25em;
             background: #fdfaf8;
             border: 1px solid #ece6e2;
-            border-left: 4px solid #FF5733;
+            border-left: 4px solid #e11d48;
             border-radius: 0 8px 8px 0;
             font-size: 0.94em;
             line-height: 1.75;
@@ -89,7 +80,7 @@ if (session_status() === PHP_SESSION_NONE) {
         }
         .group-badge {
             display: inline-block;
-            background: #FF5733;
+            background: #e11d48;
             color: #fff;
             padding: 1px 9px;
             border-radius: 4px;
@@ -110,7 +101,7 @@ if (session_status() === PHP_SESSION_NONE) {
             background: #fff;
         }
         .drama-schedule-table th {
-            background: #f55331;
+            background: #ff4b5c;
             color: #fff;
             padding: 0.75em 0.85em;
             text-align: left;
@@ -198,6 +189,11 @@ if (session_status() === PHP_SESSION_NONE) {
         ]
     }
     </script>
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
 </head>
 
 <body class="single is-preload">
@@ -215,7 +211,7 @@ if (session_status() === PHP_SESSION_NONE) {
             <article class="post article-accent-sections">
                 <header>
                     <div class="title">
-                        <h2><a href="#">15 K-Pop Idols Who Became Top K-Drama Actors: Career Journeys, Age, Debut &amp; Best Dramas</a></h2>
+                        <h1>15 K-Pop Idols Who Became Top K-Drama Actors: Career Journeys, Age, Debut &amp; Best Dramas</h1>
                         <p>From stadium concert stages to Baeksang-winning drama sets—how 15 beloved idols built powerhouse acting careers</p>
                     </div>
                     <div class="meta">
@@ -234,7 +230,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Top Ad Unit -->
                 <div class="content-ads" style="margin: 1.5em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -304,7 +299,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Mid-Article In-Content Ad -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block; text-align:center;" data-ad-layout="in-article"
                         data-ad-format="fluid" data-ad-client="ca-pub-2272028859368526" data-ad-slot="5516623126"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -348,7 +342,6 @@ if (session_status() === PHP_SESSION_NONE) {
 
                 <!-- Lower Mid Ad Unit -->
                 <div class="content-ads" style="margin: 2em 0; text-align: center;">
-                    <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
                     <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526"
                         data-ad-slot="7971452142" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
@@ -447,7 +440,6 @@ if (session_status() === PHP_SESSION_NONE) {
         </div>
         <!-- Bottom Ad Unit -->
         <div class="content-ads">
-            <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2272028859368526" crossorigin="anonymous"></script>
             <ins class="adsbygoogle" style="display:block" data-ad-client="ca-pub-2272028859368526" data-ad-slot="6466798782" data-ad-format="auto" data-full-width-responsive="true"></ins>
             <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
         </div>
@@ -464,7 +456,7 @@ if (session_status() === PHP_SESSION_NONE) {
                             class="label">Facebook</span></a></li>
                 <li><a href="https://www.instagram.com/top2ten.asia" class="icon brands fa-instagram"><span
                             class="label">Instagram</span></a></li>
-                <li><a href="mailto:top2tenasia@gmail.com" class="icon solid fa-envelope"><span
+                <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span
                             class="label">Email</span></a></li>
             </ul>
             <p class="copyright">&copy; <a href="#">Top2Ten Asia 2026</a>.</p>

@@ -1,17 +1,10 @@
-﻿
+<?php if (session_status() === PHP_SESSION_NONE && !headers_sent()) { @session_start(); } ?>
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script async src="https://www.googletagmanager.com/gtag/js?id=UA-160757768-2"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
+<?php include __DIR__ . '/includes/analytics.php'; ?>
 
-  gtag('config', 'UA-160757768-2');
-</script>
-
-<script data-ad-client="ca-pub-2272028859368526" async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+<?php include __DIR__ . '/includes/adsense-head.php'; ?>
 
   <title>Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship</title>
   
@@ -19,8 +12,6 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <link rel="preconnect" href="https://fonts.gstatic.com">
 <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
-  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.1/jquery.min.js"></script>
   <meta property="og:title" content="Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship"/>
 <meta property="og:type" content="article" />
 <meta property="og:description" content="It is finally conformed by lee dan-in’s agency that both lee
@@ -30,7 +21,7 @@ both are “carefully getting to know each other” "/>
 <meta property="og:image" content="https://www.top2tenasia.xyz/assets/seungdan.webp" />
 <meta property="og:site_name" content="Top2Ten Asia"/>
   
-<link rel="canonical" href="/Finally-Its-Confirmed-That-Lee-Seung-Gi-And-Lee-Dan-In-Are-In-Relationship" />
+<link rel="canonical" href="https://www.top2tenasia.xyz/Finally-Its-Confirmed-That-Lee-Seung-Gi-And-Lee-Dan-In-Are-In-Relationship" />
   <meta name="description" content="It is finally conformed by lee dan-in’s agency that both lee
 seung gi and lee dan in are in relationship. The agency said that
 both are “carefully getting to know each other” " />
@@ -39,91 +30,36 @@ IU, Bts, lee jong gi new drama, scarlet heart reyo,TVN's new drama, new drama, p
 Korean movie, Park Seo Joon,What’s wrong with secretary Kim ">           
   <meta name="owner" content="Harish Panwar">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <style>
-	.container{
-		width: 95%;
-    text-align:left;
-	}
-.test{
-      width:100%;
-  }
-  h1{
-         font-size:28px;
-         font-family: 'Roboto', sans-serif;
-         letter-spacing:0.2ex;
-         font-weight:bold;
-         font-weight:800;
-     }
-  h2 {
-    font-size:22px;
-   font-family: 'Roboto', sans-serif;
-    font-weight:bold;
-    text-decoration:underline;
-    font-weight:300;
-    
-   
-  }
-  .col-md-8 h2{
-       color:coral;
-    text-decoartion:underline;
-  }
-  h3{
-      font-size:18px;
-     font-family: 'Roboto', sans-serif;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      font-weight:400;
-  }
- @media only screen and (max-width: 600px) {
-     .container{
-		width: auto;
-	}
-     h1{
-         font-size:22px;
-         font-family: 'Roboto', sans-serif;
-         font-weight:800;
-     }
-  h2 {
-    font-size:20px;
-     font-family: 'Roboto', sans-serif;
-     font-weight:500;
-   
-  }
-  h3{
-      font-size:20px;
-      font-family: 'Roboto', sans-serif;
-      letter-spacing:0.2ex;
-      line-height: 1.6;
-      font-weight:400;
-      
-  }
- .test{
-      width:100%;
-  }
-}
-html {
-  scroll-behavior: smooth;
-}
- a:hover{
-  color: coral;
-}
-hr{
-    background-color:coral;
-}
-
-</style>
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
 <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png">
 <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png">
 <link rel="manifest" href="/site.webmanifest">
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "Article",
+        "headline": "Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship",
+        "description": "It is finally conformed by lee dan-in’s agency that both lee seung gi and lee dan in are in relationship. The agency said that both are “carefully getting to know each other”",
+        "image": "https://www.top2tenasia.xyz/assets/seungdan.webp",
+        "datePublished": "2026-12-19",
+        "dateModified": "2026-12-19",
+        "author": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "publisher": { "@type": "Organization", "name": "Top2Ten Asia" },
+        "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.top2tenasia.xyz/Finally-Its-Confirmed-That-Lee-Seung-Gi-And-Lee-Dan-In-Are-In-Relationship" }
+    }
+    </script>
+<?php require_once __DIR__ . '/includes/config.php'; ?>
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
 </head>
-<body>
+<body class="is-preload legacy-page">
 <?php include("header.php") ?>
 <br>
 <div class="container">
 <div class="row">
 <div class="col-md-8">
-<center><img src="assets/seungdan.webp" class="img-thumbnail test" ></center>
+<center><img src="assets/seungdan.webp" class="img-thumbnail test"  alt="Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship" loading="lazy" decoding="async"></center>
   <center><h1>Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship</h1><br>
 </center>
   
@@ -131,8 +67,9 @@ hr{
 <p  style="float:right"> By <a href="https://www.instagram.com/art_lover_2307/">art_lover_2307</a></p><br><br>
 <hr>
 
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
 <!-- article -->
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block"
      data-ad-client="ca-pub-2272028859368526"
@@ -142,6 +79,7 @@ hr{
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 
 <hr>
 
@@ -168,7 +106,7 @@ soon as their couple picture went on internet it went viral crazily.
 <br><br>
 <center>
 <span style="color:coral">Here is the photo of them revealed by Dispatch"</span>
-<img src="assets/lee-da-in.jpeg" class="img-thumbnail"><br><br>
+<img src="assets/lee-da-in.jpeg" class="img-thumbnail" alt="Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship" loading="lazy" decoding="async"><br><br>
 </center>
 Their fans are looking forward to growth of their sweet
 relationship and hoping them to stay happy together. Fans are so
@@ -177,7 +115,8 @@ their happiness.
 
   </h3><br><br>
 <hr>
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js"></script>
+
+<div class="content-ads">
 <ins class="adsbygoogle"
      style="display:block; text-align:center;"
      data-ad-layout="in-article"
@@ -187,13 +126,14 @@ their happiness.
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
 <hr>
 <br>
 <h3>
 </div>
  <h3 style="color:coral;font-weight:bold;border;text-align:center">Loved Our Content?</h3>
    <center><form action="https://www.paypal.me/harishpanwar1998">
-<img src="assets/kimchi.png"> <input type="submit" value="Buy us a kimchi" class="btn btn-success"/>
+<img src="assets/kimchi.png" alt="Finally It’s Confirmed That Lee Seung Gi And Lee Dan In Are In Relationship" loading="lazy" decoding="async"> <input type="submit" value="Buy us a kimchi" class="btn btn-success"/>
 </form></center>
 <div class="col-md-4">
 <hr>
