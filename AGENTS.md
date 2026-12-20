@@ -25,7 +25,7 @@ This file defines mandatory standards for any AI assistant or developer writing 
    - Promote the interactive quiz (`includes/quiz-promo-box.php`) inside featured articles before the bottom recap table (setting `$quiz_promo_deck` to `'kdrama2026'`, `'classics'`, `'kpop'`, `'hard'`, or `'mixed'`). Older pages automatically receive it at the bottom via `single-article-layout-split.php` / `read-next-box.php`.
 4. **Views, Reactions & Navigation Registration:**
    - Every article/Top 10 PHP page MUST define `$article_slug` cleanly and include `includes/article-views.php` + `includes/article-stats-bar.php`.
-   - **Never overwrite live server `article/JSON/Stats.json` casually after deployment:** once pushed, exclude `article/JSON/Stats.json` from routine pushes/uploads so live visitor views and reactions aren't reset.
+   - **Never overwrite live server `article/JSON/Stats.json` or `article/JSON/QuizLeaderboard.json` casually after deployment:** once pushed, exclude both files from routine pushes/uploads so live visitor views, reactions, and quiz leaderboard scores aren't reset.
    - Register every new article in:
      - `article/JSON/articles-index.json` (with plain human description, NEVER raw PHP code!)
      - `article/JSON/Article.json` or `article/JSON/Top10List.json`

@@ -1,0 +1,22 @@
+{
+    "haru": {
+        "username": "haru",
+        "email": "harishpanwar1998@gmail.com",
+        "tokenHash": "30e8a97eec73bc6cffe5c41fc514a070fa45c118caa4007c096329cebafde015",
+        "solved": 5,
+        "correct": 2,
+        "bestStreak": 0,
+        "solvedIds": [
+            "qk_1",
+            "qk_2",
+            "qk_3",
+            "qk_4",
+            "qk_5"
+        ],
+        "completedDecks": [
+            "quick"
+        ],
+        "createdAt": 1797749999,
+        "updatedAt": 1797749999
+    }
+}

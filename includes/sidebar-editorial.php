@@ -65,10 +65,10 @@ $sb_req_norm = strtolower(preg_replace('#\.php$#i', '', trim((string) parse_url(
     </section>
 
     <section class="ed-sidebar-quiz">
-        <span class="ed-eyebrow">60-Second Fan Challenge</span>
-        <h3>Daily K-Drama Quiz</h3>
-        <p>5 fresh questions today + 64-question archive across 2026 hits, The Glory &amp; K-pop idols.</p>
-        <a href="<?php echo htmlspecialchars($sb_bp . '/quiz?deck=daily'); ?>" class="t2t-quiz-promo-btn ed-sidebar-quiz-btn">Play Daily Sprint &rarr;</a>
+        <span class="ed-eyebrow">Christmas Top 10 Event</span>
+        <h3>K-Drama Quiz Arena</h3>
+        <p>Start with Quick Quiz (5 Qs) and clear 6 categories to win a Top 10 social media shoutout!</p>
+        <a href="<?php echo htmlspecialchars($sb_bp . '/quiz?deck=quick'); ?>" class="t2t-quiz-promo-btn ed-sidebar-quiz-btn">Start Quick Quiz &rarr;</a>
     </section>
 
     <section class="ed-sidebar-about">

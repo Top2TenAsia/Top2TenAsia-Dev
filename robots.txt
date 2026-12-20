@@ -5,6 +5,7 @@ Disallow: /includes/
 Disallow: /article/includes/
 Disallow: /article/tools/
 Disallow: /article/JSON/
+Disallow: /database/
 Disallow: /donate-out
 
 Sitemap: https://www.top2tenasia.xyz/sitemap.xml

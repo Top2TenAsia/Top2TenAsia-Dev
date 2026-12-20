@@ -1,5 +1,11 @@
 RewriteEngine on
 
+# Block public access to raw SQL schemas & sensitive folders
+RewriteRule ^(database|includes)/ - [F,L,NC]
+<FilesMatch "\.(sql|log)$">
+    Require all denied
+</FilesMatch>
+
 # Force HTTPS and www in production (skip on localhost / 127.0.0.1)
 RewriteCond %{HTTP_HOST} !^(localhost|127\.0\.0\.1)(:\d+)?$ [NC]
 RewriteCond %{HTTPS} off [OR]
@@ -20,15 +26,15 @@ RewriteRule ^top10-article/best-korean-drama-2025(\.php)?$ /article/best-korean-
 
 # Canonical clean URLs for legacy space/bracket filenames
 RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?about(%20|\s)us(\.php)?[\s?] [NC]
-RewriteRule ^ about-us [R=301,L]
+RewriteRule ^ /%1about-us [R=301,L]
 RewriteRule ^about-us/?$ "about us.php" [L]
 
 RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?contact(%20|\s)us(\.php)?[\s?] [NC]
-RewriteRule ^ contact-us [R=301,L]
+RewriteRule ^ /%1contact-us [R=301,L]
 RewriteRule ^contact-us/?$ "contact us.php" [L]
 
 RewriteCond %{THE_REQUEST} \s/+([^?\s]*/)?K-Drama&K-POP(\[|%5B)Quiz(\]|%5D)(\.php)?[\s?] [NC]
-RewriteRule ^ quiz [R=301,L]
+RewriteRule ^ /%1quiz [R=301,L]
 RewriteRule ^quiz/?$ "K-Drama&K-POP[Quiz].php" [L]
 
 # Clean feature routes

@@ -2,12 +2,15 @@
 require_once __DIR__ . '/includes/content-index.php';
 
 $bp = t2t_bp();
-$allowed_decks = array('daily', 'mixed', 'kdrama2026', 'revenge', 'classics', 'kpop', 'hard');
-$req_deck = isset($_GET['deck']) ? strtolower(trim((string) $_GET['deck'])) : 'mixed';
-$initial_deck = in_array($req_deck, $allowed_decks, true) ? $req_deck : 'mixed';
+$allowed_decks = array('quick', 'kdrama2026', 'revenge', 'classics', 'kpop', 'hard');
+$req_deck = isset($_GET['deck']) ? strtolower(trim((string) $_GET['deck'])) : 'quick';
+if ($req_deck === 'daily' || $req_deck === 'mixed') {
+    $req_deck = 'quick';
+}
+$initial_deck = in_array($req_deck, $allowed_decks, true) ? $req_deck : 'quick';
 $canonical_url = site_url('/quiz');
-$page_title    = 'K-Drama & K-Pop Interactive Quiz Hub | Top2Ten Asia';
-$page_desc     = 'Play 64+ randomized K-Drama and K-Pop quiz questions across Today\'s 5-Q Daily Sprint, 2026–2027 hits, Revenge Thrillers, Classics, OSTs, and K-Pop Idols.';
+$page_title    = 'Christmas K-Drama & K-Pop Quiz Arena | Top2Ten Asia';
+$page_desc     = 'Start with Quick Quiz and clear all 6 K-Drama & K-Pop categories (55 unique questions) to rank in the Top 10 Christmas Leaderboard.';
 $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json'), 0, 3);
 ?>
 <!DOCTYPE html>
@@ -27,7 +30,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
     <meta property="og:url" content="<?php echo htmlspecialchars($canonical_url); ?>" />
     <meta property="og:image" content="<?php echo htmlspecialchars(site_url('/assets/Top2Ten%20Quiz.webp')); ?>" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261232" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261238" />
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo htmlspecialchars($bp); ?>/assets/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-16x16.png" />
@@ -49,19 +52,21 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
         <div id="main_other">
             <section class="home-masthead">
                 <div class="quiz-masthead-meta">
-                    <span class="ed-eyebrow">64+ Question Bank &bull; Unseen-First Smart Shuffle</span>
-                    <span class="quiz-day-streak-badge" id="quiz-day-streak" hidden>0-Day Streak</span>
+                    <span class="ed-eyebrow">Christmas Ranking Challenge &bull; 55 Unique Questions</span>
+                    <button type="button" class="quiz-player-chip" id="quiz-player-chip" title="Set or update your leaderboard profile">
+                        <span class="quiz-player-dot" aria-hidden="true"></span>
+                        <span id="quiz-player-chip-text">Set Fan Name</span>
+                    </button>
                 </div>
                 <h1>K-Drama &amp; K-Pop Quiz Arena</h1>
-                <p class="home-masthead-sub">Take today&rsquo;s 60-second Daily Sprint or challenge yourself across 2026&ndash;2027 hits, revenge thrillers, classic OSTs, and K-pop idols turned top actors.</p>
-                <div class="quiz-hub-tabs" role="navigation" aria-label="Choose a quiz category">
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=daily" class="home-pill<?php echo $initial_deck === 'daily' ? ' is-active' : ''; ?>">Daily Sprint (5 Qs)</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=mixed" class="home-pill<?php echo $initial_deck === 'mixed' ? ' is-active' : ''; ?>">Random Mix (10 Qs)</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kdrama2026" class="home-pill<?php echo $initial_deck === 'kdrama2026' ? ' is-active' : ''; ?>">2026&ndash;2027 Hits</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=revenge" class="home-pill<?php echo $initial_deck === 'revenge' ? ' is-active' : ''; ?>">Revenge Thrillers</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=classics" class="home-pill<?php echo $initial_deck === 'classics' ? ' is-active' : ''; ?>">Classics &amp; OSTs</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kpop" class="home-pill<?php echo $initial_deck === 'kpop' ? ' is-active' : ''; ?>">K-Pop Idols</a>
-                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=hard" class="home-pill<?php echo $initial_deck === 'hard' ? ' is-active' : ''; ?>">Superfan Mode</a>
+                <p class="home-masthead-sub">Start with <strong>Quick Quiz</strong> and finish each category once&mdash;every question solved boosts your rank. Top 10 players by Christmas get a shoutout on Top2Ten Asia&rsquo;s Instagram &amp; Facebook!</p>
+                <div class="quiz-hub-tabs" role="navigation" aria-label="Choose a quiz category" id="quiz-hub-tabs">
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=quick" data-quiz-deck="quick" class="home-pill<?php echo $initial_deck === 'quick' ? ' is-active' : ''; ?>">Quick Quiz (5 Qs)</a>
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kdrama2026" data-quiz-deck="kdrama2026" class="home-pill<?php echo $initial_deck === 'kdrama2026' ? ' is-active' : ''; ?>">2026&ndash;2027 Hits</a>
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=revenge" data-quiz-deck="revenge" class="home-pill<?php echo $initial_deck === 'revenge' ? ' is-active' : ''; ?>">Revenge Thrillers</a>
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=classics" data-quiz-deck="classics" class="home-pill<?php echo $initial_deck === 'classics' ? ' is-active' : ''; ?>">Classics &amp; OSTs</a>
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kpop" data-quiz-deck="kpop" class="home-pill<?php echo $initial_deck === 'kpop' ? ' is-active' : ''; ?>">K-Pop Idols</a>
+                    <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=hard" data-quiz-deck="hard" class="home-pill<?php echo $initial_deck === 'hard' ? ' is-active' : ''; ?>">Superfan Mode</a>
                 </div>
             </section>
 
@@ -76,12 +81,12 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 <div class="quiz-panel" id="t2t-quiz-app" aria-live="polite">
                     <div class="quiz-topbar">
                         <div class="quiz-meta-left">
-                            <span class="quiz-progress" id="quiz-progress">Question 1 of 10</span>
-                            <span class="quiz-topic-tag" id="quiz-topic-tag">2026 K-Drama</span>
+                            <span class="quiz-progress" id="quiz-progress">Question 1 of 5</span>
+                            <span class="quiz-topic-tag" id="quiz-topic-tag">Quick Quiz</span>
                         </div>
                         <div class="quiz-meta-right">
                             <span class="quiz-streak-pill" id="quiz-streak-pill" hidden>Streak: 0</span>
-                            <span class="quiz-score-badge" id="quiz-score-pill">Score: 0 / 10</span>
+                            <span class="quiz-score-badge" id="quiz-score-pill">Score: 0 / 5</span>
                         </div>
                     </div>
 
@@ -95,30 +100,31 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                         <div class="quiz-feedback-box" id="quiz-feedback" hidden></div>
                         <div class="quiz-controls-row">
                             <button type="button" class="ed-btn-primary" id="quiz-next-btn" hidden>Next Question &rarr;</button>
-                            <button type="button" class="ed-btn-outline" id="quiz-restart-btn">New Unseen Questions</button>
+                            <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kdrama2026" class="ed-btn-primary quiz-next-quiz-cta" id="quiz-next-deck-btn" hidden>Next Quiz &rarr;</a>
                         </div>
                     </div>
 
                     <div class="quiz-complete-card" id="quiz-result-card" hidden>
                         <div class="quiz-result-ring">
-                            <strong id="quiz-final-score">10/10</strong>
+                            <strong id="quiz-final-score">5/5</strong>
                             <span id="quiz-final-pct">100%</span>
                         </div>
-                        <span class="ed-eyebrow" id="quiz-complete-eyebrow">Quiz Complete</span>
-                        <h2 id="quiz-final-rank">Baeksang Grand Daesang!</h2>
+                        <span class="ed-eyebrow" id="quiz-complete-eyebrow">Category Completed</span>
+                        <h2 id="quiz-final-rank">Great Job!</h2>
                         <p id="quiz-final-summary" class="quiz-final-summary"></p>
                         <div class="quiz-result-stats">
                             <div><strong id="quiz-res-streak">0</strong><span>Best Streak</span></div>
-                            <div><strong id="quiz-res-best">0%</strong><span>Personal Best</span></div>
-                            <div><strong id="quiz-res-played">1</strong><span>Quizzes Played</span></div>
+                            <div><strong id="quiz-res-total-solved">0/55</strong><span>Total Solved</span></div>
+                            <div><strong id="quiz-res-cats-done">1/6</strong><span>Categories</span></div>
                         </div>
                         <div class="quiz-result-actions">
-                            <button type="button" class="ed-btn-primary" id="quiz-play-again-btn">Play New Unseen Set</button>
-                            <button type="button" class="ed-btn-outline" id="quiz-share-btn">Copy Shareable Score</button>
+                            <a href="<?php echo htmlspecialchars($bp); ?>/quiz?deck=kdrama2026" class="ed-btn-primary" id="quiz-result-next-btn">Next Quiz &rarr;</a>
+                            <button type="button" class="ed-btn-outline" id="quiz-result-lb-btn">View Top 10 Leaderboard</button>
+                            <button type="button" class="ed-btn-outline" id="quiz-share-btn">Share Score</button>
                         </div>
 
                         <div class="quiz-next-decks-wrap" id="quiz-next-decks">
-                            <h3 class="quiz-next-decks-title">Keep Playing &mdash; Try Another Category</h3>
+                            <h3 class="quiz-next-decks-title">Remaining Categories</h3>
                             <div class="quiz-next-decks-grid" id="quiz-next-decks-grid"></div>
                         </div>
                     </div>
@@ -161,127 +167,378 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
         <?php include __DIR__ . '/includes/site-footer.php'; ?>
     </div>
 
+    <!-- Floating Bottom-Right Leaderboard Button -->
+    <button type="button" class="quiz-lb-fab" id="quiz-lb-fab" aria-label="Open Quiz Leaderboard">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/></svg>
+        <span class="quiz-lb-fab-label">Leaderboard</span>
+        <span class="quiz-lb-fab-badge" id="quiz-lb-fab-badge">Top 10</span>
+    </button>
+
+    <!-- Centered Mobile-Friendly Username & Optional Email Popup -->
+    <div class="quiz-modal-backdrop" id="quiz-name-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-name-title" aria-hidden="true" hidden>
+        <div class="quiz-modal-card quiz-name-card">
+            <button type="button" class="quiz-modal-close" id="quiz-name-close" aria-label="Close popup">&times;</button>
+            <span class="ed-eyebrow">Christmas Quiz Event</span>
+            <h2 id="quiz-name-title">Enter Your Fan Name</h2>
+            <p class="quiz-modal-sub">Top 10 players by Christmas win a shoutout on Top2Ten Asia&rsquo;s Instagram &amp; Facebook!</p>
+            <div id="quiz-name-form" class="quiz-name-box">
+                <label class="quiz-input-label" for="quiz-username-input">Unique Username (2&ndash;20 chars) *</label>
+                <input type="text" id="quiz-username-input" class="quiz-name-input" maxlength="20" autocomplete="nickname" enterkeyhint="next" placeholder="e.g. KdramaQueen, ArmyV2026" />
+
+                <label class="quiz-input-label quiz-email-label" for="quiz-email-input">Email <span class="quiz-opt-muted">(optional &mdash; for winner shoutout)</span></label>
+                <input type="email" id="quiz-email-input" class="quiz-name-input quiz-email-input" maxlength="120" autocomplete="email" enterkeyhint="done" placeholder="you@example.com" />
+
+                <div class="quiz-name-error" id="quiz-name-error" role="alert" hidden></div>
+                <div class="quiz-modal-actions">
+                    <button type="button" class="ed-btn-primary quiz-name-submit" id="quiz-name-submit">Save &amp; Play</button>
+                    <button type="button" class="quiz-skip-btn" id="quiz-name-skip">Skip for now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Centered Scrollable Top 10 Leaderboard Modal with Christmas Countdown & Top/Bottom Ads -->
+    <div class="quiz-modal-backdrop" id="quiz-lb-modal" role="dialog" aria-modal="true" aria-labelledby="quiz-lb-title" aria-hidden="true" hidden>
+        <div class="quiz-modal-card quiz-lb-sheet">
+            <div class="quiz-lb-header">
+                <div>
+                    <span class="ed-eyebrow" id="quiz-lb-count">Top 10 Christmas Leaderboard</span>
+                    <h2 id="quiz-lb-title">Quiz Rankings</h2>
+                </div>
+                <button type="button" class="quiz-modal-close" id="quiz-lb-close" aria-label="Close leaderboard">&times;</button>
+            </div>
+
+            <div class="quiz-xmas-banner" aria-label="Christmas Quiz Event Countdown">
+                <div class="quiz-xmas-copy">
+                    <strong>Christmas Top 10 Shoutout Event</strong>
+                    <span>Top 10 get featured on our Instagram &amp; Facebook when the timer ends!</span>
+                </div>
+                <div class="quiz-xmas-timer" id="quiz-xmas-timer" aria-live="off">--d : --h : --m : --s</div>
+            </div>
+
+            <div class="quiz-lb-ad-slot quiz-lb-ad-top" id="quiz-lb-ad-top">
+                <span class="quiz-lb-ad-lbl">Advertisement</span>
+                <ins class="adsbygoogle" id="quiz-lb-ins-top" style="display:inline-block;width:320px;height:50px;max-width:100%" data-ad-client="<?php echo htmlspecialchars(ADSENSE_CLIENT_ID); ?>"
+                    data-ad-slot="8104266317"></ins>
+            </div>
+
+            <div class="quiz-lb-me-bar" id="quiz-lb-me"></div>
+
+            <div class="quiz-lb-scroll" id="quiz-lb-list">
+                <div class="quiz-lb-loading">Loading Top 10 rankings...</div>
+            </div>
+
+            <div class="quiz-lb-ad-slot quiz-lb-ad-bottom" id="quiz-lb-ad-bottom">
+                <span class="quiz-lb-ad-lbl">Advertisement</span>
+                <ins class="adsbygoogle" id="quiz-lb-ins-bottom" style="display:inline-block;width:320px;height:50px;max-width:100%" data-ad-client="<?php echo htmlspecialchars(ADSENSE_CLIENT_ID); ?>"
+                    data-ad-slot="9272364988"></ins>
+            </div>
+        </div>
+    </div>
+
     <script>
     (function() {
         var bp = <?php echo json_encode($bp); ?>;
         var INITIAL_DECK = <?php echo json_encode($initial_deck); ?>;
 
+        var DECK_ORDER = ['quick', 'kdrama2026', 'revenge', 'classics', 'kpop', 'hard'];
         var DECK_META = [
-            { id: 'daily',      title: 'Today\'s Daily Sprint',   sub: '5 quick questions refreshed daily' },
-            { id: 'kdrama2026', title: '2026–2027 Hits',          sub: 'Doctor X, Agent Kim, Solo Leveling' },
-            { id: 'revenge',    title: 'Revenge & Thrillers',     sub: 'The Glory, Taxi Driver, Vincenzo' },
-            { id: 'classics',   title: 'Classics & OSTs',         sub: 'Queen of Tears, Goblin, Reply 1988' },
-            { id: 'kpop',       title: 'K-Pop Idols & Actors',    sub: 'BTS ARIRANG, Rosé, Cha Eun-woo' },
-            { id: 'hard',       title: 'Superfan Challenge',      sub: 'Deep trivia for hardcore fans' }
+            { id: 'quick',      title: 'Quick Quiz (5 Qs)',    sub: '5 quick warmup questions' },
+            { id: 'kdrama2026', title: '2026–2027 Hits',       sub: '10 questions on 2026 & 2027 dramas' },
+            { id: 'revenge',    title: 'Revenge Thrillers',    sub: '10 questions: The Glory, Taxi Driver & more' },
+            { id: 'classics',   title: 'Classics & OSTs',      sub: '10 questions on timeless hits & ballads' },
+            { id: 'kpop',       title: 'K-Pop Idols & Actors', sub: '10 questions on BTS, BLACKPINK & idol stars' },
+            { id: 'hard',       title: 'Superfan Mode',        sub: '10 deep trivia questions' }
         ];
 
+        // 55 strictly unique, non-overlapping, fact-checked questions (5 + 10 + 10 + 10 + 10 + 10)
         var DECKS = {
+            quick: [
+                { id: "qk_1", cat: "Quick Warmup", q: "Which 2024 tvN hit starring Kim Ji-won and Kim Soo-hyun became the network's highest-rated drama?", o: ["Queen of Tears", "Crash Landing on You", "Goblin", "Reply 1988"], a: 0, note: "Queen of Tears broke tvN's all-time viewership record.", link: "/article/best-kim-ji-won-kdramas-ranked" },
+                { id: "qk_2", cat: "Quick Warmup", q: "In Netflix's 'The Glory', who stars as revenge architect Moon Dong-eun?", o: ["Song Hye-kyo", "Han So-hee", "Seo Yea-ji", "Kim Hee-ae"], a: 0, note: "Song Hye-kyo earned widespread acclaim as Moon Dong-eun.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "qk_3", cat: "Quick Warmup", q: "Who became the first idol-turned-actor to win Baeksang Best Actor (TV) for 'The Red Sleeve'?", o: ["Lee Jun-ho (2PM)", "Park Jin-young (GOT7)", "Cha Eun-woo (ASTRO)", "Im Si-wan (ZE:A)"], a: 0, note: "Lee Jun-ho made Baeksang history for his performance as Yi San.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
+                { id: "qk_4", cat: "Quick Warmup", q: "In 'Business Proposal', which actor starred as CEO Kang Tae-moo opposite Kim Se-jeong?", o: ["Ahn Hyo-seop", "Park Seo-joon", "Song Kang", "Lee Min-ho"], a: 0, note: "Ahn Hyo-seop and Kim Se-jeong won Best Couple for this hit.", link: "/article/best-webtoon-based-k-dramas-of-all-time" },
+                { id: "qk_5", cat: "Quick Warmup", q: "Which 2024 time-travel romance made Byeon Woo-seok's band Eclipse and 'Sudden Shower' a global craze?", o: ["Lovely Runner", "Twinkling Watermelon", "A Time Called You", "18 Again"], a: 0, note: "Byeon Woo-seok and Kim Hye-yoon led Lovely Runner." }
+            ],
             kdrama2026: [
-                { id: "k26_1", cat: "2026 K-Drama", q: "Which actress headlines 'Doctor X: Age of the White Mafia' as genius surgeon Gye Soo-jung?", o: ["Kim Ji-won", "Han So-hee", "Park Bo-young", "Shin Min-a"], a: 0, note: "Kim Ji-won leads Doctor X alongside Lee Jung-eun.", link: "/article/best-kim-ji-won-kdramas-ranked" },
-                { id: "k26_2", cat: "2026 K-Drama", q: "IU and Byeon Woo-seok star together in which 2026 modern constitutional-monarchy romance?", o: ["Perfect Crown", "The Wonderfools", "Between Steps", "Merry Berry Love"], a: 0, note: "Perfect Crown pairs IU and Byeon Woo-seok on Disney+ and MBC." },
-                { id: "k26_3", cat: "2027 Webtoon", q: "Who portrays Sung Jin-woo in Netflix's live-action webtoon adaptation 'Solo Leveling'?", o: ["Byeon Woo-seok", "Song Kang", "Lee Jae-wook", "Cha Eun-woo"], a: 0, note: "Byeon Woo-seok leads the 2027 Solo Leveling live-action series.", link: "/article/Upcoming-Webtoon-Based-K-Dramas-2027" },
-                { id: "k26_4", cat: "2026 Action", q: "So Ji-sub leads which gritty 2026 adaptation also known as 'Agent Kim Reactivated' / 'Manager Kim'?", o: ["Manager Kim", "Weak Hero 3", "Vagabond 2", "The Fiery Priest 3"], a: 0, note: "So Ji-sub stars as former North Korean black-ops operative Manager Kim.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "k26_5", cat: "2026 K-Drama", q: "Which 2026 period espionage romance pairs Kim Yoo-jung with GOT7's Park Jin-young?", o: ["100 Days of Deception", "The Remarried Empress", "kiDnap GAME", "The Perfect Lie"], a: 0, note: "100 Days of Deception leads our Best Korean Dramas of 2026 list.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "k26_6", cat: "2026 Action", q: "Woo Do-hwan and Lee Sang-yi return in which hit Netflix action crime sequel?", o: ["Bloodhounds Season 2", "Vagabond 2", "Taxi Driver 4", "Weak Hero 3"], a: 0, note: "Bloodhounds Season 2 premiered on Netflix in 2026." },
-                { id: "k26_7", cat: "2026 Thriller", q: "Which pan-Asian thriller stars Lee Joon-gi alongside Japanese actor Sakaguchi Kentaro?", o: ["kiDnap GAME", "Dead-End Job", "The Perfect Lie", "Final Table"], a: 0, note: "kiDnap GAME brings Lee Joon-gi into a high-tension cross-border thriller.", link: "/article/Lee-Joon-Gi-New-Drama-Kidnap-Game" },
-                { id: "k26_8", cat: "2026 Comedy", q: "Park Eun-bin and Cha Eun-woo headline which superhero comedy action drama?", o: ["The Wonderfools", "The Remarried Empress", "Love in Disguise", "Your Personal Taxi"], a: 0, note: "The Wonderfools follows quirky small-town neighbors who suddenly gain powers." },
-                { id: "k26_9", cat: "2027 Webtoon", q: "Which beloved Naver romance webtoon adaptation pairs Kim So-hyun with Song Kang again?", o: ["White Scandal", "Love Alarm 3", "Romance 101", "High School Queen"], a: 0, note: "Keep track of all 9 upcoming 2027 webtoon K-dramas in our calendar.", link: "/article/Upcoming-Webtoon-Based-K-Dramas-2027" },
-                { id: "k26_10", cat: "2026 Fantasy", q: "Shin Min-a, Joo Ji-hoon, Lee Jong-suk, and Lee Se-young star in which lavish fantasy webtoon adaptation?", o: ["The Remarried Empress", "Iseop's Romance", "Flowers Are Bait", "Perfect Crown"], a: 0, note: "The Remarried Empress boasts one of the most stacked fantasy casts in K-drama." },
-                { id: "k26_11", cat: "2026 Rom-Com", q: "Kim Seon-ho and Go Youn-jung pair up in which Hong Sisters Netflix rom-com about an interpreter and a star?", o: ["Can This Love Be Translated?", "Boyfriend on Demand", "No Tail to Tell", "The Art of Sarah"], a: 0, note: "Kim Seon-ho plays multilingual interpreter Joo Ho-jin opposite Go Youn-jung.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "k26_12", cat: "2026 Rom-Com", q: "BLACKPINK's Jisoo and Seo In-guk star together in which virtual-dating Netflix series?", o: ["Boyfriend on Demand", "Undercover Miss Hong", "Siren's Kiss", "The Judge Returns"], a: 0, note: "Boyfriend on Demand mixes webtoon producer burnouts with virtual romance.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "k26_13", cat: "2026 Mystery", q: "Shin Hye-sun headlines which Netflix luxury-fraud mystery thriller as enigmatic brand director Sarah Kim?", o: ["The Art of Sarah", "Honor", "Bloody Flower", "Phantom Lawyer"], a: 0, note: "The Art of Sarah topped Netflix charts with sharp identity-fraud twists.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "k26_14", cat: "2026 Comedy", q: "Park Shin-hye goes undercover as a 20-year-old rookie employee to expose fraud in which 2026 hit?", o: ["Undercover Miss Hong", "Miss Night and Day", "Law and the City", "Cashero"], a: 0, note: "Undercover Miss Hong blended sharp retro comedy with corporate mystery.", link: "/article/best-korean-dramas-of-2026" }
+                { id: "k26_1", cat: "2026 Rom-Com", q: "In Netflix's 2026 hit 'Can This Love Be Translated?', Kim Seon-ho stars as multilingual interpreter Joo Ho-jin opposite whom?", o: ["Go Youn-jung", "Kim Ji-won", "Park Bo-young", "Shin Hye-sun"], a: 0, note: "Written by the Hong Sisters, it opened 2026 at #1 on Netflix.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_2", cat: "2026 Period", q: "Which 2026 period espionage romance starring Kim Yoo-jung and GOT7's Park Jin-young hit a 14.3% finale rating on tvN?", o: ["100 Days of Deception", "The Remarried Empress", "Perfect Crown", "Undercover Miss Hong"], a: 0, note: "100 Days of Deception ranked #2 on our Best K-Dramas of 2026 list.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_3", cat: "2026 Fantasy", q: "Shin Min-a, Ju Ji-hoon, Lee Jong-suk, and Lee Se-young headline which November 2026 Disney+ fantasy series?", o: ["The Remarried Empress", "My Royal Nemesis", "Phantom Lawyer", "The Art of Sarah"], a: 0, note: "Empress Navier remarries Prince Heinrey on the very same court floor.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_4", cat: "2026 Medical Noir", q: "Kim Ji-won plays genius freelance surgeon Gye Soo-jung in which 2026 SBS thriller?", o: ["Doctor X: Age of the White Mafia", "Phantom Lawyer", "Siren's Kiss", "The Judge Returns"], a: 0, note: "Kim Ji-won leads Doctor X alongside veteran Lee Jung-eun.", link: "/article/best-kim-ji-won-kdramas-ranked" },
+                { id: "k26_5", cat: "2026 Action", q: "So Ji-sub portrays former black-ops operative Manager Kim in which gritty 2026 webtoon adaptation?", o: ["Agent Kim Reactivated (Manager Kim)", "Bloodhounds Season 2", "Teach You a Lesson", "Weak Hero Class 2"], a: 0, note: "Agent Kim Reactivated ranks among 2026's top action dramas.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_6", cat: "2026 Rom-Com", q: "BLACKPINK's Jisoo and Seo In-guk star together in which 2026 Netflix virtual-dating rom-com?", o: ["Boyfriend on Demand", "Can This Love Be Translated?", "My Royal Nemesis", "Perfect Crown"], a: 0, note: "Jisoo plays overworked webtoon producer Seo Mi-rae.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_7", cat: "2026 Mystery", q: "Shin Hae-sun plays elusive luxury brand director Sarah Kim opposite Lee Jun-hyuk in which 2026 Netflix thriller?", o: ["The Art of Sarah", "Siren's Kiss", "Undercover Miss Hong", "Dear X"], a: 0, note: "The Art of Sarah packed 8 tight episodes of identity-fraud twists.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_8", cat: "2026 Comedy", q: "Lim Ji-yeon plays a Joseon concubine reborn inside a modern actress opposite Heo Nam-jun in which 2026 SBS comedy?", o: ["My Royal Nemesis", "The Remarried Empress", "Phantom Lawyer", "Undercover Miss Hong"], a: 0, note: "My Royal Nemesis climbed global Netflix charts in May 2026.", link: "/article/best-korean-dramas-of-2026" },
+                { id: "k26_9", cat: "2027 Webtoon", q: "Who is cast as Sung Jin-woo in Netflix's upcoming 2027 live-action adaptation of 'Solo Leveling'?", o: ["Byeon Woo-seok", "Song Kang", "Lee Jae-wook", "Park Jin-young"], a: 0, note: "Byeon Woo-seok leads Solo Leveling in our 2027 webtoon calendar.", link: "/article/Upcoming-Webtoon-Based-K-Dramas-2027" },
+                { id: "k26_10", cat: "2027 Webtoon", q: "Song Kang and Kim So-hyun reunite in which 12-episode MBC 2027 webtoon romance?", o: ["White Scandal", "Romance 101", "Iseop's Romance", "A Casual Lie"], a: 0, note: "They play top actor Dan Yi-hyeok and former child actress Ji Eun-seol.", link: "/article/Upcoming-Webtoon-Based-K-Dramas-2027" }
             ],
             revenge: [
-                { id: "rev_1", cat: "Revenge Classic", q: "In 'The Glory', what hobby does Moon Dong-eun master to get close to her bully's husband?", o: ["Go (Baduk)", "Chess", "Fencing", "Kendo"], a: 0, note: "Moon Dong-eun uses quiet games of Baduk to enter Ha Do-yeong's orbit.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_2", cat: "Vigilante Action", q: "What is the name of the secret vigilante company run by Kim Do-gi (Lee Je-hoon) in 'Taxi Driver'?", o: ["Rainbow Taxi", "Gold Star Cabs", "Midnight Drivers", "Blackbird Dispatch"], a: 0, note: "Rainbow Taxi takes cases where the law fails victims.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_3", cat: "Time-Slip Karma", q: "How many years back in time does Kang Ji-won travel in 'Marry My Husband'?", o: ["10 years", "3 years", "5 years", "20 years"], a: 0, note: "Park Min-young wakes up in 2013 with full memories of the betrayal ahead.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_4", cat: "Dark Anti-Hero", q: "What was Vincenzo Cassano's (Song Joong-ki) profession in Italy before arriving in Seoul?", o: ["Mafia Consigliere Lawyer", "Interpol Agent", "Opera Conductor", "Luxury Wine Broker"], a: 0, note: "Vincenzo returns to retrieve hidden gold beneath Geumga Plaza.", link: "/top-10-best-korean-dramas-on-netflix" },
-                { id: "rev_5", cat: "Noir Payback", q: "In Netflix's 'My Name', Han So-hee's Yoon Ji-woo goes undercover inside which police unit?", o: ["Narcotics Unit", "Cyber Crimes", "Traffic Patrol", "Internal Affairs"], a: 0, note: "Using the alias Oh Hye-jin, Ji-woo hunts her father's killer from inside the station.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_6", cat: "Chaebol Takeover", q: "In 'Reborn Rich', Song Joong-ki's character is reborn as the youngest grandson of which conglomerate?", o: ["Soonyang Group", "Babel Group", "Queens Group", "Jangga Co."], a: 0, note: "Armed with future market knowledge, Jin Do-joon buys out Soonyang step by step.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_7", cat: "Makjang Thriller", q: "What is the name of the ultra-luxury 100-story apartment building in 'The Penthouse'?", o: ["Hera Palace", "Sky Castle", "Cheongdam Tower", "Royal Crown"], a: 0, note: "Hera Palace hosts three wild seasons of high-society secrets and payback.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_8", cat: "Psychological Thriller", q: "In 'Dear X', Kim Yoo-jung plays toxic A-list actress Baek Ah-jin hiding sociopathic manipulation beneath what?", o: ["A dazzling angel smile", "A twin sister's passport", "A disguise agency", "A mask in court"], a: 0, note: "Dear X showcased Kim Yoo-jung's chilling anti-heroine transformation.", link: "/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung" },
-                { id: "rev_9", cat: "Legal Action", q: "Lee Joon-gi plays ex-gangster turned courtroom brawler Bong Sang-pil in which 2018 tvN hit?", o: ["Lawless Lawyer", "Again My Life", "Why Her?", "Doctor Lawyer"], a: 0, note: "Bong Sang-pil pairs street fights with crisp legal traps.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "rev_10", cat: "Underdog Comeback", q: "What is the name of Park Sae-ro-yi's pub in 'Itaewon Class'?", o: ["DanBam", "Honey Night", "Seoul Tavern", "Red Lantern"], a: 0, note: "DanBam grows from a struggling street pub into an industry powerhouse.", link: "/article/best-webtoon-based-k-dramas-of-all-time" }
+                { id: "rev_1", cat: "The Glory", q: "In 'The Glory', which strategic board game does Moon Dong-eun master to enter Ha Do-yeong's orbit?", o: ["Go (Baduk)", "Chess", "Shogi", "Checkers"], a: 0, note: "Quiet Baduk matches let Dong-eun step inside Yeon-jin's household.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_2", cat: "Taxi Driver", q: "What is the name of the secret vigilante service led by Lee Je-hoon's Kim Do-gi in 'Taxi Driver'?", o: ["Rainbow Taxi", "Midnight Cabs", "Gold Star Dispatch", "Blackbird Taxi"], a: 0, note: "Rainbow Taxi delivers payback where legal loopholes fail victims.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_3", cat: "Marry My Husband", q: "How many years back in time does Kang Ji-won travel in 'Marry My Husband'?", o: ["10 years", "3 years", "5 years", "20 years"], a: 0, note: "Park Min-young wakes up 10 years earlier and redirects her fate.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_4", cat: "Vincenzo", q: "Before arriving in Seoul, what was Vincenzo Cassano's (Song Joong-ki) job in Italy?", o: ["Mafia Consigliere Lawyer", "Interpol Agent", "Opera Conductor", "Museum Curator"], a: 0, note: "He returns from Italy to recover gold hidden under Geumga Plaza.", link: "/top-10-best-korean-dramas-on-netflix" },
+                { id: "rev_5", cat: "My Name", q: "In Netflix's 'My Name', Han So-hee's Yoon Ji-woo infiltrates which police unit under an alias?", o: ["Narcotics Unit", "Cyber Crimes", "Traffic Division", "Homicide Internal"], a: 0, note: "She joins the Narcotics Unit to uncover her father's killer.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_6", cat: "Reborn Rich", q: "In 'Reborn Rich', Song Joong-ki's character awakens as the youngest grandson of which chaebol empire?", o: ["Soonyang Group", "Babel Group", "Queens Group", "Jangga Co."], a: 0, note: "Using future market knowledge, Jin Do-joon buys out Soonyang.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_7", cat: "The Penthouse", q: "What is the name of the luxury 100-story apartment building at the heart of 'The Penthouse'?", o: ["Hera Palace", "Sky Castle", "Cheongdam Heights", "Royal Crown"], a: 0, note: "Hera Palace hosted three seasons of shocking makjang twists.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_8", cat: "Dear X", q: "In 'Dear X', Kim Yoo-jung plays A-list actress Baek Ah-jin hiding ruthless manipulation behind what?", o: ["An angel-like public smile", "A twin sister's passport", "An underground mask", "A fake witness"], a: 0, note: "Kim Yoo-jung delivered a bold psychological thriller pivot in Dear X.", link: "/article/Must-Watch-K-Dramas-Starring-Kim-Yoo-Jung" },
+                { id: "rev_9", cat: "Lawless Lawyer", q: "Lee Joon-gi stars as ex-mobster turned courtroom fighter Bong Sang-pil in which 2018 tvN hit?", o: ["Lawless Lawyer", "Again My Life", "Why Her?", "Doctor Lawyer"], a: 0, note: "Bong Sang-pil pairs martial arts with sharp legal traps.", link: "/article/best-revenge-kdramas-like-the-glory" },
+                { id: "rev_10", cat: "Itaewon Class", q: "What is the name of Park Sae-ro-yi's street pub in 'Itaewon Class'?", o: ["DanBam", "Honey Night", "Seoul Lantern", "Blue Moon"], a: 0, note: "DanBam grows into an unstoppable rival against Jangga Co.", link: "/article/best-revenge-kdramas-like-the-glory" }
             ],
             classics: [
-                { id: "cls_1", cat: "Revenge Drama", q: "Which revenge thriller starring Song Hye-kyo follows Moon Dong-eun's years-long plan against her bullies?", o: ["The Glory", "My Name", "Reborn Rich", "Taxi Driver"], a: 0, note: "The Glory became a global Netflix phenomenon.", link: "/article/best-revenge-kdramas-like-the-glory" },
-                { id: "cls_2", cat: "Classic Romance", q: "In 'Crash Landing on You', Captain Ri Jeong-hyeok is played by which actor?", o: ["Hyun Bin", "Gong Yoo", "Lee Min-ho", "Park Seo-joon"], a: 0, note: "Hyun Bin and co-star Son Ye-jin later married in real life in 2022!" },
-                { id: "cls_3", cat: "Webtoon Rom-Com", q: "Which office rom-com starring Ahn Hyo-seop and Kim Se-jeong began as a hit Kakao webtoon?", o: ["Business Proposal", "What's Wrong with Secretary Kim", "Her Private Life", "King the Land"], a: 0, note: "A Business Proposal became one of Netflix's most rewatched rom-coms.", link: "/article/best-webtoon-based-k-dramas-of-all-time" },
-                { id: "cls_4", cat: "Iconic OST", q: "Chanyeol and Punch's massive duet 'Stay With Me' belongs to which 2016 fantasy drama?", o: ["Goblin (Guardian)", "Moon Lovers", "Legend of the Blue Sea", "Signal"], a: 0, note: "'Stay With Me' leads our Top 10 Most Viewed K-Drama OSTs on YouTube.", link: "/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube" },
-                { id: "cls_5", cat: "Historical Hit", q: "Park Bo-gum and Kim Yoo-jung starred together in which 2016 palace romance?", o: ["Love in the Moonlight", "Hwarang", "Mr. Queen", "The Red Sleeve"], a: 0, note: "Love in the Moonlight ranked near the top of our Best K-Dramas of 2016.", link: "/top-10-best-korean-drama-of-2016" },
-                { id: "cls_6", cat: "Slice of Life", q: "Which warm 1988 Seoul neighborhood series won fans' hearts with Duk-sun and her four friends?", o: ["Reply 1988", "Hospital Playlist", "Twenty Five Twenty One", "Our Blues"], a: 0, note: "Reply 1988 remains the gold standard for heartwarming slice-of-life K-dramas." },
-                { id: "cls_7", cat: "2024 Hit", q: "Kim Ji-won and Kim Soo-hyun played estranged married chaebol couple Hong Hae-in & Baek Hyun-woo in which smash hit?", o: ["Queen of Tears", "My Liberation Notes", "Lovestruck in the City", "Arthdal Chronicles"], a: 0, note: "Queen of Tears became tvN's highest-rated drama of all time.", link: "/article/best-kim-ji-won-kdramas-ranked" },
-                { id: "cls_8", cat: "Time-Slip Romance", q: "Which 2024 sleeper-hit time-travel romance starred Byeon Woo-seok as idol Ryu Sun-jae and Kim Hye-yoon as Im Sol?", o: ["Lovely Runner", "Twinkling Watermelon", "A Time Called You", "18 Again"], a: 0, note: "Lovely Runner sparked a global Eclipse / Sudden Shower soundtrack craze." },
-                { id: "cls_9", cat: "Action Classic", q: "Ji Chang-wook plays stealth night courier Seo Jung-hoo alongside Park Min-young in which beloved action thriller?", o: ["Healer", "The K2", "City Hunter", "Vagabond"], a: 0, note: "Healer tops our Best Action K-Dramas ranking for romance + choreography.", link: "/top-10-best-action-korean-dramas" },
-                { id: "cls_10", cat: "Classic OST", q: "Which hit drama featured Ailee's emotional ballad 'I Will Go to You Like the First Snow'?", o: ["Goblin", "Descendants of the Sun", "My Love from the Star", "Hotel Del Luna"], a: 0, note: "Ailee's Goblin OST topped Gaon yearly charts and remains iconic." },
-                { id: "cls_11", cat: "Kim Ji-won", q: "In 'My Liberation Notes', Kim Ji-won's exhausted character Yeom Mi-jeong famously asks Son Suk-ku's Mr. Gu to do what?", o: ["Worship me", "Drive me to Seoul", "Never speak again", "Find my sister"], a: 0, note: "My Liberation Notes ranks #2 in our Kim Ji-won K-drama ranking.", link: "/article/best-kim-ji-won-kdramas-ranked" },
-                { id: "cls_12", cat: "Military Romance", q: "Kim Ji-won and Jin Goo played star-crossed army doctors/soldiers Yoon Myung-ju and Seo Dae-young in which 2016 hit?", o: ["Descendants of the Sun", "Fight for My Way", "The King: Eternal Monarch", "Mr. Sunshine"], a: 0, note: "The Goo-Won couple sparked global Second Lead Syndrome.", link: "/article/best-kim-ji-won-kdramas-ranked" },
-                { id: "cls_13", cat: "Friends to Lovers", q: "Park Seo-joon plays MMA hopeful Ko Dong-man opposite Kim Ji-won's aspiring announcer Choi Ae-ra in which rom-com?", o: ["Fight for My Way", "She Was Pretty", "Hwarang", "Record of Youth"], a: 0, note: "Choi Ae-ra's 'aegyo' rant remains one of K-drama's funniest scenes.", link: "/top-10-best-rom-com-k-dramas" },
-                { id: "cls_14", cat: "Fantasy Classic", q: "In 'Hotel Del Luna', who plays the sharp-tongued, lavishly dressed ghostly hotel owner Jang Man-wol?", o: ["IU", "Bae Suzy", "Park Shin-hye", "Seo Yea-ji"], a: 0, note: "IU rocked dozens of unforgettable couture looks as Jang Man-wol." }
+                { id: "cls_1", cat: "Classic Romance", q: "Who starred as North Korean army captain Ri Jeong-hyeok in 'Crash Landing on You'?", o: ["Hyun Bin", "Gong Yoo", "Lee Min-ho", "Park Bo-gum"], a: 0, note: "Hyun Bin and Son Ye-jin later married in real life in 2022.", link: "/article/Son-Ye-Jin-and-Hyun-Bin-are-getting-married" },
+                { id: "cls_2", cat: "Iconic OST", q: "Chanyeol and Punch sang 'Stay With Me', the most-viewed K-Drama OST for which 2016 fantasy hit?", o: ["Goblin (Guardian)", "Moon Lovers", "Legend of the Blue Sea", "Signal"], a: 0, note: "'Stay With Me' leads our Top 10 Most Viewed K-Drama OSTs.", link: "/Top-10-Most-Viewed-K-Drama-OSTs-On-Youtube" },
+                { id: "cls_3", cat: "Historical Hit", q: "Park Bo-gum and Kim Yoo-jung starred together in which 2016 Joseon palace romance?", o: ["Love in the Moonlight", "Hwarang", "The Red Sleeve", "Mr. Queen"], a: 0, note: "Love in the Moonlight ranks among 2016's biggest hits.", link: "/top-10-best-korean-drama-of-2016" },
+                { id: "cls_4", cat: "Slice of Life", q: "Which beloved 1988 Seoul neighborhood series follows Duk-sun and her four Ssangmun-dong friends?", o: ["Reply 1988", "Hospital Playlist", "Twenty-Five Twenty-One", "Our Blues"], a: 0, note: "Reply 1988 remains the all-time benchmark for slice-of-life TV." },
+                { id: "cls_5", cat: "Kim Ji-won", q: "In 'My Liberation Notes', Kim Ji-won's Yeom Mi-jeong famously asks Son Suk-ku's Mr. Gu to do what?", o: ["Worship me", "Drive me to Seoul", "Write me letters", "Forget my name"], a: 0, note: "My Liberation Notes ranks #2 in our Kim Ji-won guide.", link: "/article/best-kim-ji-won-kdramas-ranked" },
+                { id: "cls_6", cat: "Military Romance", q: "Kim Ji-won and Jin Goo played star-crossed soldiers Yoon Myung-ju and Seo Dae-young in which 2016 drama?", o: ["Descendants of the Sun", "Healer", "The K2", "Mr. Sunshine"], a: 0, note: "The Goo-Won pair sparked massive Second Lead Syndrome.", link: "/article/best-kim-ji-won-kdramas-ranked" },
+                { id: "cls_7", cat: "Rom-Com Classic", q: "Park Seo-joon plays MMA hopeful Ko Dong-man opposite Kim Ji-won's Choi Ae-ra in which 2017 comedy?", o: ["Fight for My Way", "She Was Pretty", "What's Wrong with Secretary Kim", "Hwarang"], a: 0, note: "Choi Ae-ra's 'aegyo' scene remains an iconic fan favorite.", link: "/top-10-best-rom-com-k-dramas" },
+                { id: "cls_8", cat: "Action Romance", q: "Ji Chang-wook plays night courier Seo Jung-hoo opposite Park Min-young in which beloved action thriller?", o: ["Healer", "Vagabond", "City Hunter", "Suspicious Partner"], a: 0, note: "Healer tops our Top 10 Best Action K-Dramas ranking.", link: "/top-10-best-action-korean-dramas" },
+                { id: "cls_9", cat: "Fantasy Classic", q: "In 'Hotel Del Luna', who plays stylish centuries-old ghostly hotel CEO Jang Man-wol?", o: ["IU", "Bae Suzy", "Park Shin-hye", "Moon Ga-young"], a: 0, note: "IU rocked dozens of iconic couture outfits as Jang Man-wol." },
+                { id: "cls_10", cat: "2013-14 Mega Hit", q: "Which smash hit paired Jun Ji-hyun as diva actress Cheon Song-yi with Kim Soo-hyun's 400-year-old alien?", o: ["My Love from the Star", "The Heirs", "Pinocchio", "Kill Me, Heal Me"], a: 0, note: "My Love from the Star sparked a fried-chicken-and-beer craze across Asia." }
             ],
             kpop: [
-                { id: "kp_1", cat: "Idol Actor", q: "Which GOT7 member earned Baeksang acclaim and headlines '100 Days of Deception'?", o: ["Park Jin-young", "BamBam", "Jackson Wang", "Yugyeom"], a: 0, note: "Park Jin-young is one of Korea's most respected idol-turned-actors.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
-                { id: "kp_2", cat: "Instagram King", q: "ASTRO member Cha Eun-woo starred as Lee Su-ho in which webtoon adaptation?", o: ["True Beauty", "Weak Hero Class 1", "Reborn Rich", "Mouse"], a: 0, note: "Cha Eun-woo also leads our Most Followed K-Drama Actors ranking.", link: "/top-10-most-followed-kdrama-actors-on-instagram" },
-                { id: "kp_3", cat: "K-Pop Records", q: "Which BLACKPINK member made Billboard Hot 100 history alongside Bruno Mars with 'APT.'?", o: ["Rosé", "Jisoo", "Lisa", "Jennie"], a: 0, note: "Rosé's 'APT.' shattered records for female K-pop soloists.", link: "/article/BLACKPINK-Ros%C3%A9-History-Billboard-Top-3" },
-                { id: "kp_4", cat: "Idol Actress", q: "Former Miss A idol Bae Suzy starred as aspiring CEO Seo Dal-mi in which tech drama?", o: ["Start-Up", "Doona!", "Vagabond", "Anna"], a: 0, note: "Start-Up teamed Bae Suzy with Nam Joo-hyuk and Kim Seon-ho." },
-                { id: "kp_5", cat: "Baeksang Winner", q: "2PM's Lee Jun-ho made history winning Baeksang Best Actor for which historical drama?", o: ["The Red Sleeve", "King the Land", "Good Manager", "Rain or Shine"], a: 0, note: "Lee Jun-ho became the first idol-actor to win the Baeksang TV Best Actor trophy." },
-                { id: "kp_6", cat: "BTS History", q: "Which massive 2021 English single saw BTS break multiple Guinness World Records on YouTube?", o: ["Butter", "Dynamite", "Permission to Dance", "Boy With Luv"], a: 0, note: "Butter smashed premiere and 24-hour YouTube music video records.", link: "/BTS-ROCKS-AGAIN-BY-BREAKING-5-GUINESS-WORLD-RECORDS" },
-                { id: "kp_7", cat: "Idol Actor", q: "ZE:A member Im Si-wan received rave reviews for which tense office survival classic?", o: ["Misaeng (Incomplete Life)", "My Mister", "Strangers from Hell", "Tracer"], a: 0, note: "Misaeng launched Im Si-wan as an A-list dramatic actor." },
-                { id: "kp_8", cat: "Soloist & Actress", q: "IU delivered a career-defining performance as Lee Ji-an in which healing masterpiece?", o: ["My Mister", "Hotel Del Luna", "Moon Lovers", "Producer"], a: 0, note: "My Mister is widely praised as one of Korean television's finest dramas." },
-                { id: "kp_9", cat: "Idol Actress", q: "Former Gugudan vocalist Kim Se-jeong won Best Couple awards for which Netflix hit?", o: ["Business Proposal", "The Uncanny Counter", "School 2017", "Today's Webtoon"], a: 0, note: "Kim Se-jeong charmed fans as Shin Ha-ri in Business Proposal." },
-                { id: "kp_10", cat: "K-Pop Records", q: "BTS's milestone comeback album 'ARIRANG' shattered first-week sales records in which year?", o: ["2026", "2023", "2021", "2019"], a: 0, note: "Read full chart details in our ARIRANG comeback spotlight.", link: "/article/BTS-Smashes-First-Week-Sales-Record-With-ARIRANG-Comeback" },
-                { id: "kp_11", cat: "Idol Actor", q: "EXO's Do Kyung-soo (D.O.) famously stunned audiences in the historical rom-com '100 Days My Prince' opposite whom?", o: ["Nam Ji-hyun", "Kim So-hyun", "Park Eun-bin", "Moon Ga-young"], a: 0, note: "100 Days My Prince became a massive cable tvN hit.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
-                { id: "kp_12", cat: "Idol Actress", q: "Girls' Generation's Im Yoon-ah starred opposite 2PM's Lee Jun-ho in which charming 2023 hotel rom-com?", o: ["King the Land", "Big Mouth", "Hush", "The K2"], a: 0, note: "Two second-gen K-pop legends sparked global Netflix chart dominance." },
-                { id: "kp_13", cat: "Idol Actor", q: "Former Wanna One star Park Ji-hoon won critical acclaim as quiet fighter Yeon Si-eun in which webtoon hit?", o: ["Weak Hero Class 1", "All of Us Are Dead", "Extracurricular", "D.P."], a: 0, note: "Weak Hero Class ranks among our Top Webtoon-Based K-Dramas Ever Made.", link: "/article/best-webtoon-based-k-dramas-of-all-time" },
-                { id: "kp_14", cat: "Idol Actor", q: "ZE:A member Park Hyung-sik stole hearts as lovable gaming CEO Ahn Min-hyuk in which classic rom-com?", o: ["Strong Woman Do Bong-soon", "Doctor Slump", "Happiness", "Soundtrack #1"], a: 0, note: "Park Hyung-sik and Park Bo-young remain the ultimate 'Min-Min & Bong-Bong' couple." }
+                { id: "kp_1", cat: "Idol Actor", q: "ASTRO member Cha Eun-woo starred as Lee Su-ho in which hit webtoon adaptation?", o: ["True Beauty", "Weak Hero Class 1", "A Business Proposal", "Navillera"], a: 0, note: "Cha Eun-woo also leads Instagram rankings among K-drama actors.", link: "/top-10-most-followed-kdrama-actors-on-instagram" },
+                { id: "kp_2", cat: "K-Pop Records", q: "Which BLACKPINK member made Billboard Hot 100 history alongside Bruno Mars with 'APT.'?", o: ["Rosé", "Lisa", "Jennie", "Jisoo"], a: 0, note: "Rosé's 'APT.' set historic Billboard chart records.", link: "/article/BLACKPINK-Ros%C3%A9-History-Billboard-Top-3" },
+                { id: "kp_3", cat: "Idol Actress", q: "Former Miss A star Bae Suzy played aspiring tech CEO Seo Dal-mi opposite Nam Joo-hyuk in which series?", o: ["Start-Up", "Doona!", "Anna", "Uncontrollably Fond"], a: 0, note: "Start-Up brought Suzy, Nam Joo-hyuk, and Kim Seon-ho together.", link: "/Nam-Joo-Hyuk-and-Bae-Suzy-will-be-together-in-the-TVN's-new-upcoming-drama-Start-Up" },
+                { id: "kp_4", cat: "BTS History", q: "Which 2021 English hit single saw BTS break 5 Guinness World Records on YouTube?", o: ["Butter", "Dynamite", "Permission to Dance", "Life Goes On"], a: 0, note: "Butter smashed YouTube premiere and 24-hour viewership records.", link: "/BTS-ROCKS-AGAIN-BY-BREAKING-5-GUINESS-WORLD-RECORDS" },
+                { id: "kp_5", cat: "Idol Actor", q: "ZE:A's Im Si-wan won raves playing rookie office intern Jang Geu-rae in which acclaimed series?", o: ["Misaeng (Incomplete Life)", "Tracer", "Run On", "Summer Strike"], a: 0, note: "Misaeng established Im Si-wan as an A-list dramatic actor.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
+                { id: "kp_6", cat: "K-Pop Records", q: "BTS's milestone comeback album 'ARIRANG' shattered first-week sales records in which year?", o: ["2026", "2023", "2022", "2024"], a: 0, note: "Read full chart details in our ARIRANG comeback report.", link: "/article/BTS-Smashes-First-Week-Sales-Record-With-ARIRANG-Comeback" },
+                { id: "kp_7", cat: "Idol Actor", q: "EXO's Do Kyung-soo (D.O.) starred as an amnesiac crown prince in '100 Days My Prince' opposite whom?", o: ["Nam Ji-hyun", "Kim So-hyun", "Park Eun-bin", "Kim Yoo-jung"], a: 0, note: "100 Days My Prince became a massive cable tvN hit.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
+                { id: "kp_8", cat: "Idol Actress", q: "Girls' Generation's Im Yoon-ah starred opposite 2PM's Lee Jun-ho in which 2023 hotel rom-com?", o: ["King the Land", "Big Mouth", "Hush", "The K2"], a: 0, note: "Their pairing topped global Netflix TV rankings.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" },
+                { id: "kp_9", cat: "Idol Actor", q: "Former Wanna One singer Park Ji-hoon starred as tactical student fighter Yeon Si-eun in which webtoon hit?", o: ["Weak Hero Class 1", "All of Us Are Dead", "Extracurricular", "D.P."], a: 0, note: "Weak Hero Class ranks among our Top Webtoon K-Dramas.", link: "/article/best-webtoon-based-k-dramas-of-all-time" },
+                { id: "kp_10", cat: "Idol Actor", q: "ZE:A member Park Hyung-sik played playful CEO Ahn Min-hyuk opposite Park Bo-young in which hit?", o: ["Strong Woman Do Bong-soon", "Doctor Slump", "Happiness", "Soundtrack #1"], a: 0, note: "Min-Min and Bong-Bong remain an all-time rom-com favorite.", link: "/article/K-Pop-Idols-Who-Became-Top-K-Drama-Actors" }
             ],
             hard: [
-                { id: "hd_1", cat: "Director Lore", q: "Which acclaimed screenwriter penned 'Goblin', 'Descendants of the Sun', AND 'The Glory'?", o: ["Kim Eun-sook", "Park Ji-eun", "Noh Hee-kyung", "Hong Sisters"], a: 0, note: "Kim Eun-sook is behind some of the biggest hits of the past two decades." },
-                { id: "hd_2", cat: "2020 Classic", q: "In 'Flower of Evil', what is Baek Hee-sung's (Lee Joon-gi) hidden birth identity?", o: ["Do Hyun-soo", "Kim Moo-jin", "Jung Mi-sook", "Cha Ji-won"], a: 0, note: "Flower of Evil ranked #1 on our Best K-Dramas of 2020 list.", link: "/top-10-best-korean-dramas-of-2020" },
-                { id: "hd_3", cat: "Time & Mystery", q: "In 'Signal', Lee Jae-han and Park Hae-young communicate across decades using what object?", o: ["A battery-less walkie-talkie", "An old cassette player", "A rotary payphone", "A vintage Polaroid camera"], a: 0, note: "Signal's mysterious radio transmissions at 11:23 PM sparked a crime-thriller benchmark." },
-                { id: "hd_4", cat: "Medical Drama", q: "What is the name of the band formed by the five doctor friends in 'Hospital Playlist'?", o: ["Mido and Falasol", "Yulje Five", "99z Band", "Bong Salon"], a: 0, note: "The actors actually learned and recorded their own band tracks as Mido and Falasol!" },
-                { id: "hd_5", cat: "Cast Reunion", q: "Lee Dong-wook and Yoo In-na reunited after 'Goblin' to play lawyer and actress leads in which rom-com?", o: ["Touch Your Heart", "Tale of the Nine Tailed", "Bad and Crazy", "Bubblegum"], a: 0, note: "Fans loved seeing their Goblin chemistry carry into Touch Your Heart." },
-                { id: "hd_6", cat: "Webtoon Lore", q: "Which thriller starred Im Si-wan and Lee Dong-wook in the eerie Eden Residence boarding house?", o: ["Strangers from Hell", "Sweet Home", "All of Us Are Dead", "Hellbound"], a: 0, note: "Strangers from Hell (Hell Is Other People) adapted Kim Yong-ki's iconic Naver webtoon." },
-                { id: "hd_7", cat: "OST Deep Cut", q: "Gaho's energizing anthem 'Start Over' became synonymous with which 2020 underdog drama?", o: ["Itaewon Class", "Start-Up", "Vincenzo", "Record of Youth"], a: 0, note: "Park Sae-ro-yi's DanBam journey made 'Start Over' an instant K-drama workout classic." },
-                { id: "hd_8", cat: "2026 Thriller", q: "Kim Ji-won plays genius surgeon Gye Soo-jung in 'Doctor X: Age of the White Mafia' on which Korean network?", o: ["SBS", "JTBC", "KBS2", "MBC"], a: 0, note: "Doctor X aired on SBS alongside Netflix streaming.", link: "/article/best-korean-dramas-of-2026" },
-                { id: "hd_9", cat: "Writer Lore", q: "Which hit writer wrote 'Crash Landing on You', 'My Love from the Star', AND 'Queen of Tears'?", o: ["Park Ji-eun", "Kim Eun-hee", "Lee Woo-jung", "Park Hae-young"], a: 0, note: "Park Ji-eun owns multiple all-time Korean cable ratings records." },
-                { id: "hd_10", cat: "Genre Mashup", q: "In 'Kingdom' (Netflix), what triggers the zombie outbreak in Joseon-era Korea?", o: ["The resurrection plant", "A cursed royal seal", "Tainted well water", "A meteorite"], a: 0, note: "Written by Signal's Kim Eun-hee, Kingdom fused zombie horror with palace politics." },
-                { id: "hd_11", cat: "Early Kim Ji-won", q: "Kim Ji-won played Jeju traveler Kim Ji-ho opposite 'Agent Kim' star So Ji-sub in which 2014 web drama?", o: ["One Sunny Day", "Gap-dong", "Hidden Identity", "To the Beautiful You"], a: 0, note: "One Sunny Day ranks #11 in our complete 12-drama Kim Ji-won guide.", link: "/article/best-kim-ji-won-kdramas-ranked" },
-                { id: "hd_12", cat: "Iconic Quote", q: "In 'Twenty-Five Twenty-One', what sport is Na Hee-do obsessed with mastering?", o: ["Fencing", "Swimming", "Archery", "Speed Skating"], a: 0, note: "Kim Tae-ri trained months in sabre fencing for her Baeksang-winning role." }
+                { id: "hd_1", cat: "Writer Lore", q: "Which acclaimed screenwriter penned 'Goblin', 'Descendants of the Sun', AND 'The Glory'?", o: ["Kim Eun-sook", "Park Ji-eun", "Noh Hee-kyung", "Hong Sisters"], a: 0, note: "Kim Eun-sook shaped two decades of Korean television hits." },
+                { id: "hd_2", cat: "2020 Thriller", q: "In 'Flower of Evil', what is Baek Hee-sung's (Lee Joon-gi) hidden birth identity?", o: ["Do Hyun-soo", "Kim Moo-jin", "Jung Mi-sook", "Cha Ji-won"], a: 0, note: "Flower of Evil ranked #1 on our Best K-Dramas of 2020 list.", link: "/top-10-best-korean-dramas-of-2020" },
+                { id: "hd_3", cat: "Time & Mystery", q: "In 'Signal', how do detectives Lee Jae-han and Park Hae-young communicate across decades?", o: ["A battery-less walkie-talkie", "An old cassette tape", "A rotary payphone", "A vintage camera"], a: 0, note: "Its 11:23 PM radio transmissions set a crime-thriller gold standard." },
+                { id: "hd_4", cat: "Medical Lore", q: "What is the name of the band formed by the five doctor friends in 'Hospital Playlist'?", o: ["Mido and Falasol", "Yulje Five", "99z Band", "Bong Salon"], a: 0, note: "The five actors learned instruments and sang on their own OSTs!" },
+                { id: "hd_5", cat: "Cast Reunion", q: "Lee Dong-wook and Yoo In-na reunited after 'Goblin' to lead which 2019 legal rom-com?", o: ["Touch Your Heart", "Tale of the Nine Tailed", "Bad and Crazy", "Bubblegum"], a: 0, note: "Fans loved seeing their Goblin chemistry carry into a happy rom-com." },
+                { id: "hd_6", cat: "Webtoon Lore", q: "Which psychological thriller starred Im Si-wan and Lee Dong-wook inside the creepy Eden Residence?", o: ["Strangers from Hell", "Sweet Home", "Hellbound", "Mouse"], a: 0, note: "Adapted from Kim Yong-ki's chilling Naver webtoon." },
+                { id: "hd_7", cat: "OST Deep Cut", q: "Gaho's energizing anthem 'Start Over' became synonymous with which 2020 underdog drama?", o: ["Itaewon Class", "Record of Youth", "Start-Up", "Hot Stove League"], a: 0, note: "'Start Over' became a global motivational anthem." },
+                { id: "hd_8", cat: "Writer Lore", q: "Which star writer wrote 'My Love from the Star', 'Crash Landing on You', AND 'Queen of Tears'?", o: ["Park Ji-eun", "Kim Eun-hee", "Lee Woo-jung", "Park Hae-young"], a: 0, note: "Park Ji-eun holds multiple cable ratings records." },
+                { id: "hd_9", cat: "Horror Epic", q: "In Netflix's Joseon zombie series 'Kingdom', what triggers the deadly resurrection outbreak?", o: ["The resurrection plant", "A cursed royal seal", "Poisoned palace tea", "A northern eclipse"], a: 0, note: "Written by Signal's Kim Eun-hee, Kingdom fused horror and politics." },
+                { id: "hd_10", cat: "Sports Romance", q: "In 'Twenty-Five Twenty-One', what sport does Kim Tae-ri's character Na Hee-do compete in?", o: ["Fencing", "Archery", "Swimming", "Speed Skating"], a: 0, note: "Kim Tae-ri won the Baeksang Best Actress award for Na Hee-do." }
             ]
         };
 
         var LABELS = ['A', 'B', 'C', 'D'];
-        var BEST_KEY = 't2t_quiz_best_pct_v1';
-        var PLAYED_KEY = 't2t_quiz_played_v1';
-        var SEEN_KEY = 't2t_quiz_seen_v2';
-        var DAY_STREAK_KEY = 't2t_quiz_day_streak_v1';
+        var TOTAL_ALL_QS = 55;
+        var TOKEN_KEY = 't2t_quiz_player_token_v1';
+        var USER_KEY = 't2t_quiz_username_v1';
+        var EMAIL_KEY = 't2t_quiz_email_v1';
+        var SKIP_KEY = 't2t_quiz_name_skipped_v1';
+        var DONE_DECKS_KEY = 't2t_quiz_completed_v2';
+        var SOLVED_MAP_KEY = 't2t_quiz_solved_map_v2';
+        var LB_API = bp + '/api/quiz-leaderboard.php';
 
-        var currentDeck = 'mixed';
+        var currentDeck = DECKS[INITIAL_DECK] ? INITIAL_DECK : 'quick';
         var qIndex = 0;
         var score = 0;
         var streak = 0;
         var bestStreak = 0;
         var answered = false;
+        var lbAdsInitialized = false;
+        var xmasInterval = null;
 
         var progressEl   = document.getElementById('quiz-progress');
         var topicTagEl   = document.getElementById('quiz-topic-tag');
         var meterEl      = document.getElementById('quiz-meter-fill');
         var streakEl     = document.getElementById('quiz-streak-pill');
         var scoreEl      = document.getElementById('quiz-score-pill');
-        var dayStreakEl  = document.getElementById('quiz-day-streak');
         var stageEl      = document.getElementById('quiz-stage');
         var resultEl     = document.getElementById('quiz-result-card');
         var qEl          = document.getElementById('quiz-question');
         var optsEl       = document.getElementById('quiz-options');
         var fbEl         = document.getElementById('quiz-feedback');
         var nextBtn      = document.getElementById('quiz-next-btn');
-        var restartBtn   = document.getElementById('quiz-restart-btn');
-        var playAgainBtn = document.getElementById('quiz-play-again-btn');
+        var nextDeckBtn  = document.getElementById('quiz-next-deck-btn');
+        var resNextBtn   = document.getElementById('quiz-result-next-btn');
+        var resLbBtn     = document.getElementById('quiz-result-lb-btn');
         var shareBtn     = document.getElementById('quiz-share-btn');
         var nextDecksEl  = document.getElementById('quiz-next-decks-grid');
+        var nextDecksWrap= document.getElementById('quiz-next-decks');
         var completeEyeEl= document.getElementById('quiz-complete-eyebrow');
+
+        var lbFab        = document.getElementById('quiz-lb-fab');
+        var lbFabBadge   = document.getElementById('quiz-lb-fab-badge');
+        var lbModal      = document.getElementById('quiz-lb-modal');
+        var lbClose      = document.getElementById('quiz-lb-close');
+        var lbListEl     = document.getElementById('quiz-lb-list');
+        var lbMeEl       = document.getElementById('quiz-lb-me');
+        var lbCountEl    = document.getElementById('quiz-lb-count');
+        var xmasTimerEl  = document.getElementById('quiz-xmas-timer');
+
+        var nameModal    = document.getElementById('quiz-name-modal');
+        var nameClose    = document.getElementById('quiz-name-close');
+        var nameSkip     = document.getElementById('quiz-name-skip');
+        var nameInput    = document.getElementById('quiz-username-input');
+        var emailInput   = document.getElementById('quiz-email-input');
+        var nameError    = document.getElementById('quiz-name-error');
+        var nameSubmit   = document.getElementById('quiz-name-submit');
+        var playerChip   = document.getElementById('quiz-player-chip');
+        var playerChipTxt= document.getElementById('quiz-player-chip-text');
+
+        function readCookie(name) {
+            try {
+                var m = document.cookie.match(new RegExp('(?:^|; )' + name.replace(/([.$?*|{}()[\]\\/+^])/g, '\\$1') + '=([^;]*)'));
+                return m ? decodeURIComponent(m[1]) : '';
+            } catch (e) { return ''; }
+        }
+
+        function writeCookie(name, val, days) {
+            try {
+                var exp = new Date(Date.now() + days * 86400000).toUTCString();
+                var sec = (window.location && window.location.protocol === 'https:') ? '; Secure' : '';
+                document.cookie = name + '=' + encodeURIComponent(val) + '; expires=' + exp + '; path=/; SameSite=Lax' + sec;
+            } catch (e) {}
+        }
+
+        function t2tReadStore(key) {
+            var v = '';
+            try { v = localStorage.getItem(key) || ''; } catch (e) {}
+            if (!v) {
+                v = readCookie(key);
+                if (v) { try { localStorage.setItem(key, v); } catch (e) {} }
+            }
+            return v;
+        }
+
+        function t2tWriteStore(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+            writeCookie(key, val, 365);
+        }
+
+        function readJsonStore(key, fallback) {
+            try {
+                var raw = t2tReadStore(key);
+                if (!raw) return fallback;
+                var parsed = JSON.parse(raw);
+                return parsed || fallback;
+            } catch (e) { return fallback; }
+        }
+
+        function getPlayerToken() {
+            var t = t2tReadStore(TOKEN_KEY);
+            if (t && t.length >= 12) return t;
+            try {
+                var arr = new Uint8Array(16);
+                if (window.crypto && window.crypto.getRandomValues) {
+                    window.crypto.getRandomValues(arr);
+                } else {
+                    for (var i = 0; i < arr.length; i++) arr[i] = Math.floor(Math.random() * 256);
+                }
+                t = Array.prototype.map.call(arr, function(b) {
+                    return ('0' + b.toString(16)).slice(-2);
+                }).join('');
+                t2tWriteStore(TOKEN_KEY, t);
+                return t;
+            } catch (e) {
+                return 'guest_' + String(Date.now());
+            }
+        }
+
+        function getSavedUsername() { return t2tReadStore(USER_KEY); }
+        function getSavedEmail() { return t2tReadStore(EMAIL_KEY); }
+
+        function setSavedProfile(u, email) {
+            if (u) {
+                t2tWriteStore(USER_KEY, u);
+                try { sessionStorage.removeItem(SKIP_KEY); } catch (e) {}
+            }
+            if (email !== undefined && email !== null && email !== '') {
+                t2tWriteStore(EMAIL_KEY, email);
+            }
+            updatePlayerChip(u);
+        }
+
+        function updatePlayerChip(u) {
+            if (!playerChipTxt) return;
+            playerChipTxt.textContent = u ? ('@' + u) : 'Set Fan Name';
+            if (playerChip) playerChip.classList.toggle('has-name', !!u);
+        }
+
+        function getCompletedDecks() {
+            var arr = readJsonStore(DONE_DECKS_KEY, []);
+            return Array.isArray(arr) ? arr : [];
+        }
+
+        function addCompletedDeck(deckId) {
+            var arr = getCompletedDecks();
+            if (arr.indexOf(deckId) === -1) {
+                arr.push(deckId);
+                t2tWriteStore(DONE_DECKS_KEY, JSON.stringify(arr));
+            }
+            syncTabStates();
+        }
+
+        function mergeServerProgress(me) {
+            if (!me) return;
+            if (Array.isArray(me.completedDecks) && me.completedDecks.length > 0) {
+                var arr = getCompletedDecks();
+                var changed = false;
+                me.completedDecks.forEach(function(d) {
+                    if (arr.indexOf(d) === -1) { arr.push(d); changed = true; }
+                });
+                if (changed) t2tWriteStore(DONE_DECKS_KEY, JSON.stringify(arr));
+            }
+            syncTabStates();
+        }
+
+        function getSolvedMap() {
+            var obj = readJsonStore(SOLVED_MAP_KEY, {});
+            return (obj && typeof obj === 'object' && !Array.isArray(obj)) ? obj : {};
+        }
+
+        function saveLocalSolve(qid, isCorrect) {
+            var map = getSolvedMap();
+            if (!(qid in map)) {
+                map[qid] = isCorrect ? 1 : 0;
+                t2tWriteStore(SOLVED_MAP_KEY, JSON.stringify(map));
+            }
+        }
+
+        function getSolvedItemsArray() {
+            var map = getSolvedMap();
+            return Object.keys(map).map(function(id) { return { id: id, correct: map[id] ? 1 : 0 }; });
+        }
+
+        function getNextUncompletedDeck(excludeDeck) {
+            var done = getCompletedDecks();
+            var idx = DECK_ORDER.indexOf(excludeDeck || currentDeck);
+            for (var step = 1; step <= DECK_ORDER.length; step++) {
+                var cand = DECK_ORDER[(idx + step) % DECK_ORDER.length];
+                if (done.indexOf(cand) === -1) return cand;
+            }
+            return null;
+        }
+
+        function getDeckMeta(id) {
+            for (var i = 0; i < DECK_META.length; i++) {
+                if (DECK_META[i].id === id) return DECK_META[i];
+            }
+            return DECK_META[0];
+        }
+
+        function syncTabStates() {
+            var tabs = document.querySelectorAll('#quiz-hub-tabs a[data-quiz-deck]');
+            var done = getCompletedDecks();
+            tabs.forEach(function(tab) {
+                var d = tab.getAttribute('data-quiz-deck');
+                var isDone = done.indexOf(d) !== -1;
+                tab.classList.toggle('is-completed', isDone);
+                if (isDone) {
+                    tab.setAttribute('aria-disabled', 'true');
+                    tab.setAttribute('title', 'Already completed');
+                    if (!tab.querySelector('.quiz-tab-done')) {
+                        var sp = document.createElement('span');
+                        sp.className = 'quiz-tab-done';
+                        sp.textContent = ' ✓';
+                        tab.appendChild(sp);
+                    }
+                }
+            });
+        }
 
         function trackEvent(name, label) {
             if (typeof window.gtag === 'function') {
@@ -289,52 +546,271 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             }
         }
 
-        function todayKey() {
-            var d = new Date();
-            var m = String(d.getMonth() + 1).padStart(2, '0');
-            var day = String(d.getDate()).padStart(2, '0');
-            return d.getFullYear() + '-' + m + '-' + day;
+        function openModalAnimated(el) {
+            if (!el) return;
+            el.hidden = false;
+            el.setAttribute('aria-hidden', 'false');
+            document.body.classList.add('quiz-modal-open');
+            requestAnimationFrame(function() {
+                requestAnimationFrame(function() {
+                    el.classList.add('is-open');
+                });
+            });
         }
 
-        function updateDayStreakDisplay(completedToday) {
-            if (!dayStreakEl) return;
+        function closeModalAnimated(el, onDone) {
+            if (!el || el.hidden) {
+                if (onDone) onDone();
+                return;
+            }
+            el.classList.remove('is-open');
+            el.setAttribute('aria-hidden', 'true');
+            setTimeout(function() {
+                el.hidden = true;
+                if ((!nameModal || nameModal.hidden) && (!lbModal || lbModal.hidden)) {
+                    document.body.classList.remove('quiz-modal-open');
+                }
+                if (onDone) onDone();
+            }, 260);
+        }
+
+        function openNameModal(prefill) {
+            if (!nameModal) return;
+            if (nameError) { nameError.hidden = true; nameError.textContent = ''; }
+            if (nameInput) nameInput.value = prefill !== undefined ? prefill : getSavedUsername();
+            if (emailInput) emailInput.value = getSavedEmail();
+            openModalAnimated(nameModal);
+            setTimeout(function() { if (nameInput) nameInput.focus(); }, 220);
+        }
+
+        function closeNameModal(markSkipped, onDone) {
+            if (markSkipped && !getSavedUsername()) {
+                try { sessionStorage.setItem(SKIP_KEY, '1'); } catch (e) {}
+            }
+            closeModalAnimated(nameModal, onDone);
+        }
+
+        function updateXmasCountdown() {
+            if (!xmasTimerEl) return;
+            var target = new Date('2026-12-26T00:00:00+05:30').getTime();
+            var diff = target - Date.now();
+            if (diff <= 0) {
+                xmasTimerEl.textContent = 'Event Ended — Winners Soon!';
+                return;
+            }
+            var d = Math.floor(diff / 86400000);
+            var h = Math.floor((diff % 86400000) / 3600000);
+            var m = Math.floor((diff % 3600000) / 60000);
+            var s = Math.floor((diff % 60000) / 1000);
+            xmasTimerEl.textContent =
+                String(d).padStart(2, '0') + 'd : ' +
+                String(h).padStart(2, '0') + 'h : ' +
+                String(m).padStart(2, '0') + 'm : ' +
+                String(s).padStart(2, '0') + 's';
+        }
+
+        function initLeaderboardAdsOnce() {
+            if (lbAdsInitialized || !lbModal || lbModal.hidden) return;
+            if (lbModal.offsetWidth <= 0) return;
+            lbAdsInitialized = true;
             try {
-                var raw = localStorage.getItem(DAY_STREAK_KEY);
-                var data = raw ? JSON.parse(raw) : { count: 0, last: '' };
-                var t = todayKey();
-                if (completedToday && data.last !== t) {
-                    var y = new Date();
-                    y.setDate(y.getDate() - 1);
-                    var yKey = y.getFullYear() + '-' + String(y.getMonth() + 1).padStart(2, '0') + '-' + String(y.getDate()).padStart(2, '0');
-                    data.count = (data.last === yKey) ? (data.count + 1) : 1;
-                    data.last = t;
-                    localStorage.setItem(DAY_STREAK_KEY, JSON.stringify(data));
-                }
-                if (data.count >= 1) {
-                    dayStreakEl.textContent = data.count + '-Day Streak';
-                    dayStreakEl.hidden = false;
-                }
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
+                (window.adsbygoogle = window.adsbygoogle || []).push({});
             } catch (e) {}
         }
 
-        function getSeenIds() {
-            try {
-                var raw = localStorage.getItem(SEEN_KEY);
-                var arr = raw ? JSON.parse(raw) : [];
-                return Array.isArray(arr) ? arr : [];
-            } catch (e) { return []; }
+        function updateFabSummary(payload) {
+            if (!lbFabBadge || !payload) return;
+            if (payload.me && payload.myRank) {
+                lbFabBadge.textContent = '#' + payload.myRank + ' • ' + payload.me.solved + ' solved';
+            } else if (payload.totalPlayers > 0) {
+                lbFabBadge.textContent = 'Top 10 (' + payload.totalPlayers + ')';
+            } else {
+                lbFabBadge.textContent = 'Top 10';
+            }
         }
 
-        function markSeen(id) {
-            if (!id) return;
-            try {
-                var seen = getSeenIds();
-                if (seen.indexOf(id) === -1) {
-                    seen.push(id);
-                    if (seen.length > 52) seen = seen.slice(seen.length - 52);
-                    localStorage.setItem(SEEN_KEY, JSON.stringify(seen));
+        function renderLeaderboardData(payload) {
+            updateFabSummary(payload);
+            if (!lbListEl || !lbMeEl) return;
+
+            if (lbCountEl) {
+                var tp = payload.totalPlayers || 0;
+                lbCountEl.textContent = tp === 1 ? 'Top 10 • 1 Ranked Fan' : ('Top 10 • ' + tp + ' Ranked Fans');
+            }
+
+            lbMeEl.innerHTML = '';
+            var me = payload.me;
+            var savedName = getSavedUsername();
+            var localCount = getSolvedItemsArray().length;
+
+            if (me) {
+                mergeServerProgress(me);
+                var left = document.createElement('div');
+                left.className = 'quiz-lb-me-info';
+                var title = document.createElement('strong');
+                title.textContent = 'Your Rank: #' + payload.myRank + ' (@' + me.username + ')';
+                var sub = document.createElement('span');
+                sub.textContent = me.solved + '/' + TOTAL_ALL_QS + ' solved • ' + me.accuracy + '% acc' + (me.hasEmail ? ' • Email saved' : '');
+                left.appendChild(title);
+                left.appendChild(sub);
+
+                var editBtn = document.createElement('button');
+                editBtn.type = 'button';
+                editBtn.className = 'quiz-lb-edit-btn';
+                editBtn.textContent = 'Edit Profile';
+                editBtn.addEventListener('click', function() {
+                    closeLeaderboard(function() {
+                        openNameModal(me.username);
+                    });
+                });
+                lbMeEl.appendChild(left);
+                lbMeEl.appendChild(editBtn);
+            } else {
+                var gLeft = document.createElement('div');
+                gLeft.className = 'quiz-lb-me-info';
+                var gTitle = document.createElement('strong');
+                gTitle.textContent = savedName ? ('@' + savedName) : 'Playing as Guest';
+                var gSub = document.createElement('span');
+                gSub.textContent = localCount > 0
+                    ? (localCount + ' solved locally — set your name to enter Top 10!')
+                    : 'Set your fan name to join the Christmas Top 10!';
+                gLeft.appendChild(gTitle);
+                gLeft.appendChild(gSub);
+
+                var joinBtn = document.createElement('button');
+                joinBtn.type = 'button';
+                joinBtn.className = 'ed-btn-primary quiz-lb-join-btn';
+                joinBtn.textContent = 'Set Name';
+                joinBtn.addEventListener('click', function() {
+                    closeLeaderboard(function() {
+                        openNameModal('');
+                    });
+                });
+                lbMeEl.appendChild(gLeft);
+                lbMeEl.appendChild(joinBtn);
+            }
+
+            lbListEl.innerHTML = '';
+            var rows = Array.isArray(payload.leaderboard) ? payload.leaderboard.slice(0, 10) : [];
+            if (rows.length === 0) {
+                var empty = document.createElement('div');
+                empty.className = 'quiz-lb-empty';
+                empty.textContent = 'No rankings yet! Be the first fan in the Top 10 Christmas Leaderboard.';
+                lbListEl.appendChild(empty);
+                return;
+            }
+
+            rows.forEach(function(r) {
+                var row = document.createElement('div');
+                row.className = 'quiz-lb-row' + (r.isMe ? ' is-me' : '') + (r.rank <= 3 ? (' is-top-' + r.rank) : '');
+
+                var rankBadge = document.createElement('span');
+                rankBadge.className = 'quiz-lb-rank';
+                rankBadge.textContent = '#' + r.rank;
+
+                var userCol = document.createElement('div');
+                userCol.className = 'quiz-lb-user';
+                var uName = document.createElement('strong');
+                uName.textContent = r.username + (r.isMe ? ' (You)' : '');
+                var uMeta = document.createElement('span');
+                uMeta.textContent = r.correct + ' right (' + r.accuracy + '%)' + (r.bestStreak >= 3 ? (' • ' + r.bestStreak + ' streak') : '');
+                userCol.appendChild(uName);
+                userCol.appendChild(uMeta);
+
+                var scoreCol = document.createElement('div');
+                scoreCol.className = 'quiz-lb-score';
+                var sNum = document.createElement('strong');
+                sNum.textContent = String(r.solved);
+                var sLbl = document.createElement('span');
+                sLbl.textContent = 'solved';
+                scoreCol.appendChild(sNum);
+                scoreCol.appendChild(sLbl);
+
+                row.appendChild(rankBadge);
+                row.appendChild(userCol);
+                row.appendChild(scoreCol);
+                lbListEl.appendChild(row);
+            });
+        }
+
+        function fetchLeaderboard(openAfter) {
+            var tok = getPlayerToken();
+            fetch(LB_API + '?action=list&token=' + encodeURIComponent(tok), { cache: 'no-store' })
+                .then(function(r) { return r.json(); })
+                .then(function(data) {
+                    if (data && data.ok) {
+                        if (data.me && data.me.username) {
+                            setSavedProfile(data.me.username, null);
+                        }
+                        renderLeaderboardData(data);
+                    }
+                })
+                .catch(function() {
+                    if (openAfter && lbListEl) {
+                        lbListEl.innerHTML = '<div class="quiz-lb-empty">Could not load leaderboard right now.</div>';
+                    }
+                });
+        }
+
+        function openLeaderboard() {
+            if (!lbModal) return;
+            updateXmasCountdown();
+            if (!xmasInterval) {
+                xmasInterval = setInterval(updateXmasCountdown, 1000);
+            }
+            openModalAnimated(lbModal);
+            fetchLeaderboard(true);
+            setTimeout(initLeaderboardAdsOnce, 220);
+            trackEvent('quiz_leaderboard_open', getSavedUsername() || 'guest');
+        }
+
+        function closeLeaderboard(onDone) {
+            closeModalAnimated(lbModal, onDone);
+        }
+
+        function recordSolveToServer(qid, isCorrect, completedDeckName, curStreak) {
+            saveLocalSolve(qid, isCorrect);
+            var uname = getSavedUsername();
+            if (!uname) {
+                var cnt = getSolvedItemsArray().length;
+                if (lbFabBadge && cnt > 0) lbFabBadge.textContent = cnt + ' solved';
+                return;
+            }
+            fetch(LB_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'record',
+                    token: getPlayerToken(),
+                    questionId: qid,
+                    correct: isCorrect ? 1 : 0,
+                    completedDeck: completedDeckName || '',
+                    streak: curStreak
+                })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data && data.ok) {
+                    renderLeaderboardData(data);
+                } else if (data && data.code === 'NOT_REGISTERED') {
+                    fetch(LB_API, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            action: 'register',
+                            username: uname,
+                            email: getSavedEmail(),
+                            token: getPlayerToken(),
+                            solvedItems: getSolvedItemsArray(),
+                            completedDecks: getCompletedDecks()
+                        })
+                    }).then(function(r2) { return r2.json(); }).then(function(d2) {
+                        if (d2 && d2.ok) renderLeaderboardData(d2);
+                    });
                 }
-            } catch (e) {}
+            })
+            .catch(function() {});
         }
 
         function fisherYates(arr) {
@@ -348,52 +824,90 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             return copy;
         }
 
-        function seededRandom(seedStr) {
-            var h = 2166136261;
-            for (var i = 0; i < seedStr.length; i++) {
-                h ^= seedStr.charCodeAt(i);
-                h = Math.imul(h, 16777619);
-            }
-            return function() {
-                h += 0x6D2B79F5;
-                var t = Math.imul(h ^ (h >>> 15), 1 | h);
-                t ^= t + Math.imul(t ^ (t >>> 7), 61 | t);
-                return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-            };
-        }
+        var deckQuestions = [];
 
-        function pickUnseenFirst(pool, take) {
-            var seen = getSeenIds();
-            var unseen = [];
-            var old = [];
-            pool.forEach(function(item) {
-                if (seen.indexOf(item.id) === -1) unseen.push(item);
-                else old.push(item);
+        function renderRemainingDecksGrid() {
+            if (!nextDecksEl || !nextDecksWrap) return;
+            nextDecksEl.innerHTML = '';
+            var done = getCompletedDecks();
+            var openList = DECK_META.filter(function(d) { return done.indexOf(d.id) === -1; });
+            if (openList.length === 0) {
+                nextDecksWrap.hidden = true;
+                return;
+            }
+            nextDecksWrap.hidden = false;
+            openList.slice(0, 3).forEach(function(d) {
+                var a = document.createElement('a');
+                a.href = bp + '/quiz?deck=' + encodeURIComponent(d.id);
+                a.className = 'quiz-next-deck-card';
+                var st = document.createElement('strong');
+                st.textContent = d.title;
+                var sp = document.createElement('span');
+                sp.textContent = d.sub;
+                var go = document.createElement('em');
+                go.textContent = 'Start Quiz →';
+                a.appendChild(st);
+                a.appendChild(sp);
+                a.appendChild(go);
+                nextDecksEl.appendChild(a);
             });
-            var combined = fisherYates(unseen).concat(fisherYates(old));
-            return combined.slice(0, take);
         }
 
-        function buildRandomRound(deckName) {
-            var allPool = [].concat(DECKS.kdrama2026, DECKS.revenge, DECKS.classics, DECKS.kpop, DECKS.hard);
-            var selected = [];
-            if (deckName === 'daily') {
-                var rng = seededRandom('t2t-' + todayKey());
-                var copy = allPool.slice();
-                for (var i = copy.length - 1; i > 0; i--) {
-                    var j = Math.floor(rng() * (i + 1));
-                    var tmp = copy[i];
-                    copy[i] = copy[j];
-                    copy[j] = tmp;
-                }
-                selected = copy.slice(0, 5);
-            } else if (deckName === 'mixed') {
-                selected = pickUnseenFirst(allPool, 10);
+        function showDeckCompletedScreen(alreadyDone) {
+            stageEl.hidden = true;
+            resultEl.hidden = false;
+            nextBtn.hidden = true;
+            if (nextDeckBtn) nextDeckBtn.hidden = true;
+
+            var total = deckQuestions.length || (DECKS[currentDeck] ? DECKS[currentDeck].length : 5);
+            meterEl.style.width = '100%';
+            progressEl.textContent = alreadyDone ? 'Category Already Completed' : ('Completed ' + total + ' Questions');
+            topicTagEl.textContent = getDeckMeta(currentDeck).title;
+
+            var done = getCompletedDecks();
+            var nextId = getNextUncompletedDeck(currentDeck);
+            var totalSolved = getSolvedItemsArray().length;
+
+            if (alreadyDone) {
+                document.getElementById('quiz-final-score').textContent = '✓';
+                document.getElementById('quiz-final-pct').textContent = 'Done';
+                completeEyeEl.textContent = 'No Repeats Allowed';
+                document.getElementById('quiz-final-rank').textContent = getDeckMeta(currentDeck).title + ' Completed!';
+                document.getElementById('quiz-final-summary').textContent = nextId
+                    ? 'You already completed this category. Jump straight to your next open quiz below!'
+                    : 'Amazing! You finished all 6 quiz categories (55 unique questions). Check your Top 10 Christmas rank!';
             } else {
-                var raw = DECKS[deckName] || DECKS.kdrama2026;
-                selected = pickUnseenFirst(raw, Math.min(8, raw.length));
+                var pct = Math.round((score / total) * 100);
+                document.getElementById('quiz-final-score').textContent = score + '/' + total;
+                document.getElementById('quiz-final-pct').textContent = pct + '%';
+                completeEyeEl.textContent = 'All 6 Categories Completed!';
+                document.getElementById('quiz-final-rank').textContent = '55/55 Christmas Quiz Complete!';
+                document.getElementById('quiz-final-summary').textContent = 'You cleared every single category! Check your rank in the Top 10 Christmas Leaderboard for our social shoutout.';
             }
-            return selected.map(function(item) {
+
+            document.getElementById('quiz-res-streak').textContent = String(bestStreak);
+            document.getElementById('quiz-res-total-solved').textContent = totalSolved + '/' + TOTAL_ALL_QS;
+            document.getElementById('quiz-res-cats-done').textContent = done.length + '/' + DECK_ORDER.length;
+
+            if (resNextBtn) {
+                if (nextId) {
+                    var nm = getDeckMeta(nextId);
+                    resNextBtn.href = bp + '/quiz?deck=' + encodeURIComponent(nextId);
+                    resNextBtn.textContent = 'Next Quiz: ' + nm.title + ' →';
+                    resNextBtn.hidden = false;
+                } else {
+                    resNextBtn.hidden = true;
+                }
+            }
+            renderRemainingDecksGrid();
+        }
+
+        function startDeck(name) {
+            currentDeck = DECKS[name] ? name : 'quick';
+            syncTabStates();
+
+            var raw = DECKS[currentDeck] || DECKS.quick;
+            deckQuestions = raw.map(function(item) {
                 var pairs = item.o.map(function(txt, i) { return { txt: txt, correct: i === item.a }; });
                 return {
                     id: item.id,
@@ -404,38 +918,12 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                     link: item.link || ''
                 };
             });
-        }
 
-        function renderNextDeckCards() {
-            if (!nextDecksEl) return;
-            nextDecksEl.innerHTML = '';
-            var candidates = DECK_META.filter(function(d) { return d.id !== currentDeck; });
-            var picks = fisherYates(candidates).slice(0, 3);
-            picks.forEach(function(d) {
-                var a = document.createElement('a');
-                a.href = bp + '/quiz?deck=' + encodeURIComponent(d.id);
-                a.className = 'quiz-next-deck-card';
-                var st = document.createElement('strong');
-                st.textContent = d.title;
-                var sp = document.createElement('span');
-                sp.textContent = d.sub;
-                var go = document.createElement('em');
-                go.textContent = 'Play Now →';
-                a.appendChild(st);
-                a.appendChild(sp);
-                a.appendChild(go);
-                a.addEventListener('click', function() {
-                    trackEvent('quiz_next_deck_click', d.id);
-                });
-                nextDecksEl.appendChild(a);
-            });
-        }
+            if (getCompletedDecks().indexOf(currentDeck) !== -1) {
+                showDeckCompletedScreen(true);
+                return;
+            }
 
-        var deckQuestions = [];
-
-        function startDeck(name) {
-            currentDeck = name;
-            deckQuestions = buildRandomRound(name);
             qIndex = 0;
             score = 0;
             streak = 0;
@@ -444,61 +932,10 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             stageEl.hidden = false;
             resultEl.hidden = true;
             streakEl.hidden = true;
-            if (shareBtn) shareBtn.textContent = 'Copy Shareable Score';
-            updateDayStreakDisplay(false);
-            trackEvent('quiz_start', name);
+            if (nextDeckBtn) nextDeckBtn.hidden = true;
+            if (shareBtn) shareBtn.textContent = 'Share Score';
+            trackEvent('quiz_start', currentDeck);
             renderQuestion();
-        }
-
-        function showResults() {
-            stageEl.hidden = true;
-            resultEl.hidden = false;
-            nextBtn.hidden = true;
-            meterEl.style.width = '100%';
-            progressEl.textContent = 'Completed ' + deckQuestions.length + ' Questions';
-
-            var total = deckQuestions.length || 1;
-            var pct = Math.round((score / total) * 100);
-            var rank = 'Hallyu Rookie — Time for a K-Drama Binge!';
-            var summary = 'Every great fan starts somewhere—pick another category below or explore our Top 10 guides!';
-            if (pct >= 90) {
-                rank = 'Baeksang Grand Daesang Winner!';
-                summary = 'Flawless instincts! Try another theme below to defend your streak.';
-            } else if (pct >= 70) {
-                rank = 'Main Lead Energy!';
-                summary = 'Impressive knowledge—one more category round could push your record to 100%.';
-            } else if (pct >= 50) {
-                rank = 'Certified Binge-Watcher!';
-                summary = 'Solid run! Play another category deck below—you get unseen questions first.';
-            }
-
-            var prevBest = 0, played = 0;
-            try {
-                prevBest = parseInt(localStorage.getItem(BEST_KEY) || '0', 10) || 0;
-                played = (parseInt(localStorage.getItem(PLAYED_KEY) || '0', 10) || 0) + 1;
-                if (pct > prevBest) {
-                    prevBest = pct;
-                    localStorage.setItem(BEST_KEY, String(prevBest));
-                }
-                localStorage.setItem(PLAYED_KEY, String(played));
-            } catch (e) {}
-
-            updateDayStreakDisplay(true);
-            if (completeEyeEl) {
-                completeEyeEl.textContent = (currentDeck === 'daily') ? ('Daily Sprint Complete • ' + todayKey()) : 'Quiz Complete';
-            }
-
-            document.getElementById('quiz-final-score').textContent = score + '/' + total;
-            document.getElementById('quiz-final-pct').textContent = pct + '%';
-            document.getElementById('quiz-final-rank').textContent = rank;
-            document.getElementById('quiz-final-summary').textContent = summary;
-            document.getElementById('quiz-res-streak').textContent = String(bestStreak);
-            document.getElementById('quiz-res-best').textContent = prevBest + '%';
-            document.getElementById('quiz-res-played').textContent = String(played);
-            topicTagEl.textContent = 'Final Result';
-            renderNextDeckCards();
-
-            trackEvent('quiz_complete', currentDeck + ':' + score + '/' + total);
         }
 
         function renderQuestion() {
@@ -506,10 +943,11 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             fbEl.hidden = true;
             fbEl.innerHTML = '';
             nextBtn.hidden = true;
+            if (nextDeckBtn) nextDeckBtn.hidden = true;
             optsEl.innerHTML = '';
 
             if (qIndex >= deckQuestions.length) {
-                showResults();
+                showDeckCompletedScreen(false);
                 return;
             }
 
@@ -540,7 +978,6 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 btn.addEventListener('click', function() {
                     if (answered) return;
                     answered = true;
-                    markSeen(item.id);
                     var allBtns = optsEl.querySelectorAll('button');
                     allBtns.forEach(function(b, bi) {
                         b.disabled = true;
@@ -565,44 +1002,212 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                     scoreEl.textContent = 'Score: ' + score + ' / ' + total;
                     meterEl.style.width = Math.round(((qIndex + 1) / total) * 100) + '%';
 
+                    var isLastQ = (qIndex + 1 >= total);
+                    var doneDeck = '';
+                    if (isLastQ) {
+                        doneDeck = currentDeck;
+                        addCompletedDeck(currentDeck);
+                        trackEvent('quiz_complete', currentDeck + ':' + score + '/' + total);
+                    }
+                    recordSolveToServer(item.id, opt.correct, doneDeck, streak);
+
                     var extra = item.link ? ' <a href="' + bp + item.link + '">Read guide &rarr;</a>' : '';
                     fbEl.innerHTML = (opt.correct ? '<strong>Correct!</strong> ' : '<strong>Not quite!</strong> ') + item.note + extra;
                     fbEl.hidden = false;
-                    nextBtn.textContent = (qIndex + 1 < total) ? 'Next Question →' : 'See Final Score →';
-                    nextBtn.hidden = false;
+
+                    if (!isLastQ) {
+                        nextBtn.textContent = 'Next Question →';
+                        nextBtn.hidden = false;
+                    } else {
+                        var nextId = getNextUncompletedDeck(currentDeck);
+                        if (nextId && nextDeckBtn) {
+                            var nm = getDeckMeta(nextId);
+                            nextDeckBtn.href = bp + '/quiz?deck=' + encodeURIComponent(nextId);
+                            nextDeckBtn.textContent = 'Next Quiz: ' + nm.title + ' →';
+                            nextDeckBtn.hidden = false;
+                        } else {
+                            nextBtn.textContent = 'Complete All 6 Quizzes →';
+                            nextBtn.hidden = false;
+                        }
+                    }
                 });
                 optsEl.appendChild(btn);
             });
         }
 
+        // Prevent clicking already-completed tabs
+        document.querySelectorAll('#quiz-hub-tabs a[data-quiz-deck]').forEach(function(tab) {
+            tab.addEventListener('click', function(e) {
+                var d = tab.getAttribute('data-quiz-deck');
+                if (getCompletedDecks().indexOf(d) !== -1) {
+                    e.preventDefault();
+                }
+            });
+        });
+
         nextBtn.addEventListener('click', function() {
             qIndex++;
             renderQuestion();
         });
-        restartBtn.addEventListener('click', function() {
-            startDeck(currentDeck);
-        });
-        if (playAgainBtn) {
-            playAgainBtn.addEventListener('click', function() {
-                startDeck(currentDeck);
-            });
+
+        if (resLbBtn) {
+            resLbBtn.addEventListener('click', function() { openLeaderboard(); });
         }
+
         if (shareBtn) {
             shareBtn.addEventListener('click', function() {
-                var total = deckQuestions.length || 1;
-                var pct = Math.round((score / total) * 100);
-                var msg = 'I scored ' + score + '/' + total + ' (' + pct + '%) on the Top2Ten Asia K-Drama & K-Pop Quiz! Try today\'s sprint: https://www.top2tenasia.xyz/quiz?deck=daily';
+                var totalSolved = getSolvedItemsArray().length;
+                var msg = 'I have solved ' + totalSolved + '/' + TOTAL_ALL_QS + ' questions in the Top2Ten Asia Christmas K-Drama & K-Pop Quiz! Join the Top 10: https://www.top2tenasia.xyz/quiz';
                 if (navigator.clipboard && navigator.clipboard.writeText) {
                     navigator.clipboard.writeText(msg).then(function() {
                         shareBtn.textContent = 'Copied! ✓';
-                        setTimeout(function() { shareBtn.textContent = 'Copy Shareable Score'; }, 2400);
+                        setTimeout(function() { shareBtn.textContent = 'Share Score'; }, 2400);
                     });
                 } else {
                     window.prompt('Copy your score to share:', msg);
                 }
             });
         }
+
+        if (playerChip) {
+            playerChip.addEventListener('click', function(e) {
+                e.preventDefault();
+                openNameModal();
+            });
+        }
+        if (lbFab) {
+            lbFab.addEventListener('click', function(e) {
+                e.preventDefault();
+                openLeaderboard();
+            });
+        }
+        if (lbClose) {
+            lbClose.addEventListener('click', function() { closeLeaderboard(); });
+        }
+        if (lbModal) {
+            lbModal.addEventListener('click', function(e) {
+                if (e.target === lbModal) closeLeaderboard();
+            });
+        }
+        if (nameClose) {
+            nameClose.addEventListener('click', function() { closeNameModal(true); });
+        }
+        if (nameSkip) {
+            nameSkip.addEventListener('click', function() { closeNameModal(true); });
+        }
+        if (nameModal) {
+            nameModal.addEventListener('click', function(e) {
+                if (e.target === nameModal) closeNameModal(true);
+            });
+        }
+        document.addEventListener('keydown', function(e) {
+            if (e.key === 'Escape') {
+                if (nameModal && !nameModal.hidden) closeNameModal(true);
+                if (lbModal && !lbModal.hidden) closeLeaderboard();
+            }
+        });
+
+        function submitUsernameChoice() {
+            var rawName = nameInput ? nameInput.value.trim() : '';
+            var rawEmail = emailInput ? emailInput.value.trim() : '';
+            if (!rawName) {
+                if (nameError) {
+                    nameError.textContent = 'Please enter a username (2–20 characters).';
+                    nameError.hidden = false;
+                }
+                if (nameInput) nameInput.focus();
+                return;
+            }
+            if (rawEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+                if (nameError) {
+                    nameError.textContent = 'Please enter a valid email address (or leave it empty).';
+                    nameError.hidden = false;
+                }
+                if (emailInput) emailInput.focus();
+                return;
+            }
+            if (nameSubmit) {
+                nameSubmit.disabled = true;
+                nameSubmit.textContent = 'Checking...';
+            }
+            if (nameError) nameError.hidden = true;
+
+            fetch(LB_API, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                    action: 'register',
+                    username: rawName,
+                    email: rawEmail,
+                    token: getPlayerToken(),
+                    solvedItems: getSolvedItemsArray(),
+                    completedDecks: getCompletedDecks()
+                })
+            })
+            .then(function(r) { return r.json(); })
+            .then(function(data) {
+                if (data && data.ok) {
+                    setSavedProfile(data.username || rawName, rawEmail);
+                    renderLeaderboardData(data);
+                    closeNameModal(false);
+                    trackEvent('quiz_username_saved', data.username || rawName);
+                } else {
+                    if (nameError) {
+                        nameError.textContent = (data && data.message) ? data.message : 'That username already exists! Try another one.';
+                        nameError.hidden = false;
+                    }
+                    if (nameInput) nameInput.focus();
+                }
+            })
+            .catch(function() {
+                if (nameError) {
+                    nameError.textContent = 'Could not check username right now. Try again.';
+                    nameError.hidden = false;
+                }
+            })
+            .finally(function() {
+                if (nameSubmit) {
+                    nameSubmit.disabled = false;
+                    nameSubmit.textContent = 'Save & Play';
+                }
+            });
+        }
+
+        if (nameSubmit) {
+            nameSubmit.addEventListener('click', function(e) {
+                e.preventDefault();
+                submitUsernameChoice();
+            });
+        }
+        if (nameInput) {
+            nameInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    if (emailInput) emailInput.focus();
+                    else submitUsernameChoice();
+                }
+            });
+        }
+        if (emailInput) {
+            emailInput.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    submitUsernameChoice();
+                }
+            });
+        }
+
         startDeck(INITIAL_DECK);
+        updatePlayerChip(getSavedUsername());
+        fetchLeaderboard(false);
+
+        var hasSkipped = false;
+        try { hasSkipped = sessionStorage.getItem(SKIP_KEY) === '1'; } catch (e) {}
+        if (!getSavedUsername() && !hasSkipped) {
+            setTimeout(function() {
+                if (!getSavedUsername() && (!nameModal || nameModal.hidden)) openNameModal('');
+            }, 850);
+        }
     })();
     </script>
     <script src="<?php echo htmlspecialchars($bp); ?>/article/assets/js/jquery.min.js" defer></script>

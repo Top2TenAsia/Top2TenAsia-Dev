@@ -255,9 +255,9 @@ $page_desc  = 'Top2Ten Asia covers Korean dramas, Top 10 watchlists, 2026–2027
                 </div>
 
                 <?php
-                $quiz_promo_deck  = 'daily';
-                $quiz_promo_title = 'Challenge Yourself: Today&rsquo;s 5-Question K-Drama Sprint';
-                $quiz_promo_desc  = 'Pick a category below—2026 Hits, Revenge Thrillers, Classics, or K-Pop Idols—with 64+ unseen-first questions.';
+                $quiz_promo_deck  = 'quick';
+                $quiz_promo_title = 'Christmas K-Drama Quiz: Start With Quick Quiz (5 Qs)';
+                $quiz_promo_desc  = 'Clear all 6 categories (55 unique questions) to rank in the Top 10 Christmas Leaderboard for our social shoutout!';
                 include __DIR__ . '/includes/quiz-promo-box.php';
                 ?>
 

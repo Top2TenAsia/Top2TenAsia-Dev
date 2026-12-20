@@ -1,0 +1,8 @@
+# Private production database credentials (never commit to Git)
+includes/db-config.php
+.env
+
+# Local IDE / OS artifacts
+.DS_Store
+Thumbs.db
+*.tmp
