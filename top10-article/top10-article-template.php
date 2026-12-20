@@ -24,7 +24,7 @@ $related_items = t2t_related_articles($canonical, 'K-Drama Top 10 List', [$year,
     <title><?php echo htmlspecialchars($title); ?> [Highly Recommended]</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261232" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="<?php echo htmlspecialchars($title); ?>" />
     <meta property="og:type" content="article" />

@@ -10,7 +10,7 @@
     <title>Top 10 Most Followed K-Drama Actresses On Instagram</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="article/assets/css/main.css?v=20261232" />
     <!-- Open Graph Tags for Social Media -->
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Top 10 Most Followed K-Drama Actresses On Instagram">

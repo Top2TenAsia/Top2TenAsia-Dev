@@ -18,7 +18,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <title>October 2026 Korean Dramas: Full List, Release Dates, Cast & Where to Watch</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261232" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="14 New K-Dramas Releasing in October 2026 You Can't Miss 🔥" />
     <meta property="og:type" content="article" />

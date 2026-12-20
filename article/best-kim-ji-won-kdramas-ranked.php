@@ -16,7 +16,7 @@ $og_img = site_url('/article/assets/articleImage/kim-ji-won-dramas/queen-of-tear
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Complete ranking of the 12 best Kim Ji-won K-dramas—from Queen of Tears, My Liberation Notes, and Doctor X (2026) to Fight for My Way, Descendants of the Sun, Hidden Identity, and The Heirs." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="12 Best Kim Ji-won K-Dramas Ranked: From Queen of Tears to Doctor X" />

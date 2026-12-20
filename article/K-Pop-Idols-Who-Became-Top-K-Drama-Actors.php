@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="From trending star Park Jin-young (GOT7) and Lee Jun-ho (2PM) to Im Si-wan, Park Hyung-sik, D.O. (EXO), Cha Eun-woo, Rowoon, and V (BTS)—explore 15 idol-turned-actors with their birth dates, ages, group debuts, K-dramas, and career journeys." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"

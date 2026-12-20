@@ -16,7 +16,7 @@ $og_img = site_url('/article/assets/top-10-list/best-2026/can-this-love-be-trans
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Explore the 15 best Korean dramas of 2026 ranked—from Can This Love Be Translated?, 100 Days of Deception, and The Remarried Empress to Agent Kim Reactivated (Manager Kim), Boyfriend on Demand, The Art of Sarah, Doctor X, and Bloodhounds 2." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Top 15 Best Korean Dramas of 2026 Ranked: Biggest Hits &amp; Must-Watch Series" />

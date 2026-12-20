@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="Joo Hyun Young is in talks to join Park Min Young and Yook Sungjae in a new romance K-drama. Casting, plot, release date, and platform are not yet confirmed—read the latest updates and what fans can expect." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <!-- Website Name -->
     <meta property="og:site_name" content="Top2Ten Asia" />
     <!-- Post Title -->

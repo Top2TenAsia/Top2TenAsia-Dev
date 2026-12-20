@@ -16,7 +16,7 @@ $og_img = site_url('/article/assets/articleImage/revenge-kdramas/the-glory-2022.
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Craving intense payback after The Glory? Discover the 12 best revenge K-dramas—from Taxi Driver, Marry My Husband, and Vincenzo to My Name and Reborn Rich." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="12 Best Revenge K-Dramas Like The Glory (Satisfying Payback &amp; Plot Twists)" />

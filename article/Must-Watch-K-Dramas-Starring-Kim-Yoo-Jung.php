@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="Discover the 7 best and highest-rated Kim Yoo Jung K-dramas on IMDb and MyDramaList—from 100 Days of Deception (2026) and Dear X (2025) to My Demon, Love in the Moonlight, and Moon Embracing the Sun—complete with plots, ratings, and fan reviews." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"

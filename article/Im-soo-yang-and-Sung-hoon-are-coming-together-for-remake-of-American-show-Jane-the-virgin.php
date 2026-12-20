@@ -7,7 +7,7 @@
 		<title>Im soo hyang and Sung hoon are coming together for remake of American show “Jane the virgin”</title>
 		<meta charset="utf-8" />
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
-		<link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+		<link rel="stylesheet" href="assets/css/main.css?v=20261232" />
 		<!-- Website Name -->
 		<meta property="og:site_name" content="Top2Ten Asia"/>
 		<!-- Post Title -->

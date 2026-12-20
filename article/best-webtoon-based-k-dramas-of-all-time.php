@@ -19,7 +19,7 @@ $og_img = site_url('/article/assets/articleImage/webtoon-2027/cover-upcoming-web
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Discover the 15 best webtoon-based K-dramas of all time—from Moving, Business Proposal, and Weak Hero Class 1 to True Beauty, All of Us Are Dead, and Taxi Driver—with ratings and streaming platforms." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="15 Best Webtoon-Based K-Dramas Ever Made (And Where to Stream Them)" />

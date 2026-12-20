@@ -64,6 +64,13 @@ $sb_req_norm = strtolower(preg_replace('#\.php$#i', '', trim((string) parse_url(
         </ul>
     </section>
 
+    <section class="ed-sidebar-quiz">
+        <span class="ed-eyebrow">60-Second Fan Challenge</span>
+        <h3>Daily K-Drama Quiz</h3>
+        <p>5 fresh questions today + 64-question archive across 2026 hits, The Glory &amp; K-pop idols.</p>
+        <a href="<?php echo htmlspecialchars($sb_bp . '/quiz?deck=daily'); ?>" class="t2t-quiz-promo-btn ed-sidebar-quiz-btn">Play Daily Sprint &rarr;</a>
+    </section>
+
     <section class="ed-sidebar-about">
         <div class="ed-sidebar-about-top">
             <img src="<?php echo htmlspecialchars($sb_bp); ?>/assets/top2ten-cat-icon.png" alt="Top2Ten Asia" width="38" height="38" />

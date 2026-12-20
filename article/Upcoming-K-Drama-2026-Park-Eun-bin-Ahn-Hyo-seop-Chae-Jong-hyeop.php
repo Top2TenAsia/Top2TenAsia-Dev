@@ -11,7 +11,7 @@ require_once __DIR__ . '/../includes/config.php';
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content="Park Eun-bin in sageuk Dog Flowers in the Palace, Ahn Hyo-seop in JTBC Final Table cooking drama, Chae Jong-hyeop in KBS2 Unnamed Lamp. Cast, plot, release dates & more for 2026 K-dramas." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="Upcoming K-Drama Projects 2026: Park Eun-bin, Ahn Hyo-seop, Chae Jong-hyeop" />
     <meta property="og:type" content="article" />

@@ -15,7 +15,7 @@ require_once __DIR__ . '/includes/config.php';
     <title><?php echo htmlspecialchars($top10_title); ?> [Highly Recommended]</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261232" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="<?php echo htmlspecialchars($top10_title); ?>" />
     <meta property="og:type" content="article" />

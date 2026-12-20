@@ -81,7 +81,7 @@ $page_desc  = 'Top2Ten Asia covers Korean dramas, Top 10 watchlists, 2026–2027
     <meta property="og:url" content="<?php echo htmlspecialchars(site_url('/')); ?>" />
     <meta property="og:image" content="<?php echo htmlspecialchars(site_url('/assets/top2ten-brand-og.jpg')); ?>" />
     <meta property="og:description" content="<?php echo htmlspecialchars($page_desc); ?>" />
-    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars($bp); ?>/article/assets/css/main.css?v=20261232" />
     <link rel="apple-touch-icon" sizes="180x180" href="<?php echo htmlspecialchars($bp); ?>/assets/apple-touch-icon.png" />
     <link rel="icon" type="image/png" sizes="32x32" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-32x32.png" />
     <link rel="icon" type="image/png" sizes="16x16" href="<?php echo htmlspecialchars($bp); ?>/assets/favicon-16x16.png" />
@@ -253,6 +253,13 @@ $page_desc  = 'Top2Ten Asia covers Korean dramas, Top 10 watchlists, 2026–2027
                     <?php endif; ?>
                 <?php endforeach; ?>
                 </div>
+
+                <?php
+                $quiz_promo_deck  = 'daily';
+                $quiz_promo_title = 'Challenge Yourself: Today&rsquo;s 5-Question K-Drama Sprint';
+                $quiz_promo_desc  = 'Pick a category below—2026 Hits, Revenge Thrillers, Classics, or K-Pop Idols—with 64+ unseen-first questions.';
+                include __DIR__ . '/includes/quiz-promo-box.php';
+                ?>
 
                 <?php include __DIR__ . '/includes/newsletter-box.php'; ?>
 

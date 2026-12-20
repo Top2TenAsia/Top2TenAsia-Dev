@@ -16,7 +16,7 @@ if (session_status() === PHP_SESSION_NONE) {
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="Complete guide to 9 upcoming webtoon and web-novel K-dramas of 2027: Solo Leveling, Romance 101, White Scandal, I Wanna Be You, Iseop's Romance, Flowers Are Bait, A Casual Lie, My Reason to Die, and High School Queen — cast, plot, airing dates, and episode counts." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title"

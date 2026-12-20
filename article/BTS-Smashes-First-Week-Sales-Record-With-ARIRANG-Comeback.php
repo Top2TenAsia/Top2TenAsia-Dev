@@ -7,7 +7,7 @@
     <title>BTS Makes Record-Breaking Comeback with &quot;ARIRANG,&quot; Sells Nearly 4 Million Copies on Day One</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="BTS Makes Record-Breaking Comeback with ARIRANG, Sells Nearly 4 Million Copies on Day One" />

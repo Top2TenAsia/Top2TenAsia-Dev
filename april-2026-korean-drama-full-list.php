@@ -15,7 +15,7 @@ require_once __DIR__ . '/includes/config.php';
     <title>April 2026 Korean Dramas: Full List, Release Dates, Cast & Must-Watch Shows</title>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo base_path(); ?>/article/assets/css/main.css?v=20261232" />
     <meta property="og:site_name" content="Top2Ten Asia" />
     <meta property="og:title" content="7 New K-Dramas Releasing in April 2026 You Can't Miss 🔥" />
     <meta property="og:type" content="article" />

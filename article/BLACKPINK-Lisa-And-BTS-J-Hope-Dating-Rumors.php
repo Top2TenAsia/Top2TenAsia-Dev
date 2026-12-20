@@ -10,7 +10,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description"
         content="BLACKPINK's Lisa and BTS's J-Hope (Hobi) have sparked viral dating speculation following Lisa's appearance at BTS's ARIRANG concert in Thailand. Here is everything behind the viral photo, fan theories, and ARMY and BLINK reactions." />
-    <link rel="stylesheet" href="assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="assets/css/main.css?v=20261232" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" />
     <!-- Website Name -->
     <meta property="og:site_name" content="Top2Ten Asia" />

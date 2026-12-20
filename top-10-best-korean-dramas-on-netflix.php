@@ -54,7 +54,7 @@ have top 10 k-dramas aired on Netflix.">
     }
     </script>
 <?php require_once __DIR__ . '/includes/config.php'; ?>
-    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261231" />
+    <link rel="stylesheet" href="<?php echo htmlspecialchars(rtrim(base_path(), '/')); ?>/article/assets/css/main.css?v=20261232" />
 </head>
 <body class="is-preload legacy-page">
 
