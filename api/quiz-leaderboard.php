@@ -1,10 +1,12 @@
 <?php
 /**
- * Quiz Leaderboard API (Hostinger MySQL primary + automatic local JSON fallback).
+ * High-Efficiency Quiz Leaderboard API (Hostinger MySQL primary + local JSON fallback).
  *
- * - Validates unique fan usernames + optional private email for Christmas Top 10 outreach.
- * - Enforces per-question deduplication so solved counts cannot be inflated by repeats.
- * - Returns Top 10 rankings publicly while keeping emails and token hashes private.
+ * Load & Concurrency Optimizations:
+ *  - Zero DDL queries on normal requests (auto-creates tables only on SQLSTATE 42S02).
+ *  - 10-second micro-cache for the public Top 10 + player count snapshot.
+ *  - Batch solve endpoint (`action=record_batch`) with atomic incremental counters (no COUNT/SUM scans).
+ *  - Optional `lite=1` flag skips Top 10 query during mid-round saves.
  */
 
 declare(strict_types=1);
@@ -14,7 +16,8 @@ require_once dirname(__DIR__) . '/includes/db.php';
 header('Content-Type: application/json; charset=utf-8');
 header('Cache-Control: no-store, no-cache, must-revalidate');
 
-$storePath = dirname(__DIR__) . '/article/JSON/QuizLeaderboard.json';
+$storePath     = dirname(__DIR__) . '/article/JSON/QuizLeaderboard.json';
+$topCachePath  = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 't2t_quiz_top10_cache.json';
 
 function t2t_lb_valid_decks(): array {
     return ['quick', 'kdrama2026', 'revenge', 'classics', 'kpop', 'hard'];
@@ -41,83 +44,10 @@ function t2t_lb_clean_token(string $tok): string {
     return strlen($tok) >= 12 ? substr($tok, 0, 64) : '';
 }
 
-function t2t_lb_read_json(string $path): array {
-    if (!is_file($path)) {
-        return [];
+function t2t_lb_invalidate_top_cache(string $cachePath): void {
+    if (is_file($cachePath)) {
+        @unlink($cachePath);
     }
-    $raw = @file_get_contents($path);
-    if ($raw === false || $raw === '') {
-        return [];
-    }
-    $decoded = json_decode($raw, true);
-    return is_array($decoded) ? $decoded : [];
-}
-
-function t2t_lb_sort_json(array $players): array {
-    $list = array_values($players);
-    usort($list, static function (array $a, array $b): int {
-        $sa = (int) ($a['solved'] ?? 0);
-        $sb = (int) ($b['solved'] ?? 0);
-        if ($sa !== $sb) {
-            return $sb <=> $sa;
-        }
-        $ca = (int) ($a['correct'] ?? 0);
-        $cb = (int) ($b['correct'] ?? 0);
-        if ($ca !== $cb) {
-            return $cb <=> $ca;
-        }
-        $ba = (int) ($a['bestStreak'] ?? 0);
-        $bb = (int) ($b['bestStreak'] ?? 0);
-        if ($ba !== $bb) {
-            return $bb <=> $ba;
-        }
-        return ((int) ($a['updatedAt'] ?? 0)) <=> ((int) ($b['updatedAt'] ?? 0));
-    });
-    return $list;
-}
-
-function t2t_lb_json_payload(array $players, string $tokenHash = ''): array {
-    $sorted = t2t_lb_sort_json($players);
-    $top    = [];
-    $myRank = null;
-    $me     = null;
-
-    foreach ($sorted as $idx => $p) {
-        $rank   = $idx + 1;
-        $solved = (int) ($p['solved'] ?? 0);
-        $corr   = (int) ($p['correct'] ?? 0);
-        $acc    = $solved > 0 ? (int) round(($corr / $solved) * 100) : 0;
-        $isMe   = ($tokenHash !== '' && isset($p['tokenHash']) && hash_equals((string) $p['tokenHash'], $tokenHash));
-
-        $row = [
-            'rank'       => $rank,
-            'username'   => (string) ($p['username'] ?? 'Player'),
-            'solved'     => $solved,
-            'correct'    => $corr,
-            'accuracy'   => $acc,
-            'bestStreak' => (int) ($p['bestStreak'] ?? 0),
-            'isMe'       => $isMe,
-        ];
-
-        if ($isMe) {
-            $myRank = $rank;
-            $me     = $row;
-            $me['hasEmail']       = !empty($p['email']);
-            $me['completedDecks'] = array_values((array) ($p['completedDecks'] ?? []));
-            $me['solvedIds']      = array_values((array) ($p['solvedIds'] ?? []));
-        }
-        if ($idx < 10) {
-            $top[] = $row;
-        }
-    }
-
-    return [
-        'ok'           => true,
-        'totalPlayers' => count($sorted),
-        'leaderboard'  => $top,
-        'myRank'       => $myRank,
-        'me'           => $me,
-    ];
 }
 
 function t2t_lb_ensure_tables(PDO $pdo): void {
@@ -157,9 +87,18 @@ function t2t_lb_ensure_tables(PDO $pdo): void {
     ");
 }
 
-function t2t_lb_mysql_payload(PDO $pdo, string $tokenHash = ''): array {
-    $totalPlayers = (int) $pdo->query("SELECT COUNT(*) FROM `quiz_players`")->fetchColumn();
+function t2t_lb_mysql_top_snapshot(PDO $pdo, string $cachePath): array {
+    if (is_file($cachePath) && (time() - (int) @filemtime($cachePath)) < 10) {
+        $raw = @file_get_contents($cachePath);
+        if ($raw !== false) {
+            $cached = json_decode($raw, true);
+            if (is_array($cached) && isset($cached['leaderboard'])) {
+                return $cached;
+            }
+        }
+    }
 
+    $totalPlayers = (int) $pdo->query("SELECT COUNT(*) FROM `quiz_players`")->fetchColumn();
     $topStmt = $pdo->query("
         SELECT `username`, `solved_count`, `correct_count`, `best_streak`, `token_hash`
         FROM `quiz_players`
@@ -173,115 +112,204 @@ function t2t_lb_mysql_payload(PDO $pdo, string $tokenHash = ''): array {
         $rankCounter++;
         $solved = (int) $r['solved_count'];
         $corr   = (int) $r['correct_count'];
-        $acc    = $solved > 0 ? (int) round(($corr / $solved) * 100) : 0;
-        $isMe   = ($tokenHash !== '' && hash_equals((string) $r['token_hash'], $tokenHash));
         $top[]  = [
             'rank'       => $rankCounter,
             'username'   => (string) $r['username'],
             'solved'     => $solved,
             'correct'    => $corr,
-            'accuracy'   => $acc,
+            'accuracy'   => $solved > 0 ? (int) round(($corr / $solved) * 100) : 0,
             'bestStreak' => (int) $r['best_streak'],
-            'isMe'       => $isMe,
+            'th'         => (string) $r['token_hash'],
         ];
     }
 
-    $myRank = null;
-    $me     = null;
-    if ($tokenHash !== '') {
-        $meStmt = $pdo->prepare("
-            SELECT `id`, `username`, `email`, `solved_count`, `correct_count`, `best_streak`, `completed_decks`, `updated_at`
-            FROM `quiz_players`
-            WHERE `token_hash` = :th
-            LIMIT 1
-        ");
-        $meStmt->execute([':th' => $tokenHash]);
-        $p = $meStmt->fetch();
-        if ($p) {
-            $s = (int) $p['solved_count'];
-            $c = (int) $p['correct_count'];
-            $b = (int) $p['best_streak'];
-            $u = (int) $p['updated_at'];
+    $snap = ['totalPlayers' => $totalPlayers, 'leaderboard' => $top];
+    @file_put_contents($cachePath, json_encode($snap), LOCK_EX);
+    return $snap;
+}
 
-            $rankStmt = $pdo->prepare("
-                SELECT 1 + COUNT(*) FROM `quiz_players`
-                WHERE (`solved_count` > :s1)
-                   OR (`solved_count` = :s2 AND `correct_count` > :c1)
-                   OR (`solved_count` = :s3 AND `correct_count` = :c2 AND `best_streak` > :b1)
-                   OR (`solved_count` = :s4 AND `correct_count` = :c3 AND `best_streak` = :b2 AND `updated_at` < :u1)
-            ");
-            $rankStmt->execute([
-                ':s1' => $s, ':s2' => $s, ':c1' => $c,
-                ':s3' => $s, ':c2' => $c, ':b1' => $b,
-                ':s4' => $s, ':c3' => $c, ':b2' => $b, ':u1' => $u,
-            ]);
-            $myRank = (int) $rankStmt->fetchColumn();
+function t2t_lb_mysql_me(PDO $pdo, string $tokenHash): array {
+    if ($tokenHash === '') {
+        return [null, null];
+    }
 
-            $qStmt = $pdo->prepare("SELECT `question_id` FROM `quiz_solves` WHERE `player_id` = :pid");
-            $qStmt->execute([':pid' => (int) $p['id']]);
-            $qIds = array_column($qStmt->fetchAll(), 'question_id');
+    $meStmt = $pdo->prepare("
+        SELECT `username`, `email`, `solved_count`, `correct_count`, `best_streak`, `completed_decks`, `updated_at`
+        FROM `quiz_players`
+        WHERE `token_hash` = :th
+        LIMIT 1
+    ");
+    $meStmt->execute([':th' => $tokenHash]);
+    $p = $meStmt->fetch();
+    if (!$p) {
+        return [null, null];
+    }
 
-            $doneDecks = $p['completed_decks'] ? json_decode((string) $p['completed_decks'], true) : [];
-            if (!is_array($doneDecks)) {
-                $doneDecks = [];
-            }
+    $s = (int) $p['solved_count'];
+    $c = (int) $p['correct_count'];
+    $b = (int) $p['best_streak'];
+    $u = (int) $p['updated_at'];
 
-            $me = [
-                'rank'           => $myRank,
-                'username'       => (string) $p['username'],
-                'solved'         => $s,
-                'correct'        => $c,
-                'accuracy'       => $s > 0 ? (int) round(($c / $s) * 100) : 0,
-                'bestStreak'     => $b,
-                'isMe'           => true,
-                'hasEmail'       => !empty($p['email']),
-                'completedDecks' => array_values($doneDecks),
-                'solvedIds'      => array_values($qIds),
-            ];
-        }
+    $rankStmt = $pdo->prepare("
+        SELECT 1 + COUNT(*) FROM `quiz_players`
+        WHERE (`solved_count` > :s1)
+           OR (`solved_count` = :s2 AND `correct_count` > :c1)
+           OR (`solved_count` = :s3 AND `correct_count` = :c2 AND `best_streak` > :b1)
+           OR (`solved_count` = :s4 AND `correct_count` = :c3 AND `best_streak` = :b2 AND `updated_at` < :u1)
+    ");
+    $rankStmt->execute([
+        ':s1' => $s, ':s2' => $s, ':c1' => $c,
+        ':s3' => $s, ':c2' => $c, ':b1' => $b,
+        ':s4' => $s, ':c3' => $c, ':b2' => $b, ':u1' => $u,
+    ]);
+    $myRank = (int) $rankStmt->fetchColumn();
+
+    $doneDecks = $p['completed_decks'] ? json_decode((string) $p['completed_decks'], true) : [];
+    if (!is_array($doneDecks)) {
+        $doneDecks = [];
+    }
+
+    $me = [
+        'rank'           => $myRank,
+        'username'       => (string) $p['username'],
+        'solved'         => $s,
+        'correct'        => $c,
+        'accuracy'       => $s > 0 ? (int) round(($c / $s) * 100) : 0,
+        'bestStreak'     => $b,
+        'isMe'           => true,
+        'hasEmail'       => !empty($p['email']),
+        'completedDecks' => array_values($doneDecks),
+    ];
+    return [$myRank, $me];
+}
+
+function t2t_lb_mysql_payload(PDO $pdo, string $tokenHash, string $cachePath, bool $lite = false): array {
+    [$myRank, $me] = t2t_lb_mysql_me($pdo, $tokenHash);
+    if ($lite) {
+        return ['ok' => true, 'myRank' => $myRank, 'me' => $me];
+    }
+
+    $snap = t2t_lb_mysql_top_snapshot($pdo, $cachePath);
+    $publicTop = [];
+    foreach ($snap['leaderboard'] as $row) {
+        $isMe = ($tokenHash !== '' && isset($row['th']) && hash_equals((string) $row['th'], $tokenHash));
+        unset($row['th']);
+        $row['isMe'] = $isMe;
+        $publicTop[] = $row;
     }
 
     return [
         'ok'           => true,
-        'totalPlayers' => $totalPlayers,
+        'engine'       => 'mysql',
+        'totalPlayers' => (int) ($snap['totalPlayers'] ?? 0),
+        'leaderboard'  => $publicTop,
+        'myRank'       => $myRank,
+        'me'           => $me,
+    ];
+}
+
+// JSON fallback helpers
+function t2t_lb_read_json(string $path): array {
+    if (!is_file($path)) {
+        return [];
+    }
+    $raw = @file_get_contents($path);
+    $decoded = ($raw !== false && $raw !== '') ? json_decode($raw, true) : [];
+    return is_array($decoded) ? $decoded : [];
+}
+
+function t2t_lb_json_payload(array $players, string $tokenHash = '', bool $lite = false): array {
+    $list = array_values($players);
+    usort($list, static function (array $a, array $b): int {
+        $sa = (int) ($a['solved'] ?? 0);
+        $sb = (int) ($b['solved'] ?? 0);
+        if ($sa !== $sb) return $sb <=> $sa;
+        $ca = (int) ($a['correct'] ?? 0);
+        $cb = (int) ($b['correct'] ?? 0);
+        if ($ca !== $cb) return $cb <=> $ca;
+        $ba = (int) ($a['bestStreak'] ?? 0);
+        $bb = (int) ($b['bestStreak'] ?? 0);
+        if ($ba !== $bb) return $bb <=> $ba;
+        return ((int) ($a['updatedAt'] ?? 0)) <=> ((int) ($b['updatedAt'] ?? 0));
+    });
+
+    $top = [];
+    $myRank = null;
+    $me = null;
+    foreach ($list as $idx => $p) {
+        $rank   = $idx + 1;
+        $solved = (int) ($p['solved'] ?? 0);
+        $corr   = (int) ($p['correct'] ?? 0);
+        $isMe   = ($tokenHash !== '' && isset($p['tokenHash']) && hash_equals((string) $p['tokenHash'], $tokenHash));
+        $row = [
+            'rank'       => $rank,
+            'username'   => (string) ($p['username'] ?? 'Player'),
+            'solved'     => $solved,
+            'correct'    => $corr,
+            'accuracy'   => $solved > 0 ? (int) round(($corr / $solved) * 100) : 0,
+            'bestStreak' => (int) ($p['bestStreak'] ?? 0),
+            'isMe'       => $isMe,
+        ];
+        if ($isMe) {
+            $myRank = $rank;
+            $me = $row;
+            $me['hasEmail']       = !empty($p['email']);
+            $me['completedDecks'] = array_values((array) ($p['completedDecks'] ?? []));
+        }
+        if (!$lite && $idx < 10) {
+            $top[] = $row;
+        }
+    }
+
+    if ($lite) {
+        return ['ok' => true, 'myRank' => $myRank, 'me' => $me];
+    }
+    return [
+        'ok'           => true,
+        'engine'       => 'json',
+        'totalPlayers' => count($list),
         'leaderboard'  => $top,
         'myRank'       => $myRank,
         'me'           => $me,
     ];
 }
 
-// Parse JSON body if sent as application/json
+// Parse request body cleanly (supports fetch JSON + navigator.sendBeacon text/plain JSON)
 $input = $_POST;
-$ct = $_SERVER['CONTENT_TYPE'] ?? '';
-if (stripos($ct, 'application/json') !== false) {
-    $rawBody = file_get_contents('php://input');
-    $parsed = $rawBody ? json_decode($rawBody, true) : null;
-    if (is_array($parsed)) {
-        $input = array_merge($input, $parsed);
+$rawBody = file_get_contents('php://input');
+if ($rawBody !== false && $rawBody !== '') {
+    $trimmed = ltrim($rawBody);
+    if ($trimmed !== '' && ($trimmed[0] === '{' || $trimmed[0] === '[')) {
+        $parsed = json_decode($rawBody, true);
+        if (is_array($parsed)) {
+            $input = array_merge($input, $parsed);
+        }
     }
 }
 
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 $action = trim((string) ($input['action'] ?? ($_GET['action'] ?? 'list')));
+$isLite = !empty($input['lite']) || !empty($_GET['lite']);
 
 $pdo = t2t_get_pdo();
-if ($pdo !== null) {
-    try {
-        t2t_lb_ensure_tables($pdo);
-    } catch (Throwable $e) {
-        $pdo = null;
-    }
-}
 
 if ($method === 'GET' || $action === 'list') {
     $tok = t2t_lb_clean_token((string) ($_GET['token'] ?? ($input['token'] ?? '')));
     $tokHash = $tok !== '' ? hash('sha256', $tok) : '';
 
     if ($pdo !== null) {
-        echo json_encode(t2t_lb_mysql_payload($pdo, $tokHash));
+        try {
+            echo json_encode(t2t_lb_mysql_payload($pdo, $tokHash, $topCachePath, $isLite));
+        } catch (PDOException $e) {
+            if ($e->getCode() === '42S02') {
+                t2t_lb_ensure_tables($pdo);
+                echo json_encode(t2t_lb_mysql_payload($pdo, $tokHash, $topCachePath, $isLite));
+            } else {
+                echo json_encode(t2t_lb_json_payload(t2t_lb_read_json($storePath), $tokHash, $isLite));
+            }
+        }
     } else {
-        $players = t2t_lb_read_json($storePath);
-        echo json_encode(t2t_lb_json_payload($players, $tokHash));
+        echo json_encode(t2t_lb_json_payload(t2t_lb_read_json($storePath), $tokHash, $isLite));
     }
     exit;
 }
@@ -300,66 +328,66 @@ if ($token === '') {
 }
 $tokenHash = hash('sha256', $token);
 
+// Normalize solve items from both single `record` and `record_batch` / `register`
+$incomingItems = [];
+if (is_array($input['solvedItems'] ?? null)) {
+    $incomingItems = array_slice($input['solvedItems'], 0, 55);
+} elseif (!empty($input['questionId'])) {
+    $incomingItems[] = [
+        'id'      => (string) $input['questionId'],
+        'correct' => !empty($input['correct']) ? 1 : 0,
+    ];
+}
+
+$incomingDecks = [];
+if (is_array($input['completedDecks'] ?? null)) {
+    $incomingDecks = $input['completedDecks'];
+}
+if (!empty($input['completedDeck'])) {
+    $incomingDecks[] = (string) $input['completedDeck'];
+}
+
 // =============================================================================
 // MYSQL PRODUCTION PATH
 // =============================================================================
 if ($pdo !== null) {
     $now = time();
 
-    if ($action === 'register') {
-        $username = t2t_lb_clean_username((string) ($input['username'] ?? ''));
-        $email    = trim((string) ($input['email'] ?? ''));
+    $runMysql = static function () use ($pdo, $action, $input, $tokenHash, $incomingItems, $incomingDecks, $now, $topCachePath, $isLite): array {
+        if ($action === 'register') {
+            $username = t2t_lb_clean_username((string) ($input['username'] ?? ''));
+            $email    = trim((string) ($input['email'] ?? ''));
 
-        if (!t2t_lb_valid_username($username)) {
-            echo json_encode([
-                'ok'      => false,
-                'code'    => 'INVALID_USERNAME',
-                'message' => 'Use 2–20 letters, numbers, spaces, underscores, or dots.',
-            ]);
-            exit;
-        }
-        if ($email !== '' && (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
-            echo json_encode([
-                'ok'      => false,
-                'code'    => 'INVALID_EMAIL',
-                'message' => 'Please enter a valid email address (or leave it blank).',
-            ]);
-            exit;
-        }
+            if (!t2t_lb_valid_username($username)) {
+                return ['ok' => false, 'code' => 'INVALID_USERNAME', 'message' => 'Use 2–20 letters, numbers, spaces, underscores, or dots.'];
+            }
+            if ($email !== '' && (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
+                return ['ok' => false, 'code' => 'INVALID_EMAIL', 'message' => 'Please enter a valid email address (or leave it blank).'];
+            }
 
-        $key = strtolower($username);
-        $guestItems = is_array($input['solvedItems'] ?? null) ? $input['solvedItems'] : [];
-        $guestDecks = is_array($input['completedDecks'] ?? null) ? $input['completedDecks'] : [];
-
-        try {
+            $key = strtolower($username);
             $pdo->beginTransaction();
 
-            $chkName = $pdo->prepare("SELECT `id`, `token_hash` FROM `quiz_players` WHERE `username_key` = :uk LIMIT 1 FOR UPDATE");
+            $chkName = $pdo->prepare("SELECT `token_hash` FROM `quiz_players` WHERE `username_key` = :uk LIMIT 1 FOR UPDATE");
             $chkName->execute([':uk' => $key]);
             $owner = $chkName->fetch();
 
             if ($owner && !hash_equals((string) $owner['token_hash'], $tokenHash)) {
                 $pdo->rollBack();
-                echo json_encode([
-                    'ok'      => false,
-                    'code'    => 'USERNAME_EXISTS',
-                    'message' => 'That username already exists! Please pick another fan name.',
-                ]);
-                exit;
+                return ['ok' => false, 'code' => 'USERNAME_EXISTS', 'message' => 'That username already exists! Please pick another fan name.'];
             }
 
-            $chkTok = $pdo->prepare("SELECT `id`, `email`, `completed_decks`, `best_streak` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
+            $chkTok = $pdo->prepare("SELECT `id`, `email`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
             $chkTok->execute([':th' => $tokenHash]);
             $existing = $chkTok->fetch();
 
+            $doneDecks = [];
             if ($existing) {
-                $playerId = (int) $existing['id'];
-                $newEmail = ($email !== '') ? $email : (string) $existing['email'];
-                $doneDecks = $existing['completed_decks'] ? json_decode((string) $existing['completed_decks'], true) : [];
-                if (!is_array($doneDecks)) {
-                    $doneDecks = [];
-                }
-                foreach ($guestDecks as $gd) {
+                $playerId  = (int) $existing['id'];
+                $newEmail  = ($email !== '') ? $email : (string) $existing['email'];
+                $prevDecks = $existing['completed_decks'] ? json_decode((string) $existing['completed_decks'], true) : [];
+                $doneDecks = is_array($prevDecks) ? $prevDecks : [];
+                foreach ($incomingDecks as $gd) {
                     $gdStr = trim((string) $gd);
                     if (in_array($gdStr, t2t_lb_valid_decks(), true) && !in_array($gdStr, $doneDecks, true)) {
                         $doneDecks[] = $gdStr;
@@ -371,19 +399,14 @@ if ($pdo !== null) {
                     WHERE `id` = :id
                 ");
                 $upStmt->execute([
-                    ':uk' => $key,
-                    ':u'  => $username,
-                    ':em' => $newEmail,
-                    ':cd' => json_encode(array_values($doneDecks)),
-                    ':ts' => $now,
-                    ':id' => $playerId,
+                    ':uk' => $key, ':u' => $username, ':em' => $newEmail,
+                    ':cd' => json_encode(array_values($doneDecks)), ':ts' => $now, ':id' => $playerId,
                 ]);
             } else {
-                $cleanDecks = [];
-                foreach ($guestDecks as $gd) {
+                foreach ($incomingDecks as $gd) {
                     $gdStr = trim((string) $gd);
-                    if (in_array($gdStr, t2t_lb_valid_decks(), true) && !in_array($gdStr, $cleanDecks, true)) {
-                        $cleanDecks[] = $gdStr;
+                    if (in_array($gdStr, t2t_lb_valid_decks(), true) && !in_array($gdStr, $doneDecks, true)) {
+                        $doneDecks[] = $gdStr;
                     }
                 }
                 $insStmt = $pdo->prepare("
@@ -392,70 +415,48 @@ if ($pdo !== null) {
                     VALUES (:uk, :u, :em, :th, 0, 0, 0, :cd, :ca, :ua)
                 ");
                 $insStmt->execute([
-                    ':uk' => $key,
-                    ':u'  => $username,
-                    ':em' => $email,
-                    ':th' => $tokenHash,
-                    ':cd' => json_encode($cleanDecks),
-                    ':ca' => $now,
-                    ':ua' => $now,
+                    ':uk' => $key, ':u' => $username, ':em' => $email, ':th' => $tokenHash,
+                    ':cd' => json_encode($doneDecks), ':ca' => $now, ':ua' => $now,
                 ]);
                 $playerId = (int) $pdo->lastInsertId();
             }
 
-            if (!empty($guestItems)) {
-                $insSolve = $pdo->prepare("
-                    INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`)
-                    VALUES (:pid, :qid, :ic, :sa)
-                ");
-                foreach ($guestItems as $gi) {
-                    if (!is_array($gi)) {
-                        continue;
-                    }
+            if (!empty($incomingItems)) {
+                $insSolve = $pdo->prepare("INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`) VALUES (:pid, :qid, :ic, :sa)");
+                $newS = 0;
+                $newC = 0;
+                foreach ($incomingItems as $gi) {
+                    if (!is_array($gi)) continue;
                     $qid = trim((string) ($gi['id'] ?? ''));
-                    if (t2t_lb_is_valid_qid($qid)) {
-                        $insSolve->execute([
-                            ':pid' => $playerId,
-                            ':qid' => $qid,
-                            ':ic'  => !empty($gi['correct']) ? 1 : 0,
-                            ':sa'  => $now,
-                        ]);
+                    if (!t2t_lb_is_valid_qid($qid)) continue;
+                    $ic = !empty($gi['correct']) ? 1 : 0;
+                    $insSolve->execute([':pid' => $playerId, ':qid' => $qid, ':ic' => $ic, ':sa' => $now]);
+                    if ($insSolve->rowCount() > 0) {
+                        $newS++;
+                        $newC += $ic;
                     }
                 }
-                $totStmt = $pdo->prepare("SELECT COUNT(*) AS sc, COALESCE(SUM(`is_correct`), 0) AS cc FROM `quiz_solves` WHERE `player_id` = :pid");
-                $totStmt->execute([':pid' => $playerId]);
-                $tots = $totStmt->fetch();
-                $updCnt = $pdo->prepare("UPDATE `quiz_players` SET `solved_count` = :sc, `correct_count` = :cc, `updated_at` = :ts WHERE `id` = :id");
-                $updCnt->execute([
-                    ':sc' => (int) ($tots['sc'] ?? 0),
-                    ':cc' => (int) ($tots['cc'] ?? 0),
-                    ':ts' => $now,
-                    ':id' => $playerId,
-                ]);
+                if ($newS > 0) {
+                    $updCnt = $pdo->prepare("
+                        UPDATE `quiz_players`
+                        SET `solved_count` = LEAST(55, `solved_count` + :ds),
+                            `correct_count` = LEAST(55, `correct_count` + :dc),
+                            `updated_at` = :ts
+                        WHERE `id` = :id
+                    ");
+                    $updCnt->execute([':ds' => $newS, ':dc' => $newC, ':ts' => $now, ':id' => $playerId]);
+                }
             }
 
             $pdo->commit();
-            $payload = t2t_lb_mysql_payload($pdo, $tokenHash);
+            t2t_lb_invalidate_top_cache($topCachePath);
+            $payload = t2t_lb_mysql_payload($pdo, $tokenHash, $topCachePath, $isLite);
             $payload['username'] = $username;
-            echo json_encode($payload);
-            exit;
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            http_response_code(500);
-            echo json_encode(['ok' => false, 'code' => 'DB_ERROR', 'message' => 'Could not save player profile. Please try again.']);
-            exit;
+            return $payload;
         }
-    }
 
-    if ($action === 'record') {
-        $qid           = trim((string) ($input['questionId'] ?? ''));
-        $completedDeck = trim((string) ($input['completedDeck'] ?? ''));
-        $isCorrect     = !empty($input['correct']) ? 1 : 0;
-        $streak        = max(0, min(55, (int) ($input['streak'] ?? 0)));
-
-        try {
+        if ($action === 'record' || $action === 'record_batch') {
+            $streak = max(0, min(55, (int) ($input['streak'] ?? 0)));
             $pdo->beginTransaction();
 
             $pStmt = $pdo->prepare("SELECT `id`, `best_streak`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
@@ -464,87 +465,96 @@ if ($pdo !== null) {
 
             if (!$p) {
                 $pdo->rollBack();
-                echo json_encode([
-                    'ok'      => false,
-                    'code'    => 'NOT_REGISTERED',
-                    'message' => 'Set your fan name to record questions on the Top 10 leaderboard.',
-                ]);
-                exit;
+                return ['ok' => false, 'code' => 'NOT_REGISTERED', 'message' => 'Set your fan name to record questions on the Top 10 leaderboard.'];
             }
 
-            $playerId      = (int) $p['id'];
-            $alreadySolved = false;
-            $changed       = false;
+            $playerId = (int) $p['id'];
+            $newS = 0;
+            $newC = 0;
+            $dupCount = 0;
 
-            if (t2t_lb_is_valid_qid($qid)) {
-                $insSolve = $pdo->prepare("
-                    INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`)
-                    VALUES (:pid, :qid, :ic, :sa)
-                ");
-                $insSolve->execute([
-                    ':pid' => $playerId,
-                    ':qid' => $qid,
-                    ':ic'  => $isCorrect,
-                    ':sa'  => $now,
-                ]);
-                if ($insSolve->rowCount() > 0) {
-                    $changed = true;
-                } else {
-                    $alreadySolved = true;
+            if (!empty($incomingItems)) {
+                $insSolve = $pdo->prepare("INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`) VALUES (:pid, :qid, :ic, :sa)");
+                foreach ($incomingItems as $gi) {
+                    if (!is_array($gi)) continue;
+                    $qid = trim((string) ($gi['id'] ?? ''));
+                    if (!t2t_lb_is_valid_qid($qid)) continue;
+                    $ic = !empty($gi['correct']) ? 1 : 0;
+                    $insSolve->execute([':pid' => $playerId, ':qid' => $qid, ':ic' => $ic, ':sa' => $now]);
+                    if ($insSolve->rowCount() > 0) {
+                        $newS++;
+                        $newC += $ic;
+                    } else {
+                        $dupCount++;
+                    }
                 }
             }
 
             $doneDecks = $p['completed_decks'] ? json_decode((string) $p['completed_decks'], true) : [];
-            if (!is_array($doneDecks)) {
-                $doneDecks = [];
-            }
-            if ($completedDeck !== '' && in_array($completedDeck, t2t_lb_valid_decks(), true) && !in_array($completedDeck, $doneDecks, true)) {
-                $doneDecks[] = $completedDeck;
-                $changed = true;
+            if (!is_array($doneDecks)) $doneDecks = [];
+            $deckAdded = false;
+            foreach ($incomingDecks as $gd) {
+                $gdStr = trim((string) $gd);
+                if (in_array($gdStr, t2t_lb_valid_decks(), true) && !in_array($gdStr, $doneDecks, true)) {
+                    $doneDecks[] = $gdStr;
+                    $deckAdded = true;
+                }
             }
 
-            if ($changed) {
-                $totStmt = $pdo->prepare("SELECT COUNT(*) AS sc, COALESCE(SUM(`is_correct`), 0) AS cc FROM `quiz_solves` WHERE `player_id` = :pid");
-                $totStmt->execute([':pid' => $playerId]);
-                $tots = $totStmt->fetch();
-
+            if ($newS > 0 || $deckAdded || $streak > (int) $p['best_streak']) {
                 $best = max((int) $p['best_streak'], $streak);
                 $upd = $pdo->prepare("
                     UPDATE `quiz_players`
-                    SET `solved_count` = :sc, `correct_count` = :cc, `best_streak` = :bs, `completed_decks` = :cd, `updated_at` = :ts
+                    SET `solved_count` = LEAST(55, `solved_count` + :ds),
+                        `correct_count` = LEAST(55, `correct_count` + :dc),
+                        `best_streak` = :bs,
+                        `completed_decks` = :cd,
+                        `updated_at` = :ts
                     WHERE `id` = :id
                 ");
                 $upd->execute([
-                    ':sc' => (int) ($tots['sc'] ?? 0),
-                    ':cc' => (int) ($tots['cc'] ?? 0),
-                    ':bs' => $best,
-                    ':cd' => json_encode(array_values($doneDecks)),
-                    ':ts' => $now,
-                    ':id' => $playerId,
+                    ':ds' => $newS, ':dc' => $newC, ':bs' => $best,
+                    ':cd' => json_encode(array_values($doneDecks)), ':ts' => $now, ':id' => $playerId,
                 ]);
+                t2t_lb_invalidate_top_cache($topCachePath);
             }
 
             $pdo->commit();
-            $payload = t2t_lb_mysql_payload($pdo, $tokenHash);
-            $payload['alreadySolved'] = $alreadySolved;
-            echo json_encode($payload);
-            exit;
-        } catch (Throwable $e) {
-            if ($pdo->inTransaction()) {
-                $pdo->rollBack();
-            }
-            http_response_code(500);
-            echo json_encode(['ok' => false, 'code' => 'DB_ERROR', 'message' => 'Could not record solve right now.']);
-            exit;
+            $payload = t2t_lb_mysql_payload($pdo, $tokenHash, $topCachePath, $isLite);
+            $payload['alreadySolved'] = ($newS === 0 && $dupCount > 0);
+            $payload['added'] = $newS;
+            return $payload;
         }
-    }
 
-    echo json_encode(['ok' => false, 'code' => 'UNKNOWN_ACTION', 'message' => 'Unsupported action.']);
-    exit;
+        return ['ok' => false, 'code' => 'UNKNOWN_ACTION', 'message' => 'Unsupported action.'];
+    };
+
+    try {
+        echo json_encode($runMysql());
+        exit;
+    } catch (PDOException $e) {
+        if ($pdo->inTransaction()) {
+            $pdo->rollBack();
+        }
+        if ($e->getCode() === '42S02') {
+            try {
+                t2t_lb_ensure_tables($pdo);
+                echo json_encode($runMysql());
+                exit;
+            } catch (Throwable $e2) {
+                http_response_code(500);
+                echo json_encode(['ok' => false, 'code' => 'DB_ERROR', 'message' => 'Could not initialize quiz tables.']);
+                exit;
+            }
+        }
+        http_response_code(500);
+        echo json_encode(['ok' => false, 'code' => 'DB_ERROR', 'message' => 'Database busy, please try again.']);
+        exit;
+    }
 }
 
 // =============================================================================
-// LOCAL JSON FALLBACK PATH (when includes/db-config.php is not configured)
+// LOCAL JSON FALLBACK PATH (when includes/db-config.php is absent)
 // =============================================================================
 $dir = dirname($storePath);
 if (!is_dir($dir)) {
@@ -569,17 +579,9 @@ if (flock($fp, LOCK_EX)) {
         $email    = trim((string) ($input['email'] ?? ''));
 
         if (!t2t_lb_valid_username($username)) {
-            $response = [
-                'ok'      => false,
-                'code'    => 'INVALID_USERNAME',
-                'message' => 'Use 2–20 letters, numbers, spaces, underscores, or dots.',
-            ];
+            $response = ['ok' => false, 'code' => 'INVALID_USERNAME', 'message' => 'Use 2–20 letters, numbers, spaces, underscores, or dots.'];
         } elseif ($email !== '' && (strlen($email) > 120 || !filter_var($email, FILTER_VALIDATE_EMAIL))) {
-            $response = [
-                'ok'      => false,
-                'code'    => 'INVALID_EMAIL',
-                'message' => 'Please enter a valid email address (or leave it blank).',
-            ];
+            $response = ['ok' => false, 'code' => 'INVALID_EMAIL', 'message' => 'Please enter a valid email address (or leave it blank).'];
         } else {
             $key = strtolower($username);
             $existingByToken = null;
@@ -591,57 +593,36 @@ if (flock($fp, LOCK_EX)) {
             }
 
             if (isset($players[$key]) && ((string) ($players[$key]['tokenHash'] ?? '') === '' || !hash_equals((string) $players[$key]['tokenHash'], $tokenHash))) {
-                $response = [
-                    'ok'      => false,
-                    'code'    => 'USERNAME_EXISTS',
-                    'message' => 'That username already exists! Please pick another fan name.',
-                ];
+                $response = ['ok' => false, 'code' => 'USERNAME_EXISTS', 'message' => 'That username already exists! Please pick another fan name.'];
             } else {
-                $guestItems = is_array($input['solvedItems'] ?? null) ? $input['solvedItems'] : [];
-                $guestDecks = is_array($input['completedDecks'] ?? null) ? $input['completedDecks'] : [];
-
                 if ($existingByToken !== null && isset($players[$existingByToken])) {
                     $entry = $players[$existingByToken];
-                    if ($existingByToken !== $key) {
-                        unset($players[$existingByToken]);
-                    }
-                    $entry['username']  = $username;
-                    if ($email !== '') {
-                        $entry['email'] = $email;
-                    }
+                    if ($existingByToken !== $key) unset($players[$existingByToken]);
+                    $entry['username'] = $username;
+                    if ($email !== '') $entry['email'] = $email;
                     $entry['updatedAt'] = time();
                 } else {
                     $entry = [
-                        'username'       => $username,
-                        'email'          => $email,
-                        'tokenHash'      => $tokenHash,
-                        'solved'         => 0,
-                        'correct'        => 0,
-                        'bestStreak'     => 0,
-                        'solvedIds'      => [],
-                        'completedDecks' => [],
-                        'createdAt'      => time(),
-                        'updatedAt'      => time(),
+                        'username' => $username, 'email' => $email, 'tokenHash' => $tokenHash,
+                        'solved' => 0, 'correct' => 0, 'bestStreak' => 0,
+                        'solvedIds' => [], 'completedDecks' => [],
+                        'createdAt' => time(), 'updatedAt' => time(),
                     ];
                 }
 
                 $seenIds = array_fill_keys((array) ($entry['solvedIds'] ?? []), true);
-                foreach ($guestItems as $gi) {
-                    if (!is_array($gi)) {
-                        continue;
-                    }
+                foreach ($incomingItems as $gi) {
+                    if (!is_array($gi)) continue;
                     $qid = trim((string) ($gi['id'] ?? ''));
                     if (t2t_lb_is_valid_qid($qid) && !isset($seenIds[$qid])) {
                         $seenIds[$qid] = true;
                         $entry['solvedIds'][] = $qid;
                         $entry['solved'] = (int) $entry['solved'] + 1;
-                        if (!empty($gi['correct'])) {
-                            $entry['correct'] = (int) $entry['correct'] + 1;
-                        }
+                        if (!empty($gi['correct'])) $entry['correct'] = (int) $entry['correct'] + 1;
                     }
                 }
                 $doneDecks = array_fill_keys((array) ($entry['completedDecks'] ?? []), true);
-                foreach ($guestDecks as $gd) {
+                foreach ($incomingDecks as $gd) {
                     $gdStr = trim((string) $gd);
                     if (in_array($gdStr, t2t_lb_valid_decks(), true) && !isset($doneDecks[$gdStr])) {
                         $doneDecks[$gdStr] = true;
@@ -650,17 +631,16 @@ if (flock($fp, LOCK_EX)) {
                 }
 
                 $players[$key] = $entry;
-
                 ftruncate($fp, 0);
                 rewind($fp);
                 fwrite($fp, json_encode($players, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
                 fflush($fp);
 
-                $response = t2t_lb_json_payload($players, $tokenHash);
+                $response = t2t_lb_json_payload($players, $tokenHash, $isLite);
                 $response['username'] = $username;
             }
         }
-    } elseif ($action === 'record') {
+    } elseif ($action === 'record' || $action === 'record_batch') {
         $foundKey = null;
         foreach ($players as $k => $p) {
             if (isset($p['tokenHash']) && hash_equals((string) $p['tokenHash'], $tokenHash)) {
@@ -670,54 +650,47 @@ if (flock($fp, LOCK_EX)) {
         }
 
         if ($foundKey === null) {
-            $response = [
-                'ok'      => false,
-                'code'    => 'NOT_REGISTERED',
-                'message' => 'Set your fan name to record questions on the Top 10 leaderboard.',
-            ];
+            $response = ['ok' => false, 'code' => 'NOT_REGISTERED', 'message' => 'Set your fan name to record questions on the Top 10 leaderboard.'];
         } else {
-            $qid           = trim((string) ($input['questionId'] ?? ''));
-            $completedDeck = trim((string) ($input['completedDeck'] ?? ''));
-            $isCorrect     = !empty($input['correct']) ? 1 : 0;
-            $streak        = max(0, min(55, (int) ($input['streak'] ?? 0)));
-
-            $changed = false;
-            $alreadySolved = false;
-
-            if (t2t_lb_is_valid_qid($qid)) {
-                $seenIds = (array) ($players[$foundKey]['solvedIds'] ?? []);
-                if (!in_array($qid, $seenIds, true)) {
-                    $seenIds[] = $qid;
-                    $players[$foundKey]['solvedIds']  = $seenIds;
-                    $players[$foundKey]['solved']     = count($seenIds);
-                    $players[$foundKey]['correct']    = (int) ($players[$foundKey]['correct'] ?? 0) + $isCorrect;
-                    $players[$foundKey]['bestStreak'] = max((int) ($players[$foundKey]['bestStreak'] ?? 0), $streak);
-                    $players[$foundKey]['updatedAt']  = time();
-                    $changed = true;
+            $streak = max(0, min(55, (int) ($input['streak'] ?? 0)));
+            $seenIds = array_fill_keys((array) ($players[$foundKey]['solvedIds'] ?? []), true);
+            $newS = 0;
+            $dupCount = 0;
+            foreach ($incomingItems as $gi) {
+                if (!is_array($gi)) continue;
+                $qid = trim((string) ($gi['id'] ?? ''));
+                if (!t2t_lb_is_valid_qid($qid)) continue;
+                if (!isset($seenIds[$qid])) {
+                    $seenIds[$qid] = true;
+                    $players[$foundKey]['solvedIds'][] = $qid;
+                    $players[$foundKey]['solved'] = count($players[$foundKey]['solvedIds']);
+                    if (!empty($gi['correct'])) $players[$foundKey]['correct'] = (int) ($players[$foundKey]['correct'] ?? 0) + 1;
+                    $newS++;
                 } else {
-                    $alreadySolved = true;
+                    $dupCount++;
                 }
             }
-
-            if ($completedDeck !== '' && in_array($completedDeck, t2t_lb_valid_decks(), true)) {
-                $done = (array) ($players[$foundKey]['completedDecks'] ?? []);
-                if (!in_array($completedDeck, $done, true)) {
-                    $done[] = $completedDeck;
-                    $players[$foundKey]['completedDecks'] = $done;
-                    $players[$foundKey]['updatedAt']      = time();
-                    $changed = true;
+            $doneDecks = array_fill_keys((array) ($players[$foundKey]['completedDecks'] ?? []), true);
+            $deckAdded = false;
+            foreach ($incomingDecks as $gd) {
+                $gdStr = trim((string) $gd);
+                if (in_array($gdStr, t2t_lb_valid_decks(), true) && !isset($doneDecks[$gdStr])) {
+                    $doneDecks[$gdStr] = true;
+                    $players[$foundKey]['completedDecks'][] = $gdStr;
+                    $deckAdded = true;
                 }
             }
-
-            if ($changed) {
+            if ($newS > 0 || $deckAdded || $streak > (int) ($players[$foundKey]['bestStreak'] ?? 0)) {
+                $players[$foundKey]['bestStreak'] = max((int) ($players[$foundKey]['bestStreak'] ?? 0), $streak);
+                $players[$foundKey]['updatedAt']  = time();
                 ftruncate($fp, 0);
                 rewind($fp);
                 fwrite($fp, json_encode($players, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
                 fflush($fp);
             }
-
-            $response = t2t_lb_json_payload($players, $tokenHash);
-            $response['alreadySolved'] = $alreadySolved;
+            $response = t2t_lb_json_payload($players, $tokenHash, $isLite);
+            $response['alreadySolved'] = ($newS === 0 && $dupCount > 0);
+            $response['added'] = $newS;
         }
     } else {
         $response = ['ok' => false, 'code' => 'UNKNOWN_ACTION', 'message' => 'Unsupported action.'];

@@ -634,8 +634,8 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             updateFabSummary(payload);
             if (!lbListEl || !lbMeEl) return;
 
-            if (lbCountEl) {
-                var tp = payload.totalPlayers || 0;
+            if (lbCountEl && typeof payload.totalPlayers === 'number') {
+                var tp = payload.totalPlayers;
                 lbCountEl.textContent = tp === 1 ? 'Top 10 • 1 Ranked Fan' : ('Top 10 • ' + tp + ' Ranked Fans');
             }
 
@@ -691,8 +691,11 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 lbMeEl.appendChild(joinBtn);
             }
 
+            if (!Array.isArray(payload.leaderboard)) {
+                return;
+            }
             lbListEl.innerHTML = '';
-            var rows = Array.isArray(payload.leaderboard) ? payload.leaderboard.slice(0, 10) : [];
+            var rows = payload.leaderboard.slice(0, 10);
             if (rows.length === 0) {
                 var empty = document.createElement('div');
                 empty.className = 'quiz-lb-empty';
@@ -734,9 +737,10 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             });
         }
 
-        function fetchLeaderboard(openAfter) {
+        function fetchLeaderboard(openAfter, liteMode) {
             var tok = getPlayerToken();
-            fetch(LB_API + '?action=list&token=' + encodeURIComponent(tok), { cache: 'no-store' })
+            var qs = '?action=list&token=' + encodeURIComponent(tok) + (liteMode ? '&lite=1' : '');
+            fetch(LB_API + qs, { cache: 'no-store' })
                 .then(function(r) { return r.json(); })
                 .then(function(data) {
                     if (data && data.ok) {
@@ -753,41 +757,42 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 });
         }
 
-        function openLeaderboard() {
-            if (!lbModal) return;
-            updateXmasCountdown();
-            if (!xmasInterval) {
-                xmasInterval = setInterval(updateXmasCountdown, 1000);
-            }
-            openModalAnimated(lbModal);
-            fetchLeaderboard(true);
-            setTimeout(initLeaderboardAdsOnce, 220);
-            trackEvent('quiz_leaderboard_open', getSavedUsername() || 'guest');
-        }
+        var pendingItems = [];
+        var pendingDecks = [];
+        var pendingStreak = 0;
 
-        function closeLeaderboard(onDone) {
-            closeModalAnimated(lbModal, onDone);
-        }
-
-        function recordSolveToServer(qid, isCorrect, completedDeckName, curStreak) {
-            saveLocalSolve(qid, isCorrect);
+        function flushPendingToServer(useBeacon, liteMode, forceOpenLeaderboard) {
             var uname = getSavedUsername();
-            if (!uname) {
-                var cnt = getSolvedItemsArray().length;
-                if (lbFabBadge && cnt > 0) lbFabBadge.textContent = cnt + ' solved';
+            if (!uname || (pendingItems.length === 0 && pendingDecks.length === 0)) {
+                if (forceOpenLeaderboard) fetchLeaderboard(true, false);
                 return;
             }
+            var itemsCopy = pendingItems.splice(0, pendingItems.length);
+            var decksCopy = pendingDecks.splice(0, pendingDecks.length);
+            var streakCopy = pendingStreak;
+            pendingStreak = 0;
+
+            var payloadObj = {
+                action: 'record_batch',
+                token: getPlayerToken(),
+                solvedItems: itemsCopy,
+                completedDecks: decksCopy,
+                streak: streakCopy,
+                lite: liteMode ? 1 : 0
+            };
+            var payloadStr = JSON.stringify(payloadObj);
+
+            if (useBeacon && navigator.sendBeacon) {
+                try {
+                    var sent = navigator.sendBeacon(LB_API, new Blob([payloadStr], { type: 'text/plain;charset=UTF-8' }));
+                    if (sent) return;
+                } catch (e) {}
+            }
+
             fetch(LB_API, {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    action: 'record',
-                    token: getPlayerToken(),
-                    questionId: qid,
-                    correct: isCorrect ? 1 : 0,
-                    completedDeck: completedDeckName || '',
-                    streak: curStreak
-                })
+                body: payloadStr
             })
             .then(function(r) { return r.json(); })
             .then(function(data) {
@@ -803,14 +808,55 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                             email: getSavedEmail(),
                             token: getPlayerToken(),
                             solvedItems: getSolvedItemsArray(),
-                            completedDecks: getCompletedDecks()
+                            completedDecks: getCompletedDecks(),
+                            lite: liteMode ? 1 : 0
                         })
                     }).then(function(r2) { return r2.json(); }).then(function(d2) {
                         if (d2 && d2.ok) renderLeaderboardData(d2);
                     });
                 }
             })
-            .catch(function() {});
+            .catch(function() {
+                if (forceOpenLeaderboard && lbListEl) {
+                    lbListEl.innerHTML = '<div class="quiz-lb-empty">Could not load leaderboard right now.</div>';
+                }
+            });
+        }
+
+        function openLeaderboard() {
+            if (!lbModal) return;
+            updateXmasCountdown();
+            if (!xmasInterval) {
+                xmasInterval = setInterval(updateXmasCountdown, 1000);
+            }
+            openModalAnimated(lbModal);
+            flushPendingToServer(false, false, true);
+            setTimeout(initLeaderboardAdsOnce, 220);
+            trackEvent('quiz_leaderboard_open', getSavedUsername() || 'guest');
+        }
+
+        function closeLeaderboard(onDone) {
+            closeModalAnimated(lbModal, onDone);
+        }
+
+        function recordSolveToServer(qid, isCorrect, completedDeckName, curStreak, forceFlushNow) {
+            saveLocalSolve(qid, isCorrect);
+            var cnt = getSolvedItemsArray().length;
+            if (lbFabBadge && cnt > 0 && lbFabBadge.textContent.indexOf('#') !== 0) {
+                lbFabBadge.textContent = cnt + ' solved';
+            }
+
+            if (!getSavedUsername()) return;
+
+            pendingItems.push({ id: qid, correct: isCorrect ? 1 : 0 });
+            if (completedDeckName && pendingDecks.indexOf(completedDeckName) === -1) {
+                pendingDecks.push(completedDeckName);
+            }
+            if (curStreak > pendingStreak) pendingStreak = curStreak;
+
+            if (forceFlushNow || pendingItems.length >= 5) {
+                flushPendingToServer(false, true, false);
+            }
         }
 
         function fisherYates(arr) {
@@ -1009,7 +1055,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                         addCompletedDeck(currentDeck);
                         trackEvent('quiz_complete', currentDeck + ':' + score + '/' + total);
                     }
-                    recordSolveToServer(item.id, opt.correct, doneDeck, streak);
+                    recordSolveToServer(item.id, opt.correct, doneDeck, streak, isLastQ);
 
                     var extra = item.link ? ' <a href="' + bp + item.link + '">Read guide &rarr;</a>' : '';
                     fbEl.innerHTML = (opt.correct ? '<strong>Correct!</strong> ' : '<strong>Not quite!</strong> ') + item.note + extra;
@@ -1197,9 +1243,20 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             });
         }
 
+        window.addEventListener('pagehide', function() {
+            flushPendingToServer(true, true, false);
+        });
+        document.addEventListener('visibilitychange', function() {
+            if (document.visibilityState === 'hidden') {
+                flushPendingToServer(true, true, false);
+            }
+        });
+
         startDeck(INITIAL_DECK);
         updatePlayerChip(getSavedUsername());
-        fetchLeaderboard(false);
+        if (getSavedUsername()) {
+            fetchLeaderboard(false, true);
+        }
 
         var hasSkipped = false;
         try { hasSkipped = sessionStorage.getItem(SKIP_KEY) === '1'; } catch (e) {}
