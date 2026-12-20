@@ -102,7 +102,7 @@ input, select, textarea {
 
 	body {
 		background: #f4f4f4;
-		overflow-x: hidden;
+		overflow-x: clip;
 	}
 
 		body.is-preload *, body.is-preload *:before, body.is-preload *:after {
@@ -3968,10 +3968,12 @@ input, select, textarea {
 
 /* Top 10 List page: 3 columns on desktop, proper card structure */
 .top10-list-grid,
-#main.top10-list-grid,
+#main.top10-list-grid {
+	overflow-x: hidden;
+}
 #main_other,
 #wrapper {
-	overflow-x: hidden;
+	overflow-x: clip;
 }
 
 .top10-list-grid,
@@ -4239,7 +4241,7 @@ button.article-reaction-btn,
 @media screen and (max-width: 1280px) {
 
 	html {
-		overflow-x: hidden;
+		overflow-x: visible;
 		width: 100%;
 		max-width: 100%;
 		-moz-text-size-adjust: 100%;
@@ -4248,7 +4250,7 @@ button.article-reaction-btn,
 	}
 
 	body {
-		overflow-x: hidden;
+		overflow-x: clip;
 		width: 100%;
 		max-width: 100%;
 		position: relative;
@@ -5819,6 +5821,7 @@ body.night-read .content-ads::before {
 	flex-wrap: wrap;
 	gap: 0.6em;
 	margin-bottom: 1.5em;
+	touch-action: pan-y;
 }
 .quiz-panel {
 	border: 1px solid rgba(160, 160, 160, 0.28);
@@ -5826,6 +5829,8 @@ body.night-read .content-ads::before {
 	padding: 1.75em;
 	background: #fdfdfd;
 	margin-bottom: 2em;
+	touch-action: pan-y;
+	overflow: visible;
 }
 .quiz-progress {
 	font-family: "Raleway", Helvetica, sans-serif;
@@ -5847,6 +5852,7 @@ body.night-read .content-ads::before {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 0.85em;
+	touch-action: pan-y;
 }
 @media screen and (max-width: 736px) {
 	.quiz-options-grid {
@@ -5867,6 +5873,8 @@ body.night-read .content-ads::before {
 	font-size: 0.92em !important;
 	font-weight: 600 !important;
 	border-radius: 8px;
+	touch-action: pan-y;
+	-webkit-tap-highlight-color: transparent;
 }
 .quiz-option-btn.is-correct {
 	background: #1d9a6c !important;
@@ -5888,6 +5896,9 @@ body.night-read .content-ads::before {
 	border-left: 4px solid #2ebaae;
 	font-size: 0.92em;
 	line-height: 1.55;
+	touch-action: pan-y;
+	scroll-margin-top: 84px;
+	scroll-margin-bottom: 84px;
 }
 body.night-read .quiz-panel {
 	background: #2b2b30;
@@ -8350,9 +8361,22 @@ body.night-read .ed-method-card.is-primary {
 	box-shadow: none !important;
 	color: #1f1f24 !important;
 }
-.quiz-option-btn:hover:not(:disabled) {
+.quiz-option-btn:hover:not(:disabled):not(.is-locked) {
 	border-color: #ff4b5c !important;
 	background: #fff8f9 !important;
+}
+.quiz-option-btn.is-locked,
+.quiz-option-btn:disabled {
+	pointer-events: auto !important;
+	cursor: default !important;
+	touch-action: pan-y !important;
+	color: #1f1f24 !important;
+}
+.quiz-option-btn.is-correct.is-locked,
+.quiz-option-btn.is-wrong.is-locked,
+.quiz-option-btn.is-correct:disabled,
+.quiz-option-btn.is-wrong:disabled {
+	color: #ffffff !important;
 }
 .quiz-opt-letter {
 	width: 28px;
@@ -8378,6 +8402,9 @@ body.night-read .ed-method-card.is-primary {
 	flex-wrap: wrap;
 	align-items: center;
 	gap: 0.75em;
+	touch-action: pan-y;
+	scroll-margin-top: 84px;
+	scroll-margin-bottom: 88px;
 }
 .quiz-complete-card {
 	text-align: center;
@@ -8460,9 +8487,13 @@ body.night-read .quiz-option-btn {
 	border-color: #323642 !important;
 	color: #eceef4 !important;
 }
-body.night-read .quiz-option-btn:hover:not(:disabled) {
+body.night-read .quiz-option-btn:hover:not(:disabled):not(.is-locked) {
 	border-color: #ff4b5c !important;
 	background: #2a2026 !important;
+}
+body.night-read .quiz-option-btn.is-locked,
+body.night-read .quiz-option-btn:disabled {
+	color: #eceef4 !important;
 }
 body.night-read .quiz-opt-letter {
 	background: #2c303b;
@@ -9174,7 +9205,7 @@ body.night-read .ed-sidebar-quiz {
 	position: fixed;
 	right: 16px;
 	bottom: max(18px, env(safe-area-inset-bottom));
-	z-index: 9980;
+	z-index: 2147483000;
 	display: inline-flex;
 	align-items: center;
 	gap: 0.55em;
@@ -9192,7 +9223,9 @@ body.night-read .ed-sidebar-quiz {
 	line-height: 1.2 !important;
 	box-shadow: 0 10px 26px rgba(225, 29, 72, 0.34) !important;
 	cursor: pointer;
-	transition: transform 0.16s ease, box-shadow 0.16s ease;
+	touch-action: manipulation;
+	-webkit-tap-highlight-color: transparent;
+	transition: transform 0.16s ease, box-shadow 0.16s ease, opacity 0.18s ease;
 }
 .quiz-lb-fab:hover {
 	transform: translateY(-2px);
@@ -9215,20 +9248,33 @@ body.night-read .ed-sidebar-quiz {
 body.quiz-modal-open {
 	overflow: hidden;
 }
+body.quiz-modal-open .quiz-lb-fab {
+	opacity: 0 !important;
+	pointer-events: none !important;
+}
+body.quiz-modal-open .content-ads,
+body.quiz-modal-open .quiz-mini-ad-banner,
+body.quiz-modal-open .google-auto-placed,
+body.quiz-modal-open ins.adsbygoogle,
+body.quiz-modal-open iframe[id^="aswift_"] {
+	pointer-events: none !important;
+	visibility: hidden !important;
+}
 .quiz-modal-backdrop[hidden] {
 	display: none !important;
 }
 .quiz-modal-backdrop {
 	position: fixed;
 	inset: 0;
-	z-index: 100020;
+	z-index: 2147483640;
 	display: flex;
 	align-items: center;
 	justify-content: center;
 	padding: 16px;
-	background: rgba(15, 17, 24, 0.54);
+	background: rgba(15, 17, 24, 0.78);
 	backdrop-filter: blur(5px);
 	-webkit-backdrop-filter: blur(5px);
+	touch-action: none;
 	opacity: 0;
 	transition: opacity 0.26s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -9406,6 +9452,10 @@ body.quiz-modal-open {
 	background: #fff5f7;
 	border-bottom: 1px solid #fce7f3;
 }
+.quiz-lb-me-info {
+	min-width: 0;
+	flex: 1 1 auto;
+}
 .quiz-lb-me-info strong {
 	display: block;
 	font-size: 0.9em;
@@ -9414,9 +9464,13 @@ body.quiz-modal-open {
 .quiz-lb-me-info span {
 	display: block;
 	font-size: 0.77em;
+	line-height: 1.4;
 	color: #64646e;
+	overflow-wrap: anywhere;
 }
 .quiz-lb-edit-btn {
+	flex-shrink: 0;
+	white-space: nowrap;
 	padding: 0.45em 0.9em !important;
 	height: auto !important;
 	min-height: 34px !important;
@@ -9631,7 +9685,7 @@ body.night-read .quiz-lb-rank {
 	}
 	.quiz-lb-fab {
 		right: 12px;
-		bottom: max(14px, env(safe-area-inset-bottom));
+		bottom: max(70px, calc(env(safe-area-inset-bottom) + 64px));
 		padding: 0.62em 0.9em !important;
 		font-size: 0.8em !important;
 	}
@@ -9797,6 +9851,8 @@ body.night-read .quiz-lb-rank {
 	flex: 1 1 auto;
 	min-height: 180px;
 	overflow-y: auto;
+	touch-action: pan-y;
+	overscroll-behavior: contain;
 	-webkit-overflow-scrolling: touch;
 }
 

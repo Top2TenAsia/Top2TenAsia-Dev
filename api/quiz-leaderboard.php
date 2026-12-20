@@ -24,7 +24,7 @@ function t2t_lb_valid_decks(): array {
 }
 
 function t2t_lb_is_valid_qid(string $qid): bool {
-    return (bool) preg_match('/^(?:qk_[1-5]|(?:k26|rev|cls|kp|hd)_(?:[1-9]|10))$/', $qid);
+    return (bool) preg_match('/^(?:qk_(?:[1-9]|10)|(?:k26|rev|cls|kp|hd)_(?:[1-9]|1[0-9]|20))$/', $qid);
 }
 
 function t2t_lb_clean_username(string $name): string {
@@ -61,13 +61,17 @@ function t2t_lb_ensure_tables(PDO $pdo): void {
             `solved_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
             `correct_count` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
             `best_streak` SMALLINT UNSIGNED NOT NULL DEFAULT 0,
+            `first_answer_at` INT UNSIGNED NOT NULL DEFAULT 0,
+            `last_answer_at` INT UNSIGNED NOT NULL DEFAULT 0,
+            `elapsed_sec` INT UNSIGNED NOT NULL DEFAULT 0,
+            `elapsed_sort` INT UNSIGNED NOT NULL DEFAULT 4294967295,
             `completed_decks` TEXT NULL,
             `created_at` INT UNSIGNED NOT NULL,
             `updated_at` INT UNSIGNED NOT NULL,
             PRIMARY KEY (`id`),
             UNIQUE KEY `uniq_username_key` (`username_key`),
             UNIQUE KEY `uniq_token_hash` (`token_hash`),
-            KEY `idx_leaderboard_rank` (`solved_count`, `correct_count`, `best_streak`, `updated_at`)
+            KEY `idx_leaderboard_rank` (`solved_count`, `correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
 
@@ -87,6 +91,91 @@ function t2t_lb_ensure_tables(PDO $pdo): void {
     ");
 }
 
+function t2t_lb_ensure_columns(PDO $pdo): void {
+    $cols = [
+        'first_answer_at' => "ALTER TABLE `quiz_players` ADD COLUMN `first_answer_at` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `best_streak`",
+        'last_answer_at'  => "ALTER TABLE `quiz_players` ADD COLUMN `last_answer_at` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `first_answer_at`",
+        'elapsed_sec'     => "ALTER TABLE `quiz_players` ADD COLUMN `elapsed_sec` INT UNSIGNED NOT NULL DEFAULT 0 AFTER `last_answer_at`",
+        'elapsed_sort'    => "ALTER TABLE `quiz_players` ADD COLUMN `elapsed_sort` INT UNSIGNED NOT NULL DEFAULT 4294967295 AFTER `elapsed_sec`",
+    ];
+    foreach ($cols as $col => $ddl) {
+        try {
+            $chk = $pdo->query("SHOW COLUMNS FROM `quiz_players` LIKE " . $pdo->quote($col));
+            if (!$chk || !$chk->fetch()) {
+                $pdo->exec($ddl);
+            }
+        } catch (Throwable $e) {
+            // Ignore duplicate-column races across concurrent workers
+        }
+    }
+    try {
+        $pdo->exec("UPDATE `quiz_players` SET `elapsed_sort` = `elapsed_sec` WHERE `elapsed_sec` > 0 AND `elapsed_sort` = 4294967295");
+    } catch (Throwable $e) {
+        // Ignore if table is empty or already synced
+    }
+    try {
+        $pdo->exec("ALTER TABLE `quiz_players` DROP INDEX `idx_leaderboard_rank`, ADD INDEX `idx_leaderboard_rank` (`solved_count`, `correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)");
+    } catch (Throwable $e) {
+        // Non-fatal if index already updated or cannot alter concurrently
+    }
+}
+
+/**
+ * Insert valid unseen solves for a player in at most 2 fast indexed queries
+ * instead of N per-question round-trips.
+ */
+function t2t_lb_insert_solves_batch(PDO $pdo, int $playerId, array $incomingItems, int $now, int $maxRoom = 55): array {
+    if ($maxRoom <= 0) {
+        return [0, 0, count($incomingItems)];
+    }
+    $candidates = [];
+    foreach ($incomingItems as $gi) {
+        if (!is_array($gi)) continue;
+        $qid = trim((string) ($gi['id'] ?? ''));
+        if (!t2t_lb_is_valid_qid($qid) || isset($candidates[$qid])) continue;
+        $candidates[$qid] = !empty($gi['correct']) ? 1 : 0;
+    }
+    if (empty($candidates)) {
+        return [0, 0, 0];
+    }
+
+    $qids = array_keys($candidates);
+    $placeholders = implode(',', array_fill(0, count($qids), '?'));
+    $chk = $pdo->prepare("SELECT `question_id` FROM `quiz_solves` WHERE `player_id` = ? AND `question_id` IN ($placeholders)");
+    $chk->execute(array_merge([$playerId], $qids));
+    $already = [];
+    foreach ($chk->fetchAll(PDO::FETCH_COLUMN) as $existingId) {
+        $already[(string) $existingId] = true;
+    }
+
+    $toInsert = [];
+    $dupCount = count($already);
+    $newS = 0;
+    $newC = 0;
+    foreach ($candidates as $qid => $ic) {
+        if (isset($already[$qid])) continue;
+        if ($newS >= $maxRoom) break;
+        $toInsert[] = [$playerId, $qid, $ic, $now];
+        $newS++;
+        $newC += $ic;
+    }
+
+    if (!empty($toInsert)) {
+        $rowSql = implode(',', array_fill(0, count($toInsert), '(?, ?, ?, ?)'));
+        $params = [];
+        foreach ($toInsert as $row) {
+            $params[] = $row[0];
+            $params[] = $row[1];
+            $params[] = $row[2];
+            $params[] = $row[3];
+        }
+        $ins = $pdo->prepare("INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`) VALUES $rowSql");
+        $ins->execute($params);
+    }
+
+    return [$newS, $newC, $dupCount];
+}
+
 function t2t_lb_mysql_top_snapshot(PDO $pdo, string $cachePath): array {
     if (is_file($cachePath) && (time() - (int) @filemtime($cachePath)) < 10) {
         $raw = @file_get_contents($cachePath);
@@ -100,9 +189,13 @@ function t2t_lb_mysql_top_snapshot(PDO $pdo, string $cachePath): array {
 
     $totalPlayers = (int) $pdo->query("SELECT COUNT(*) FROM `quiz_players`")->fetchColumn();
     $topStmt = $pdo->query("
-        SELECT `username`, `solved_count`, `correct_count`, `best_streak`, `token_hash`
+        SELECT `username`, `solved_count`, `correct_count`, `best_streak`, `elapsed_sec`, `token_hash`
         FROM `quiz_players`
-        ORDER BY `solved_count` DESC, `correct_count` DESC, `best_streak` DESC, `updated_at` ASC
+        ORDER BY `solved_count` DESC,
+                 `correct_count` DESC,
+                 `elapsed_sort` ASC,
+                 `best_streak` DESC,
+                 `updated_at` ASC
         LIMIT 10
     ");
 
@@ -119,6 +212,7 @@ function t2t_lb_mysql_top_snapshot(PDO $pdo, string $cachePath): array {
             'correct'    => $corr,
             'accuracy'   => $solved > 0 ? (int) round(($corr / $solved) * 100) : 0,
             'bestStreak' => (int) $r['best_streak'],
+            'elapsedSec' => (int) ($r['elapsed_sec'] ?? 0),
             'th'         => (string) $r['token_hash'],
         ];
     }
@@ -134,7 +228,7 @@ function t2t_lb_mysql_me(PDO $pdo, string $tokenHash): array {
     }
 
     $meStmt = $pdo->prepare("
-        SELECT `username`, `email`, `solved_count`, `correct_count`, `best_streak`, `completed_decks`, `updated_at`
+        SELECT `username`, `email`, `solved_count`, `correct_count`, `best_streak`, `elapsed_sec`, `elapsed_sort`, `completed_decks`, `updated_at`
         FROM `quiz_players`
         WHERE `token_hash` = :th
         LIMIT 1
@@ -148,19 +242,23 @@ function t2t_lb_mysql_me(PDO $pdo, string $tokenHash): array {
     $s = (int) $p['solved_count'];
     $c = (int) $p['correct_count'];
     $b = (int) $p['best_streak'];
+    $eSec = (int) ($p['elapsed_sec'] ?? 0);
+    $eSort = (int) ($p['elapsed_sort'] ?? ($eSec > 0 ? $eSec : 4294967295));
     $u = (int) $p['updated_at'];
 
     $rankStmt = $pdo->prepare("
         SELECT 1 + COUNT(*) FROM `quiz_players`
         WHERE (`solved_count` > :s1)
            OR (`solved_count` = :s2 AND `correct_count` > :c1)
-           OR (`solved_count` = :s3 AND `correct_count` = :c2 AND `best_streak` > :b1)
-           OR (`solved_count` = :s4 AND `correct_count` = :c3 AND `best_streak` = :b2 AND `updated_at` < :u1)
+           OR (`solved_count` = :s3 AND `correct_count` = :c2 AND `elapsed_sort` < :e1)
+           OR (`solved_count` = :s4 AND `correct_count` = :c3 AND `elapsed_sort` = :e2 AND `best_streak` > :b1)
+           OR (`solved_count` = :s5 AND `correct_count` = :c4 AND `elapsed_sort` = :e3 AND `best_streak` = :b2 AND `updated_at` < :u1)
     ");
     $rankStmt->execute([
         ':s1' => $s, ':s2' => $s, ':c1' => $c,
-        ':s3' => $s, ':c2' => $c, ':b1' => $b,
-        ':s4' => $s, ':c3' => $c, ':b2' => $b, ':u1' => $u,
+        ':s3' => $s, ':c2' => $c, ':e1' => $eSort,
+        ':s4' => $s, ':c3' => $c, ':e2' => $eSort, ':b1' => $b,
+        ':s5' => $s, ':c4' => $c, ':e3' => $eSort, ':b2' => $b, ':u1' => $u,
     ]);
     $myRank = (int) $rankStmt->fetchColumn();
 
@@ -176,6 +274,7 @@ function t2t_lb_mysql_me(PDO $pdo, string $tokenHash): array {
         'correct'        => $c,
         'accuracy'       => $s > 0 ? (int) round(($c / $s) * 100) : 0,
         'bestStreak'     => $b,
+        'elapsedSec'     => $eSec,
         'isMe'           => true,
         'hasEmail'       => !empty($p['email']),
         'completedDecks' => array_values($doneDecks),
@@ -227,6 +326,11 @@ function t2t_lb_json_payload(array $players, string $tokenHash = '', bool $lite 
         $ca = (int) ($a['correct'] ?? 0);
         $cb = (int) ($b['correct'] ?? 0);
         if ($ca !== $cb) return $cb <=> $ca;
+        $eaRaw = (int) ($a['elapsedSec'] ?? 0);
+        $ebRaw = (int) ($b['elapsedSec'] ?? 0);
+        $ea = $eaRaw > 0 ? $eaRaw : 4294967295;
+        $eb = $ebRaw > 0 ? $ebRaw : 4294967295;
+        if ($ea !== $eb) return $ea <=> $eb;
         $ba = (int) ($a['bestStreak'] ?? 0);
         $bb = (int) ($b['bestStreak'] ?? 0);
         if ($ba !== $bb) return $bb <=> $ba;
@@ -248,6 +352,7 @@ function t2t_lb_json_payload(array $players, string $tokenHash = '', bool $lite 
             'correct'    => $corr,
             'accuracy'   => $solved > 0 ? (int) round(($corr / $solved) * 100) : 0,
             'bestStreak' => (int) ($p['bestStreak'] ?? 0),
+            'elapsedSec' => (int) ($p['elapsedSec'] ?? 0),
             'isMe'       => $isMe,
         ];
         if ($isMe) {
@@ -290,6 +395,7 @@ if ($rawBody !== false && $rawBody !== '') {
 $method = strtoupper($_SERVER['REQUEST_METHOD'] ?? 'GET');
 $action = trim((string) ($input['action'] ?? ($_GET['action'] ?? 'list')));
 $isLite = !empty($input['lite']) || !empty($_GET['lite']);
+$isBeacon = !empty($input['beacon']);
 
 $pdo = t2t_get_pdo();
 
@@ -301,8 +407,10 @@ if ($method === 'GET' || $action === 'list') {
         try {
             echo json_encode(t2t_lb_mysql_payload($pdo, $tokHash, $topCachePath, $isLite));
         } catch (PDOException $e) {
-            if ($e->getCode() === '42S02') {
+            if ($e->getCode() === '42S02' || $e->getCode() === '42S22') {
                 t2t_lb_ensure_tables($pdo);
+                t2t_lb_ensure_columns($pdo);
+                t2t_lb_invalidate_top_cache($topCachePath);
                 echo json_encode(t2t_lb_mysql_payload($pdo, $tokHash, $topCachePath, $isLite));
             } else {
                 echo json_encode(t2t_lb_json_payload(t2t_lb_read_json($storePath), $tokHash, $isLite));
@@ -347,13 +455,16 @@ if (!empty($input['completedDeck'])) {
     $incomingDecks[] = (string) $input['completedDeck'];
 }
 
+$clientSpanSec = max(0, min(604800, (int) ($input['elapsedSec'] ?? ($input['elapsed_sec'] ?? 0))));
+$clientBestStreak = max(0, min(55, (int) ($input['streak'] ?? 0)));
+
 // =============================================================================
 // MYSQL PRODUCTION PATH
 // =============================================================================
 if ($pdo !== null) {
     $now = time();
 
-    $runMysql = static function () use ($pdo, $action, $input, $tokenHash, $incomingItems, $incomingDecks, $now, $topCachePath, $isLite): array {
+    $runMysql = static function () use ($pdo, $action, $input, $tokenHash, $incomingItems, $incomingDecks, $clientSpanSec, $clientBestStreak, $now, $topCachePath, $isLite, $isBeacon): array {
         if ($action === 'register') {
             $username = t2t_lb_clean_username((string) ($input['username'] ?? ''));
             $email    = trim((string) ($input['email'] ?? ''));
@@ -377,14 +488,24 @@ if ($pdo !== null) {
                 return ['ok' => false, 'code' => 'USERNAME_EXISTS', 'message' => 'That username already exists! Please pick another fan name.'];
             }
 
-            $chkTok = $pdo->prepare("SELECT `id`, `email`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
+            $chkTok = $pdo->prepare("SELECT `id`, `email`, `solved_count`, `best_streak`, `first_answer_at`, `last_answer_at`, `elapsed_sec`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
             $chkTok->execute([':th' => $tokenHash]);
             $existing = $chkTok->fetch();
 
             $doneDecks = [];
+            $curSolved = 0;
+            $curFirst = 0;
+            $curLast = 0;
+            $curElapsed = 0;
+            $curBestStreak = $clientBestStreak;
             if ($existing) {
                 $playerId  = (int) $existing['id'];
                 $newEmail  = ($email !== '') ? $email : (string) $existing['email'];
+                $curSolved = (int) ($existing['solved_count'] ?? 0);
+                $curFirst  = (int) ($existing['first_answer_at'] ?? 0);
+                $curLast   = (int) ($existing['last_answer_at'] ?? 0);
+                $curElapsed = (int) ($existing['elapsed_sec'] ?? 0);
+                $curBestStreak = max((int) ($existing['best_streak'] ?? 0), $clientBestStreak);
                 $prevDecks = $existing['completed_decks'] ? json_decode((string) $existing['completed_decks'], true) : [];
                 $doneDecks = is_array($prevDecks) ? $prevDecks : [];
                 foreach ($incomingDecks as $gd) {
@@ -395,12 +516,12 @@ if ($pdo !== null) {
                 }
                 $upStmt = $pdo->prepare("
                     UPDATE `quiz_players`
-                    SET `username_key` = :uk, `username` = :u, `email` = :em, `completed_decks` = :cd, `updated_at` = :ts
+                    SET `username_key` = :uk, `username` = :u, `email` = :em, `best_streak` = :bs, `completed_decks` = :cd, `updated_at` = :ts
                     WHERE `id` = :id
                 ");
                 $upStmt->execute([
                     ':uk' => $key, ':u' => $username, ':em' => $newEmail,
-                    ':cd' => json_encode(array_values($doneDecks)), ':ts' => $now, ':id' => $playerId,
+                    ':bs' => $curBestStreak, ':cd' => json_encode(array_values($doneDecks)), ':ts' => $now, ':id' => $playerId,
                 ]);
             } else {
                 foreach ($incomingDecks as $gd) {
@@ -411,40 +532,40 @@ if ($pdo !== null) {
                 }
                 $insStmt = $pdo->prepare("
                     INSERT INTO `quiz_players`
-                        (`username_key`, `username`, `email`, `token_hash`, `solved_count`, `correct_count`, `best_streak`, `completed_decks`, `created_at`, `updated_at`)
-                    VALUES (:uk, :u, :em, :th, 0, 0, 0, :cd, :ca, :ua)
+                        (`username_key`, `username`, `email`, `token_hash`, `solved_count`, `correct_count`, `best_streak`, `first_answer_at`, `last_answer_at`, `elapsed_sec`, `elapsed_sort`, `completed_decks`, `created_at`, `updated_at`)
+                    VALUES (:uk, :u, :em, :th, 0, 0, :bs, 0, 0, 0, 4294967295, :cd, :ca, :ua)
                 ");
                 $insStmt->execute([
                     ':uk' => $key, ':u' => $username, ':em' => $email, ':th' => $tokenHash,
-                    ':cd' => json_encode($doneDecks), ':ca' => $now, ':ua' => $now,
+                    ':bs' => $curBestStreak, ':cd' => json_encode($doneDecks), ':ca' => $now, ':ua' => $now,
                 ]);
                 $playerId = (int) $pdo->lastInsertId();
             }
 
             if (!empty($incomingItems)) {
-                $insSolve = $pdo->prepare("INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`) VALUES (:pid, :qid, :ic, :sa)");
-                $newS = 0;
-                $newC = 0;
-                foreach ($incomingItems as $gi) {
-                    if (!is_array($gi)) continue;
-                    $qid = trim((string) ($gi['id'] ?? ''));
-                    if (!t2t_lb_is_valid_qid($qid)) continue;
-                    $ic = !empty($gi['correct']) ? 1 : 0;
-                    $insSolve->execute([':pid' => $playerId, ':qid' => $qid, ':ic' => $ic, ':sa' => $now]);
-                    if ($insSolve->rowCount() > 0) {
-                        $newS++;
-                        $newC += $ic;
-                    }
-                }
+                $room = max(0, 55 - $curSolved);
+                [$newS, $newC] = t2t_lb_insert_solves_batch($pdo, $playerId, $incomingItems, $now, $room);
                 if ($newS > 0) {
+                    $newFirst = $curFirst > 0 ? $curFirst : (($clientSpanSec > 0 && $clientSpanSec <= 3600) ? max(1, $now - $clientSpanSec) : $now);
+                    $newLast  = max($curLast, $now);
+                    $newElap  = max($curElapsed, max(1, $newLast - $newFirst));
+                    $newSort  = $newElap > 0 ? $newElap : 4294967295;
                     $updCnt = $pdo->prepare("
                         UPDATE `quiz_players`
                         SET `solved_count` = LEAST(55, `solved_count` + :ds),
                             `correct_count` = LEAST(55, `correct_count` + :dc),
+                            `first_answer_at` = :fa,
+                            `last_answer_at` = :la,
+                            `elapsed_sec` = :es,
+                            `elapsed_sort` = :eso,
                             `updated_at` = :ts
                         WHERE `id` = :id
                     ");
-                    $updCnt->execute([':ds' => $newS, ':dc' => $newC, ':ts' => $now, ':id' => $playerId]);
+                    $updCnt->execute([
+                        ':ds' => $newS, ':dc' => $newC,
+                        ':fa' => $newFirst, ':la' => $newLast, ':es' => $newElap, ':eso' => $newSort,
+                        ':ts' => $now, ':id' => $playerId,
+                    ]);
                 }
             }
 
@@ -456,10 +577,10 @@ if ($pdo !== null) {
         }
 
         if ($action === 'record' || $action === 'record_batch') {
-            $streak = max(0, min(55, (int) ($input['streak'] ?? 0)));
+            $streak = $clientBestStreak;
             $pdo->beginTransaction();
 
-            $pStmt = $pdo->prepare("SELECT `id`, `best_streak`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
+            $pStmt = $pdo->prepare("SELECT `id`, `solved_count`, `best_streak`, `first_answer_at`, `last_answer_at`, `elapsed_sec`, `completed_decks` FROM `quiz_players` WHERE `token_hash` = :th LIMIT 1 FOR UPDATE");
             $pStmt->execute([':th' => $tokenHash]);
             $p = $pStmt->fetch();
 
@@ -469,26 +590,8 @@ if ($pdo !== null) {
             }
 
             $playerId = (int) $p['id'];
-            $newS = 0;
-            $newC = 0;
-            $dupCount = 0;
-
-            if (!empty($incomingItems)) {
-                $insSolve = $pdo->prepare("INSERT IGNORE INTO `quiz_solves` (`player_id`, `question_id`, `is_correct`, `solved_at`) VALUES (:pid, :qid, :ic, :sa)");
-                foreach ($incomingItems as $gi) {
-                    if (!is_array($gi)) continue;
-                    $qid = trim((string) ($gi['id'] ?? ''));
-                    if (!t2t_lb_is_valid_qid($qid)) continue;
-                    $ic = !empty($gi['correct']) ? 1 : 0;
-                    $insSolve->execute([':pid' => $playerId, ':qid' => $qid, ':ic' => $ic, ':sa' => $now]);
-                    if ($insSolve->rowCount() > 0) {
-                        $newS++;
-                        $newC += $ic;
-                    } else {
-                        $dupCount++;
-                    }
-                }
-            }
+            $room = max(0, 55 - (int) ($p['solved_count'] ?? 0));
+            [$newS, $newC, $dupCount] = t2t_lb_insert_solves_batch($pdo, $playerId, $incomingItems, $now, $room);
 
             $doneDecks = $p['completed_decks'] ? json_decode((string) $p['completed_decks'], true) : [];
             if (!is_array($doneDecks)) $doneDecks = [];
@@ -503,23 +606,40 @@ if ($pdo !== null) {
 
             if ($newS > 0 || $deckAdded || $streak > (int) $p['best_streak']) {
                 $best = max((int) $p['best_streak'], $streak);
+                $fa = (int) ($p['first_answer_at'] ?? 0);
+                $la = (int) ($p['last_answer_at'] ?? 0);
+                $es = (int) ($p['elapsed_sec'] ?? 0);
+                if ($newS > 0) {
+                    $fa = $fa > 0 ? $fa : (($clientSpanSec > 0 && $clientSpanSec <= 3600) ? max(1, $now - $clientSpanSec) : $now);
+                    $la = max($la, $now);
+                    $es = max($es, max(1, $la - $fa));
+                }
+                $esSort = $es > 0 ? $es : 4294967295;
                 $upd = $pdo->prepare("
                     UPDATE `quiz_players`
                     SET `solved_count` = LEAST(55, `solved_count` + :ds),
                         `correct_count` = LEAST(55, `correct_count` + :dc),
                         `best_streak` = :bs,
+                        `first_answer_at` = :fa,
+                        `last_answer_at` = :la,
+                        `elapsed_sec` = :es,
+                        `elapsed_sort` = :eso,
                         `completed_decks` = :cd,
                         `updated_at` = :ts
                     WHERE `id` = :id
                 ");
                 $upd->execute([
                     ':ds' => $newS, ':dc' => $newC, ':bs' => $best,
+                    ':fa' => $fa, ':la' => $la, ':es' => $es, ':eso' => $esSort,
                     ':cd' => json_encode(array_values($doneDecks)), ':ts' => $now, ':id' => $playerId,
                 ]);
                 t2t_lb_invalidate_top_cache($topCachePath);
             }
 
             $pdo->commit();
+            if ($isBeacon) {
+                return ['ok' => true, 'beacon' => true, 'added' => $newS];
+            }
             $payload = t2t_lb_mysql_payload($pdo, $tokenHash, $topCachePath, $isLite);
             $payload['alreadySolved'] = ($newS === 0 && $dupCount > 0);
             $payload['added'] = $newS;
@@ -536,9 +656,11 @@ if ($pdo !== null) {
         if ($pdo->inTransaction()) {
             $pdo->rollBack();
         }
-        if ($e->getCode() === '42S02') {
+        if ($e->getCode() === '42S02' || $e->getCode() === '42S22') {
             try {
                 t2t_lb_ensure_tables($pdo);
+                t2t_lb_ensure_columns($pdo);
+                t2t_lb_invalidate_top_cache($topCachePath);
                 echo json_encode($runMysql());
                 exit;
             } catch (Throwable $e2) {
@@ -600,26 +722,42 @@ if (flock($fp, LOCK_EX)) {
                     if ($existingByToken !== $key) unset($players[$existingByToken]);
                     $entry['username'] = $username;
                     if ($email !== '') $entry['email'] = $email;
+                    $entry['bestStreak'] = max((int) ($entry['bestStreak'] ?? 0), $clientBestStreak);
                     $entry['updatedAt'] = time();
                 } else {
                     $entry = [
                         'username' => $username, 'email' => $email, 'tokenHash' => $tokenHash,
-                        'solved' => 0, 'correct' => 0, 'bestStreak' => 0,
+                        'solved' => 0, 'correct' => 0, 'bestStreak' => $clientBestStreak,
+                        'firstAnswerAt' => 0, 'lastAnswerAt' => 0, 'elapsedSec' => 0,
                         'solvedIds' => [], 'completedDecks' => [],
                         'createdAt' => time(), 'updatedAt' => time(),
                     ];
                 }
 
                 $seenIds = array_fill_keys((array) ($entry['solvedIds'] ?? []), true);
+                $regNew = 0;
                 foreach ($incomingItems as $gi) {
                     if (!is_array($gi)) continue;
                     $qid = trim((string) ($gi['id'] ?? ''));
                     if (t2t_lb_is_valid_qid($qid) && !isset($seenIds[$qid])) {
+                        if (count($entry['solvedIds']) >= 55) break;
                         $seenIds[$qid] = true;
                         $entry['solvedIds'][] = $qid;
-                        $entry['solved'] = (int) $entry['solved'] + 1;
-                        if (!empty($gi['correct'])) $entry['correct'] = (int) $entry['correct'] + 1;
+                        $entry['solved'] = count($entry['solvedIds']);
+                        if (!empty($gi['correct'])) $entry['correct'] = min($entry['solved'], (int) $entry['correct'] + 1);
+                        $regNew++;
                     }
+                }
+                if ($regNew > 0) {
+                    $jNow = time();
+                    $jFa = (int) ($entry['firstAnswerAt'] ?? 0);
+                    $jLa = (int) ($entry['lastAnswerAt'] ?? 0);
+                    $jEs = (int) ($entry['elapsedSec'] ?? 0);
+                    $jFa = $jFa > 0 ? $jFa : (($clientSpanSec > 0 && $clientSpanSec <= 3600) ? max(1, $jNow - $clientSpanSec) : $jNow);
+                    $jLa = max($jLa, $jNow);
+                    $entry['firstAnswerAt'] = $jFa;
+                    $entry['lastAnswerAt']  = $jLa;
+                    $entry['elapsedSec']    = max($jEs, max(1, $jLa - $jFa));
                 }
                 $doneDecks = array_fill_keys((array) ($entry['completedDecks'] ?? []), true);
                 foreach ($incomingDecks as $gd) {
@@ -652,7 +790,7 @@ if (flock($fp, LOCK_EX)) {
         if ($foundKey === null) {
             $response = ['ok' => false, 'code' => 'NOT_REGISTERED', 'message' => 'Set your fan name to record questions on the Top 10 leaderboard.'];
         } else {
-            $streak = max(0, min(55, (int) ($input['streak'] ?? 0)));
+            $streak = $clientBestStreak;
             $seenIds = array_fill_keys((array) ($players[$foundKey]['solvedIds'] ?? []), true);
             $newS = 0;
             $dupCount = 0;
@@ -661,10 +799,14 @@ if (flock($fp, LOCK_EX)) {
                 $qid = trim((string) ($gi['id'] ?? ''));
                 if (!t2t_lb_is_valid_qid($qid)) continue;
                 if (!isset($seenIds[$qid])) {
+                    if (count($players[$foundKey]['solvedIds'] ?? []) >= 55) {
+                        $dupCount++;
+                        continue;
+                    }
                     $seenIds[$qid] = true;
                     $players[$foundKey]['solvedIds'][] = $qid;
                     $players[$foundKey]['solved'] = count($players[$foundKey]['solvedIds']);
-                    if (!empty($gi['correct'])) $players[$foundKey]['correct'] = (int) ($players[$foundKey]['correct'] ?? 0) + 1;
+                    if (!empty($gi['correct'])) $players[$foundKey]['correct'] = min($players[$foundKey]['solved'], (int) ($players[$foundKey]['correct'] ?? 0) + 1);
                     $newS++;
                 } else {
                     $dupCount++;
@@ -682,7 +824,18 @@ if (flock($fp, LOCK_EX)) {
             }
             if ($newS > 0 || $deckAdded || $streak > (int) ($players[$foundKey]['bestStreak'] ?? 0)) {
                 $players[$foundKey]['bestStreak'] = max((int) ($players[$foundKey]['bestStreak'] ?? 0), $streak);
-                $players[$foundKey]['updatedAt']  = time();
+                $jNow = time();
+                if ($newS > 0) {
+                    $jFa = (int) ($players[$foundKey]['firstAnswerAt'] ?? 0);
+                    $jLa = (int) ($players[$foundKey]['lastAnswerAt'] ?? 0);
+                    $jEs = (int) ($players[$foundKey]['elapsedSec'] ?? 0);
+                    $jFa = $jFa > 0 ? $jFa : (($clientSpanSec > 0 && $clientSpanSec <= 3600) ? max(1, $jNow - $clientSpanSec) : $jNow);
+                    $jLa = max($jLa, $jNow);
+                    $players[$foundKey]['firstAnswerAt'] = $jFa;
+                    $players[$foundKey]['lastAnswerAt']  = $jLa;
+                    $players[$foundKey]['elapsedSec']    = max($jEs, max(1, $jLa - $jFa));
+                }
+                $players[$foundKey]['updatedAt'] = $jNow;
                 ftruncate($fp, 0);
                 rewind($fp);
                 fwrite($fp, json_encode($players, JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE));
