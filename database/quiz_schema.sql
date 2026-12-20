@@ -20,7 +20,7 @@ CREATE TABLE IF NOT EXISTS `quiz_players` (
     PRIMARY KEY (`id`),
     UNIQUE KEY `uniq_username_key` (`username_key`),
     UNIQUE KEY `uniq_token_hash` (`token_hash`),
-    KEY `idx_leaderboard_rank` (`solved_count`, `correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)
+    KEY `idx_leaderboard_rank` (`correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 CREATE TABLE IF NOT EXISTS `quiz_solves` (

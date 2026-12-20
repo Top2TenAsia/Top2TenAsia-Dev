@@ -18,6 +18,7 @@ header('Cache-Control: no-store, no-cache, must-revalidate');
 
 $storePath     = dirname(__DIR__) . '/article/JSON/QuizLeaderboard.json';
 $topCachePath  = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 't2t_quiz_top10_cache.json';
+$backfillFlag  = sys_get_temp_dir() . DIRECTORY_SEPARATOR . 't2t_quiz_time_backfill_v1.done';
 
 function t2t_lb_valid_decks(): array {
     return ['quick', 'kdrama2026', 'revenge', 'classics', 'kpop', 'hard'];
@@ -71,7 +72,7 @@ function t2t_lb_ensure_tables(PDO $pdo): void {
             PRIMARY KEY (`id`),
             UNIQUE KEY `uniq_username_key` (`username_key`),
             UNIQUE KEY `uniq_token_hash` (`token_hash`),
-            KEY `idx_leaderboard_rank` (`solved_count`, `correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)
+            KEY `idx_leaderboard_rank` (`correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)
         ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci
     ");
 
@@ -114,7 +115,24 @@ function t2t_lb_ensure_columns(PDO $pdo): void {
         // Ignore if table is empty or already synced
     }
     try {
-        $pdo->exec("ALTER TABLE `quiz_players` DROP INDEX `idx_leaderboard_rank`, ADD INDEX `idx_leaderboard_rank` (`solved_count`, `correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)");
+        $pdo->exec("
+            UPDATE `quiz_players` p
+            INNER JOIN (
+                SELECT `player_id`, MIN(`solved_at`) AS `min_ts`, MAX(`solved_at`) AS `max_ts`
+                FROM `quiz_solves`
+                GROUP BY `player_id`
+            ) s ON s.`player_id` = p.`id`
+            SET p.`first_answer_at` = s.`min_ts`,
+                p.`last_answer_at`  = s.`max_ts`,
+                p.`elapsed_sec`     = GREATEST(1, s.`max_ts` - s.`min_ts`),
+                p.`elapsed_sort`    = GREATEST(1, s.`max_ts` - s.`min_ts`)
+            WHERE p.`elapsed_sec` = 0 AND s.`min_ts` > 0
+        ");
+    } catch (Throwable $e) {
+        // Non-fatal if quiz_solves is empty
+    }
+    try {
+        $pdo->exec("ALTER TABLE `quiz_players` DROP INDEX `idx_leaderboard_rank`, ADD INDEX `idx_leaderboard_rank` (`correct_count`, `elapsed_sort`, `best_streak`, `updated_at`)");
     } catch (Throwable $e) {
         // Non-fatal if index already updated or cannot alter concurrently
     }
@@ -191,8 +209,7 @@ function t2t_lb_mysql_top_snapshot(PDO $pdo, string $cachePath): array {
     $topStmt = $pdo->query("
         SELECT `username`, `solved_count`, `correct_count`, `best_streak`, `elapsed_sec`, `token_hash`
         FROM `quiz_players`
-        ORDER BY `solved_count` DESC,
-                 `correct_count` DESC,
+        ORDER BY `correct_count` DESC,
                  `elapsed_sort` ASC,
                  `best_streak` DESC,
                  `updated_at` ASC
@@ -248,17 +265,16 @@ function t2t_lb_mysql_me(PDO $pdo, string $tokenHash): array {
 
     $rankStmt = $pdo->prepare("
         SELECT 1 + COUNT(*) FROM `quiz_players`
-        WHERE (`solved_count` > :s1)
-           OR (`solved_count` = :s2 AND `correct_count` > :c1)
-           OR (`solved_count` = :s3 AND `correct_count` = :c2 AND `elapsed_sort` < :e1)
-           OR (`solved_count` = :s4 AND `correct_count` = :c3 AND `elapsed_sort` = :e2 AND `best_streak` > :b1)
-           OR (`solved_count` = :s5 AND `correct_count` = :c4 AND `elapsed_sort` = :e3 AND `best_streak` = :b2 AND `updated_at` < :u1)
+        WHERE (`correct_count` > :c1)
+           OR (`correct_count` = :c2 AND `elapsed_sort` < :e1)
+           OR (`correct_count` = :c3 AND `elapsed_sort` = :e2 AND `best_streak` > :b1)
+           OR (`correct_count` = :c4 AND `elapsed_sort` = :e3 AND `best_streak` = :b2 AND `updated_at` < :u1)
     ");
     $rankStmt->execute([
-        ':s1' => $s, ':s2' => $s, ':c1' => $c,
-        ':s3' => $s, ':c2' => $c, ':e1' => $eSort,
-        ':s4' => $s, ':c3' => $c, ':e2' => $eSort, ':b1' => $b,
-        ':s5' => $s, ':c4' => $c, ':e3' => $eSort, ':b2' => $b, ':u1' => $u,
+        ':c1' => $c,
+        ':c2' => $c, ':e1' => $eSort,
+        ':c3' => $c, ':e2' => $eSort, ':b1' => $b,
+        ':c4' => $c, ':e3' => $eSort, ':b2' => $b, ':u1' => $u,
     ]);
     $myRank = (int) $rankStmt->fetchColumn();
 
@@ -320,9 +336,6 @@ function t2t_lb_read_json(string $path): array {
 function t2t_lb_json_payload(array $players, string $tokenHash = '', bool $lite = false): array {
     $list = array_values($players);
     usort($list, static function (array $a, array $b): int {
-        $sa = (int) ($a['solved'] ?? 0);
-        $sb = (int) ($b['solved'] ?? 0);
-        if ($sa !== $sb) return $sb <=> $sa;
         $ca = (int) ($a['correct'] ?? 0);
         $cb = (int) ($b['correct'] ?? 0);
         if ($ca !== $cb) return $cb <=> $ca;
@@ -398,6 +411,16 @@ $isLite = !empty($input['lite']) || !empty($_GET['lite']);
 $isBeacon = !empty($input['beacon']);
 
 $pdo = t2t_get_pdo();
+
+if ($pdo !== null && !is_file($backfillFlag)) {
+    try {
+        t2t_lb_ensure_columns($pdo);
+        t2t_lb_invalidate_top_cache($topCachePath);
+        @file_put_contents($backfillFlag, (string) time());
+    } catch (Throwable $e) {
+        // Will retry next request if transient
+    }
+}
 
 if ($method === 'GET' || $action === 'list') {
     $tok = t2t_lb_clean_token((string) ($_GET['token'] ?? ($input['token'] ?? '')));

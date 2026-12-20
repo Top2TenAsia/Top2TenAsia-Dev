@@ -123,7 +123,7 @@ $page_desc  = 'Top2Ten Asia covers Korean dramas, Top 10 watchlists, 2026–2027
 
             <?php if (empty($page_articles)) : ?>
                 <article class="post">
-                    <p>No articles found in this category. <a href="<?php echo htmlspecialchars($bp ?: '/'); ?>/">View all stories</a>.</p>
+                    <p>No articles found in this category. <a href="<?php echo htmlspecialchars($bp . '/'); ?>">View all stories</a>.</p>
                 </article>
             <?php else : ?>
                 <?php

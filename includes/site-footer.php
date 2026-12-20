@@ -9,7 +9,7 @@ $bp = rtrim(base_path(), '/');
 ?>
         <footer id="footer" class="site-editorial-footer">
             <nav class="footer-nav-links" aria-label="Footer navigation">
-                <a href="<?php echo htmlspecialchars($bp ?: '/'); ?>/">Home</a>
+                <a href="<?php echo htmlspecialchars($bp . '/'); ?>">Home</a>
                 <a href="<?php echo htmlspecialchars($bp . '/trending'); ?>">Trending</a>
                 <a href="<?php echo htmlspecialchars($bp . '/top-10-lists'); ?>">Top 10 Lists</a>
                 <a href="<?php echo htmlspecialchars($bp . '/category-kdrama'); ?>">K-Drama</a>
@@ -27,7 +27,7 @@ $bp = rtrim(base_path(), '/');
                 <li><a href="https://in.pinterest.com/Top2Ten_Asia/" target="_blank" rel="noopener noreferrer" class="icon brands fa-pinterest"><span class="label">Pinterest</span></a></li>
                 <li><a href="mailto:contact@top2tenasia.xyz" class="icon solid fa-envelope"><span class="label">Email</span></a></li>
             </ul>
-            <p class="copyright">&copy; <?php echo date('Y'); ?> <a href="<?php echo htmlspecialchars($bp ?: '/'); ?>/">Top2Ten Asia</a> &mdash; 24x7 K-Drama &amp; K-Pop News &amp; Rankings. &bull; <a href="<?php echo htmlspecialchars($bp . '/rss.xml'); ?>">RSS</a></p>
+            <p class="copyright">&copy; <?php echo date('Y'); ?> <a href="<?php echo htmlspecialchars($bp . '/'); ?>">Top2Ten Asia</a> &mdash; 24x7 K-Drama &amp; K-Pop News &amp; Rankings. &bull; <a href="<?php echo htmlspecialchars($bp . '/rss.xml'); ?>">RSS</a></p>
         </footer>
 <?php include __DIR__ . '/reach-tracking.php'; ?>
 <?php include __DIR__ . '/seasonal-effects.php'; ?>

@@ -65,7 +65,7 @@ $top10_cards = array_slice(t2t_read_json_articles('article/JSON/Top10List.json')
                     </form>
 
                     <nav class="kdrama-404-pills" aria-label="Popular destinations">
-                        <a href="<?php echo htmlspecialchars($bp ?: '/'); ?>/" class="home-pill is-active">Latest Stories</a>
+                        <a href="<?php echo htmlspecialchars($bp . '/'); ?>" class="home-pill is-active">Latest Stories</a>
                         <a href="<?php echo htmlspecialchars($bp . '/trending'); ?>" class="home-pill">Trending Now</a>
                         <a href="<?php echo htmlspecialchars($bp . '/top-10-lists'); ?>" class="home-pill">Top 10 Lists</a>
                         <a href="<?php echo htmlspecialchars($bp . '/article/best-korean-dramas-of-2026'); ?>" class="home-pill">Best of 2026</a>

@@ -13,7 +13,7 @@
                 <div class="read-next-header">
                     <h3>Related &amp; Read Next</h3>
                     <div class="read-next-quick-links">
-                        <a href="<?php echo htmlspecialchars($rn_bp ?: '/'); ?>/">Latest</a>
+                        <a href="<?php echo htmlspecialchars($rn_bp . '/'); ?>">Latest</a>
                         <a href="<?php echo htmlspecialchars($rn_bp . '/trending'); ?>">Trending</a>
                         <a href="<?php echo htmlspecialchars($rn_bp . '/top-10-lists'); ?>">Top 10 Lists</a>
                     </div>

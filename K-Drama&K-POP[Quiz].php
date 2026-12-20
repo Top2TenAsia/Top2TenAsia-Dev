@@ -73,7 +73,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             <div class="content-ads quiz-mini-ad-banner quiz-mini-ad-top">
                 <!-- Top2Ten Quiz - Top Mini Banner -->
                 <ins class="adsbygoogle" style="display:block" data-ad-client="<?php echo htmlspecialchars(ADSENSE_CLIENT_ID); ?>"
-                    data-ad-slot="8104266317" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+                    data-ad-slot="8104266317" data-ad-format="auto" data-full-width-responsive="true"></ins>
                 <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
             </div>
 
@@ -133,7 +133,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 <div class="content-ads quiz-mini-ad-banner quiz-mini-ad-bottom">
                     <!-- Bottom Mini Banner -->
                     <ins class="adsbygoogle" style="display:block" data-ad-client="<?php echo htmlspecialchars(ADSENSE_CLIENT_ID); ?>"
-                        data-ad-slot="9272364988" data-ad-format="horizontal" data-full-width-responsive="true"></ins>
+                        data-ad-slot="9272364988" data-ad-format="auto" data-full-width-responsive="true"></ins>
                     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
                 </div>
 
@@ -726,7 +726,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
         function updateFabSummary(payload) {
             if (!lbFabBadge || !payload) return;
             if (payload.me && payload.myRank) {
-                lbFabBadge.textContent = '#' + payload.myRank + ' • ' + payload.me.solved + ' solved';
+                lbFabBadge.textContent = '#' + payload.myRank + ' • ' + payload.me.correct + ' pts';
             } else if (payload.totalPlayers > 0) {
                 lbFabBadge.textContent = 'Top 10 (' + payload.totalPlayers + ')';
             } else {
@@ -751,7 +751,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
             lbMeEl.innerHTML = '';
             var me = payload.me;
             var savedName = getSavedUsername();
-            var localCount = getSolvedItemsArray().length;
+            var localPts = getSolvedItemsArray().filter(function(it) { return it.correct; }).length;
 
             if (me) {
                 mergeServerProgress(me);
@@ -761,7 +761,7 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 title.textContent = 'Your Rank: #' + payload.myRank + ' (@' + me.username + ')';
                 var sub = document.createElement('span');
                 var meTime = (me.elapsedSec && me.elapsedSec > 0) ? (' • ' + formatDurationSec(me.elapsedSec)) : '';
-                sub.textContent = me.solved + '/' + TOTAL_ALL_QS + ' solved • ' + me.accuracy + '% acc' + meTime + (me.hasEmail ? ' • Email saved' : '');
+                sub.textContent = me.correct + ' Points • ' + me.accuracy + '% acc' + meTime + (me.hasEmail ? ' • Email saved' : '');
                 left.appendChild(title);
                 left.appendChild(sub);
 
@@ -782,8 +782,8 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 var gTitle = document.createElement('strong');
                 gTitle.textContent = savedName ? ('@' + savedName) : 'Playing as Guest';
                 var gSub = document.createElement('span');
-                gSub.textContent = localCount > 0
-                    ? (localCount + ' solved locally — set your name to enter Top 10!')
+                gSub.textContent = localPts > 0
+                    ? (localPts + ' Points locally — set your name to enter Top 10!')
                     : 'Set your fan name to join the Christmas Top 10!';
                 gLeft.appendChild(gTitle);
                 gLeft.appendChild(gSub);
@@ -828,16 +828,16 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
                 uName.textContent = r.username + (r.isMe ? ' (You)' : '');
                 var uMeta = document.createElement('span');
                 var rowTime = (r.elapsedSec && r.elapsedSec > 0) ? (' • ' + formatDurationSec(r.elapsedSec)) : '';
-                uMeta.textContent = r.correct + ' right (' + r.accuracy + '%)' + rowTime + (r.bestStreak >= 3 ? (' • ' + r.bestStreak + ' streak') : '');
+                uMeta.textContent = r.accuracy + '% acc' + rowTime;
                 userCol.appendChild(uName);
                 userCol.appendChild(uMeta);
 
                 var scoreCol = document.createElement('div');
                 scoreCol.className = 'quiz-lb-score';
                 var sNum = document.createElement('strong');
-                sNum.textContent = String(r.solved);
+                sNum.textContent = String(r.correct);
                 var sLbl = document.createElement('span');
-                sLbl.textContent = 'solved';
+                sLbl.textContent = 'pts';
                 scoreCol.appendChild(sNum);
                 scoreCol.appendChild(sLbl);
 
@@ -991,9 +991,9 @@ $related_lists = array_slice(t2t_read_json_articles('article/JSON/Top10List.json
 
         function recordSolveToServer(qid, isCorrect, completedDeckName, curStreak, forceFlushNow) {
             saveLocalSolve(qid, isCorrect);
-            var cnt = getSolvedItemsArray().length;
-            if (lbFabBadge && cnt > 0 && lbFabBadge.textContent.indexOf('#') !== 0) {
-                lbFabBadge.textContent = cnt + ' solved';
+            var localPts = getSolvedItemsArray().filter(function(it) { return it.correct; }).length;
+            if (lbFabBadge && localPts > 0 && lbFabBadge.textContent.indexOf('#') !== 0) {
+                lbFabBadge.textContent = localPts + ' pts';
             }
 
             if (!getSavedUsername()) return;
